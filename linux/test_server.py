@@ -115,7 +115,7 @@ class Bridge(unittest.TestCase):
         self.assertEqual(self.send(data={}, **{'Content-Length':str(1024*1024)})[0], 413)
         self.assertEqual(self.send('/upload', b'%PDF-', **{'Content-Length':str(server.PDF_LIMIT+1)})[0], 413)
         self.assertEqual(self.send(data={}, **{'Content-Type':'text/plain'})[0], 415)
-        self.assertEqual(self.call('hello')['version'], '0.8.0')
+        self.assertEqual(self.call('hello')['version'], '0.8.1')
 
     def test_only_bundled_scripts_and_assets(self):
         for path in ('/server.py', '/../linux/server.py', '/%2e%2e/linux/server.py', '/runtime/worker.py',

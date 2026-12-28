@@ -1,6 +1,6 @@
-# v0.8.0 选型参考 · v0.7.0 Windows 历史评测
+# v0.8.1 选型参考 · v0.7.0 Windows 历史评测
 
-[下载 v0.8.0](../README.md#start) · [当前翻译和版面处理方式](MECHANISMS.md)
+[下载 v0.8.1](../README.md#start) · [当前翻译和版面处理方式](MECHANISMS.md)
 
 以下数字、盲评和交互报告均来自 **v0.7.0 Windows**。v0.8.0 延续两套翻译模型，用 PDFium 和 pypdfium2 5.16.1 替换旧版 PDF 解析组件，并新增 Linux 发行包。安装包大小、PDF 段落数和实际速度可能变化。Linux 全量版使用 CPU，表中的 Vulkan 数据只适用于当时的 Windows 测试环境。
 
@@ -46,7 +46,7 @@ Windows x64，16 个逻辑处理器，NVIDIA GeForce RTX 3060 Laptop GPU。以�
 
 在仓库根目录运行 `python -X utf8 eval7/report.py` 即可从已保存的记录重建 `eval7/report.html`。文中的 PDF 观察为静态记录。
 
-如需复测历史版本，请先保存原始评审记录，在当时 Windows 版源码的独立副本中操作。用 v0.8.0 重跑可获得当前机器的新记录。运行以下命令会覆盖副本里的译文、对应表及计时数据。全量版 GPU 测试需可用的 Vulkan 设备。
+如需复测历史版本，请先保存原始评审记录，在当时 Windows 版源码的独立副本中操作。用 v0.8.1 重跑可获得当前机器的新记录。运行以下命令会覆盖副本里的译文、对应表及计时数据。全量版 GPU 测试需可用的 Vulkan 设备。
 
 ```powershell
 python build.py both

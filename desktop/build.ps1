@@ -119,15 +119,24 @@ if ($withTranslation) {
         if (!$withLayout -or !(Test-XysRuntimeParts @('hy\HyWorker.exe','hy\Hy-MT2-1.8B-1.25Bit.gguf'))) { throw 'Missing hybrid engine, model or PDF support' }
         $base = 'translator-full'
     } elseif (Test-Path -LiteralPath (Join-Path $RuntimeDir 'hy')) { throw 'Full runtime requires the -Full build flag' }
+    $ompPath = 'lib\ctranslate2\libiomp5md.dll'
+    if (!(Test-XysRuntimeParts @($ompPath,'licenses\Intel-OpenMP-LICENSE.txt','licenses\Intel-OpenMP-THIRD-PARTY.txt',
+          'licenses\Intel-oneTBB-LICENSE.txt','licenses\Intel-oneTBB-THIRD-PARTY.txt','licenses\NOTICE.txt'))) {
+        throw 'Missing offline runtime or notices. Rebuild with python translate/build.py.'
+    }
+    if ((Get-FileHash -LiteralPath (Join-Path $RuntimeDir $ompPath) -Algorithm SHA256).Hash -ne
+        '982233366B0AFCDA1E0F55A0B134097E35B779613F54DDB69E685E6CD06B755F') {
+        throw 'Unexpected Intel OpenMP runtime. Rebuild with python translate/build.py.'
+    }
     $bundle = Join-Path $build "$base.zip"
     $manifest = Join-Path $build "$base.manifest"
     $entries = @(Get-ChildItem -LiteralPath $RuntimeDir -File -Force -Recurse | Where-Object {
         $key = $_.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')
         $key -notmatch '(^|/)(hy-cache|__pycache__)/|\.pyc$|\.pyo$' -and
-        $key -notmatch '(^|/)(libiomp5md|cudnn[^/]*|vcruntime[^/]*)\.dll$|(^|/)(pymupdf|fitz|agpl-3)' -and ($withLayout -or (Test-XysBasicEntry $key))
+        $key -notmatch '(^|/)(cudnn[^/]*|vcruntime[^/]*)\.dll$|(^|/)(pymupdf|fitz|agpl-3)' -and ($withLayout -or (Test-XysBasicEntry $key))
     } | Sort-Object FullName)
     $inventory = [Text.StringBuilder]::new()
-    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.8.0-notices') }
+    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.8.1-notices') }
     foreach ($f in $entries) {
         if (($f.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Unexpected linked file in runtime folder: $($f.Name)" }
         $key=$f.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')

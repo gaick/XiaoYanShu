@@ -1,5 +1,5 @@
 """Build an isolated CPU-only Windows runtime. No local pip installs."""
-import hashlib, json, os, pathlib, shutil, subprocess, sys, zipfile
+import hashlib, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -10,8 +10,12 @@ PY='python-3.11.9-embed-amd64.zip'
 CT='ctranslate2-4.9.0-cp311-cp311-win_amd64.whl'
 SP='sentencepiece-0.2.1-cp311-cp311-win_amd64.whl'
 import pdf_deps
+OMP_VERSION='2025.3.0.640'
+OMP=f'intelopenmp.redist.win.{OMP_VERSION}.nupkg'
+OMP_SHA='982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f'
 ARG='argos.zip'
 HASHES={
+    OMP:'a4212c4aec3e528864d56d8b0c87103cd5c21a888d1985124909a1f85624a449',
     PY:'009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b',
     CT:'a81306ee947ff9e8fdffd016c9131801c56472a89c50161a00dc802bd55d47b9',
     SP:'82d9ead6591015f009cb1be1cb1c015d5e6f04046dbb8c9588b931e869a29728',
@@ -29,6 +33,8 @@ def download(url,f):
 
 def fetch():
     CACHE.mkdir(exist_ok=True)
+    if not valid(OMP):
+        download(f'https://api.nuget.org/v3-flatcontainer/intelopenmp.redist.win/{OMP_VERSION}/{OMP}',OMP)
     if not valid(PY):download('https://www.python.org/ftp/python/3.11.9/'+PY,PY)
     for f,version in [(CT,'ctranslate2==4.9.0'),(SP,'sentencepiece==0.2.1')]:
         if not valid(f):
@@ -39,6 +45,21 @@ def fetch():
         subprocess.run([sys.executable,str(HERE/'model_get.py')],check=True)
     for f in HASHES:
         if not valid(f):raise ValueError('SHA256 mismatch for '+f)
+
+def install_openmp():
+    # Use the Intel redistributable package, including its specific license.
+    # Require byte-for-byte parity with the OpenMP runtime expected by this CT2 build.
+    with zipfile.ZipFile(CACHE/OMP) as pkg, zipfile.ZipFile(CACHE/CT) as ct:
+        dll=pkg.read('runtimes/win-x64/native/libiomp5md.dll')
+        if hashlib.sha256(dll).hexdigest()!=OMP_SHA or ct.read('ctranslate2/libiomp5md.dll')!=dll:
+            raise ValueError('Intel OpenMP version does not match CTranslate2')
+        for source,dest in [('license.txt','Intel-OpenMP-LICENSE.txt'),
+                            ('share/doc/compiler/licensing/openmp/third-party-programs.txt',
+                             'Intel-OpenMP-THIRD-PARTY.txt')]:
+            if pkg.read(source)!=(HERE/'licenses'/dest).read_bytes():
+                raise ValueError('Intel license mismatch: '+dest)
+        (OUT/'lib'/'ctranslate2'/'libiomp5md.dll').write_bytes(dll)
+
 
 def build():
     fetch()
@@ -54,8 +75,10 @@ def build():
         with zipfile.ZipFile(CACHE/wheel) as z:
             for name in z.namelist():
                 if name.startswith(('ctranslate2/converters/','ctranslate2/specs/','sentencepiece/package_data/','ctranslate2/cudnn')):continue
+                if name=='ctranslate2/libiomp5md.dll':continue
                 if name.endswith(('.cxx','.i','_pb2.py')):continue
                 z.extract(name,OUT/'lib')
+    install_openmp()
     with zipfile.ZipFile(CACHE/ARG) as z:
         for name in ['metadata.json','README.md','sentencepiece.model','model/shared_vocabulary.json','model/model.bin','model/config.json']:
             z.extract(MODEL+'/'+name,OUT)

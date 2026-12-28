@@ -1,4 +1,4 @@
-# 小研书 v0.8.0 如何找论文、做推荐和翻译
+# 小研书 v0.8.1 如何找论文、做推荐和翻译
 
 [下载与运行](../README.md#start) · [使用指南](../使用说明.md) · [历史翻译评测](BENCHMARKS.md)
 
@@ -28,7 +28,7 @@
 
 ## 两个版本如何翻译
 
-两版都在本机完成英译中，所用模型已经随包提供。Windows 首次翻译会从 PyPI 获取官方 CTranslate2 wheel，核对安装包和目标文件的 SHA-256 后，只提取并缓存 `libiomp5md.dll`。也可预先将 [指定 wheel](https://files.pythonhosted.org/packages/c8/c3/99c3155ac369fde882f53333558ff89aabcee910140318c2338bd1256d5b/ctranslate2-4.9.0-cp311-cp311-win_amd64.whl) 放在 EXE 同一目录。Linux 已内置所需的运行组件。[翻译进程](../translate/worker.py)将长文本分段处理，标题统一使用 OPUS-MT，方便快速浏览。
+Windows 和 Linux 的两版都在本机完成英译中。Windows 构建时从 [Intel 官方 NuGet 包](https://www.nuget.org/packages/intelopenmp.redist.win/2025.3.0.640) 提取 `libiomp5md.dll`。脚本校验包和运行库的 SHA-256，并与 CTranslate2 所需的文件逐字节比对。首次翻译直接从 EXE 解压，不会请求 PyPI。Linux 沿用随包提供的运行库。[翻译进程](../translate/worker.py)将长文本分段处理，标题统一使用 OPUS-MT，方便快速浏览。
 
 | 版本 | 摘要与 PDF 正文 |
 | --- | --- |

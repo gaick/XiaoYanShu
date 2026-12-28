@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Threading;
@@ -89,87 +88,6 @@ internal sealed class Translator : IDisposable
         }
     }
 
-    // The official Windows CPU wheel includes Intel OpenMP. Install only
-    // that file locally, never run pip or load code before checking both hashes.
-    private const string Wheel = "ctranslate2-4.9.0-cp311-cp311-win_amd64.whl";
-    private const string WheelUrl = "https://files.pythonhosted.org/packages/c8/c3/99c3155ac369fde882f53333558ff89aabcee910140318c2338bd1256d5b/" + Wheel;
-    private const string WheelHash = "A81306EE947FF9E8FDFFD016C9131801C56472A89C50161A00DC802BD55D47B9";
-    private const string OmpHash = "982233366B0AFCDA1E0F55A0B134097E35B779613F54DDB69E685E6CD06B755F";
-
-    private static bool Matches(byte[] data, string expected)
-    {
-        using (var hash = System.Security.Cryptography.SHA256.Create())
-            return BitConverter.ToString(hash.ComputeHash(data)).Replace("-", "") == expected;
-    }
-
-    private static byte[] ReadOpenMP(string path)
-    {
-        var file = new FileInfo(path);
-        if (!file.Exists || file.Length != 1614192) return null;
-        var data = File.ReadAllBytes(path);
-        return Matches(data, OmpHash) ? data : null;
-    }
-
-    private static void StoreOpenMP(string path, byte[] data)
-    {
-        string stage = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try
-        {
-            File.WriteAllBytes(stage, data);
-            try
-            {
-                if (File.Exists(path)) File.Replace(stage, path, null);
-                else File.Move(stage, path);
-            }
-            catch (IOException) { if (ReadOpenMP(path) == null) throw; }
-        }
-        finally { if (File.Exists(stage)) File.Delete(stage); }
-    }
-
-    private static void EnsureOpenMP(string root, CancellationToken token)
-    {
-        string dest = Path.Combine(root, "lib", "ctranslate2", "libiomp5md.dll");
-        if (ReadOpenMP(dest) != null) return;
-        string cache = Path.Combine(Directory.GetParent(root).FullName, "omp-" + OmpHash + ".bin");
-        var data = ReadOpenMP(cache);
-        if (data == null)
-        {
-            var local = new FileInfo(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Wheel));
-            byte[] wheel;
-            if (local.Exists && local.Length == 20406902) wheel = File.ReadAllBytes(local.FullName);
-            else
-            {
-                try
-                {
-                    using (var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
-                           { Timeout = TimeSpan.FromSeconds(90), MaxResponseContentBufferSize = 24000000 })
-                    using (var response = client.GetAsync(WheelUrl, token).GetAwaiter().GetResult())
-                    {
-                        response.EnsureSuccessStatusCode();
-                        wheel = response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
-                    }
-                }
-                catch (Exception)
-                {
-                    token.ThrowIfCancellationRequested();
-                    throw new IOException("未能从 PyPI 下载首次翻译组件，请联网重试或按说明将官方 wheel 放在程序旁。");
-                }
-            }
-            if (!Matches(wheel, WheelHash)) throw new InvalidDataException("翻译组件包校验失败，请检查官方 wheel。");
-            using (var zip = new ZipArchive(new MemoryStream(wheel), ZipArchiveMode.Read))
-            {
-                var entry = zip.GetEntry("ctranslate2/libiomp5md.dll");
-                if (entry == null || entry.Length != 1614192) throw new InvalidDataException("缺少 OpenMP 运行库。");
-                using (var source = entry.Open())
-                using (var output = new MemoryStream()) { source.CopyTo(output); data = output.ToArray(); }
-            }
-            if (!Matches(data, OmpHash)) throw new InvalidDataException("翻译运行库校验失败。");
-            token.ThrowIfCancellationRequested();
-            StoreOpenMP(cache, data);
-        }
-        StoreOpenMP(dest, data);
-    }
-
     private Process EnsureStarted(CancellationToken token)
     {
         lock (sync)
@@ -179,7 +97,8 @@ internal sealed class Translator : IDisposable
             Stop();
         }
         string root = RuntimeDirectory(token);
-        EnsureOpenMP(root, token);
+        if (!File.Exists(Path.Combine(root, "lib", "ctranslate2", "libiomp5md.dll")))
+            throw new InvalidDataException("内置翻译组件缺失，请检查本地文件并重新解压运行包。");
         lock (sync)
         {
             token.ThrowIfCancellationRequested();
@@ -230,7 +149,7 @@ internal sealed class Translator : IDisposable
             if (await Task.WhenAny(read, Task.Delay(150000)).ConfigureAwait(false) != read)
                 throw new TimeoutException("本地翻译超时，请减少文字后重试。");
             string line = await read.ConfigureAwait(false);
-            if (String.IsNullOrEmpty(line)) throw new InvalidOperationException("本地翻译进程提前退出，请重试。");
+            if (String.IsNullOrEmpty(line)) throw new InvalidOperationException("本地翻译进程提前退出，请检查 Microsoft Visual C++ x64 运行库后重试。");
             var response = json.Deserialize<Dictionary<string, object>>(line);
             object ticket, ok, value;
             if (response == null || !response.TryGetValue("id", out ticket) || !Object.Equals(ticket, id))

@@ -8,9 +8,11 @@
 
     python build.py
     python verify.py
-    python verify_pdf.py
+    python verify_layout_public.py
 
-构建脚本通过 Python 官方站、PyPI 和 Argos Translate 下载五个文件，逐一核验 SHA256，已验证的缓存可离线复用。分段下载中断可直接重新运行。需要从零构建时，将本目录下的脚本、terms.tsv、supplement.tsv 及 licenses 文件夹复制到一个新空目录即可。请打包生成的 portable 目录，勿把 cache、trial、samples 或临时诊断文件分发给用户。
+构建脚本通过 Python 官方站、PyPI、NuGet 和 Argos Translate 下载依赖与模型，逐一核验 SHA256，已验证的缓存可离线复用。分段下载中断可直接重新运行。需要从零构建时，将本目录下的脚本、terms.tsv、supplement.tsv 及 licenses 文件夹复制到一个新空目录即可。请打包生成的 portable 目录，勿把 cache、trial、samples 或临时诊断文件分发给用户。
+
+Windows 版的 Intel OpenMP 来自 [官方 NuGet 发行包](https://www.nuget.org/packages/intelopenmp.redist.win/2025.3.0.640)。构建时校验包及 DLL 的 SHA-256，确认与 CTranslate2 所需文件完全相同，再将 DLL 和许可文件写入本地运行目录。用户首次翻译无需联网。
 
 CTranslate2 只使用 CPU INT8 文本推理路径，未使用权重转换、模型训练或数组转换模块，因而不需要 NumPy、PyYAML 或完整 Argos Translate。运行时按相对路径读取模型，避免中文用户名导致原生库的路径解码问题。具体版本与模型许可见 licenses/NOTICE.txt。
 
@@ -27,7 +29,7 @@ terms.tsv 使用制表符分隔原词与译文。supplement.tsv 另有第三列�
 
 ## PDF 版面识别
 
-在 portable 目录启动独立进程，每份 PDF 调用一次。进程不联网，读取本机文件，用 PyMuPDF 1.28.2 提取可选择的文字和位置，不修改原文，不执行文档内嵌脚本。运行时包已附 licenses/AGPL-3.0.txt 和版本信息。PyMuPDF 及 MuPDF 采用 GNU AGPL v3 或 Artifex 商业授权。本项目的独立版面工具及配套测试采用 AGPL-3.0-only，未附商业授权。对外分发软件或提供网络服务前，请按照实际使用方式核对许可证及源码提供义务。
+在 portable 目录启动独立进程，每份 PDF 调用一次。本机解析器来自 `layout_public.py`，用 pypdfium2 5.16.1 和 PDFium 提取可选择的文字和位置，不修改原文。
 
     python.exe -I -u pdf_layout.py "D:\文献\论文.pdf"
 
@@ -35,13 +37,8 @@ terms.tsv 使用制表符分隔原词与译文。supplement.tsv 另有第三列�
 
 版面识别按基线、字号和栏宽重组文本，尝试保留独立公式、图表内容、代码、页眉页脚、署名和参考文献，并翻译图题、表题和附录。行内公式只提取到 Unicode 文本，复杂的上下标、跨页断词、纵排与不规则分栏会有误差，须对照原文。扫描件需要先做 OCR。单次限制为 512 页、300 MB 文件、16 MiB 输出。
 
-verify_pdf.py 自动生成带有中文路径的测试文件，另可读取 samples 下同名的开放论文进行回归测试。
-
-- [Mapping groundwater-dependent ecosystems using a high-resolution global groundwater model](https://hess.copernicus.org/articles/29/2153/2025/hess-29-2153-2025.pdf)
-- [A comprehensive framework for stochastic calibration and sensitivity analysis of large-scale groundwater models](https://hess.copernicus.org/articles/28/2661/2024/hess-28-2661-2024.pdf)
-
 ## 重叠水印与正文
 
 解析器按图片位置、原始尺寸、跨页出现次数和连续正文分布辨别背景。具有正文水印的页面返回 watermark 标记，阅读器会额外渲染一份保留背景、跳过文字绘制的画面。仅在译文生成后替换对应行。普通插图、独立公式和表格仍由版面保护规则处理。
 
-运行 `python translate/verify_pdf.py` 可检查自动构造的水印、插图、公式和分栏样本。要复核真实论文，可在命令后附加本机 5043.pdf 路径。用例来自 [JUBES 34(5)，DOI 10.29196/jubes.v34i5.7041](https://doi.org/10.29196/jubes.v34i5.7041)。测试不会在线下载或打包论文。
+运行 `python translate/verify_layout_public.py` 可检查自动构造的水印、插图、公式和分栏样本。要复核真实论文，可在命令后附加本机 5043.pdf 路径。用例来自 [JUBES 34(5)，DOI 10.29196/jubes.v34i5.7041](https://doi.org/10.29196/jubes.v34i5.7041)。测试不会在线下载或打包论文。

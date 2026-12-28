@@ -6,22 +6,22 @@
 </div>
 
 <a id="start"></a>
-## 下载小研书 v0.8.0
+## 下载小研书 v0.8.1
 
 按系统下载一份即可。**日常刷论文选轻量版，经常精读英文摘要或 PDF 选全量版。** 两版都能查术语、管理文库和左右对照阅读，无需部署云服务器。
 
 | 平台 | 轻量版 Lite · 快速筛文献 | 全量版 Full · 精读摘要和正文 |
 |---|---|---|
-| Windows x64 | [下载轻量版 EXE](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Windows-x64-Lite.exe) | [下载全量版 EXE](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Windows-x64-Full.exe) |
-| Linux x86-64 | [下载轻量版 tar.gz](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Linux-x64-Lite.tar.gz) | [下载全量版 tar.gz](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Linux-x64-Full.tar.gz) |
+| Windows x64 | [下载轻量版 EXE](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Lite.exe) | [下载全量版 EXE](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Full.exe) |
+| Linux x86-64 | [下载轻量版 tar.gz](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Linux-x64-Lite.tar.gz) | [下载全量版 tar.gz](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Linux-x64-Full.tar.gz) |
 
-[查看完整发布页](https://github.com/gaick/XiaoYanShu/releases/tag/v0.8.0) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/SHA256SUMS.txt) · [详细使用指南](使用说明.md)
+[查看完整发布页](https://github.com/gaick/XiaoYanShu/releases/tag/v0.8.1) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/SHA256SUMS.txt) · [详细使用指南](使用说明.md)
 
 ### Windows
 
-Windows 需要 [Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)、[Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe) 和 .NET Framework 4.8。下载后双击 EXE 即可。两版都已内置翻译模型。首次翻译会从 PyPI 下载约 20 MB 的 CTranslate2 官方安装包，核对安装包和 `libiomp5md.dll` 的 SHA-256，仅提取并缓存这个 DLL。
+**下载一个 EXE，双击打开。** 轻量版和全量版都内置翻译模型、Python 和 Intel OpenMP。首次使用只需等待本机解压。即使没有网络，也可以从侧栏选择「打开 PDF」翻译本地英文论文。检索和更新论文仍需联网。
 
-**Windows 离线准备**　提前下载 [ctranslate2-4.9.0-cp311-cp311-win_amd64.whl](https://files.pythonhosted.org/packages/c8/c3/99c3155ac369fde882f53333558ff89aabcee910140318c2338bd1256d5b/ctranslate2-4.9.0-cp311-cp311-win_amd64.whl)，保留原文件名，放在 EXE 同一目录再启动。无需解压或安装 Python。
+系统需要 [Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)、[Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe) 和 .NET Framework 4.8。已有这些组件的电脑无需重复安装。
 
 ### Linux
 
@@ -48,9 +48,9 @@ cd XiaoYanShu-Linux-x64-Lite
 | 内置模型 | 约 85 MB | 另加约 462 MB 的 1.25 位量化混元模型 |
 | 本机推理 | CTranslate2 INT8，使用 2 个 CPU 线程 | 混元在 Windows 优先尝试 Vulkan，支持 CPU。Linux 使用 CPU |
 
-**译文差距有多大？** 在 v0.7.0 Windows 版的 32 条模拟学术样本中，两轮 AI 盲评分别判全量版胜出 16 条和 18 条，其余打平。8 个标题译文完全相同。预热后翻译这一组样本，轻量版用时约 4.2 秒，全量版开启 Vulkan 约 7.9 秒、仅 CPU 约 30.8 秒。这组历史数据用于选型，不能推算 v0.8.0 或 Linux 的实际速度。两版都出现过漏译否定含义等错误。详见[原始记录和失败案例](docs/BENCHMARKS.md)。
+**译文差距有多大？** 在 v0.7.0 Windows 版的 32 条模拟学术样本中，两轮 AI 盲评分别判全量版胜出 16 条和 18 条，其余打平。8 个标题译文完全相同。预热后翻译这一组样本，轻量版用时约 4.2 秒，全量版开启 Vulkan 约 7.9 秒、仅 CPU 约 30.8 秒。这组历史数据用于选型，不能推算 v0.8.1 或 Linux 的实际速度。两版都出现过漏译否定含义等错误。详见[原始记录和失败案例](docs/BENCHMARKS.md)。
 
-v0.8.0 在 Windows 和 Linux 统一用 PDFium 和 pypdfium2 5.16.1 读取文字坐标，用 PDF.js 绘制双栏。版面识别与旧版不同，翻译进度和段落数量可能变化。
+从 v0.8.0 起，Windows 和 Linux 统一用 PDFium 和 pypdfium2 5.16.1 读取文字坐标，用 PDF.js 绘制双栏。版面识别与旧版不同，翻译进度和段落数量可能变化。
 
 ## 从发现到精读
 
@@ -79,7 +79,7 @@ v0.8.0 在 Windows 和 Linux 统一用 PDFium 和 pypdfium2 5.16.1 读取文字�
 
 ## 从源码构建
 
-[下载 v0.8.0 源码](https://github.com/gaick/XiaoYanShu/archive/refs/tags/v0.8.0.zip) 后完整解压，在根目录执行构建命令。首次构建需联网获取依赖及模型。只想体验界面，可用 Python 3.11+ 运行 `python build.py web`，再打开 `app/index.html`。静态网页可检索和管理文献，浏览器跨域策略可能限制请求。离线翻译和 PDF 双栏对照需要桌面发行包。
+[下载 v0.8.1 源码](https://github.com/gaick/XiaoYanShu/archive/refs/tags/v0.8.1.zip) 后完整解压，在根目录执行构建命令。首次构建需联网获取依赖及模型。只想体验界面，可用 Python 3.11+ 运行 `python build.py web`，再打开 `app/index.html`。静态网页可检索和管理文献，浏览器跨域策略可能限制请求。离线翻译和 PDF 双栏对照需要桌面发行包。
 
 ### Windows x64
 
@@ -114,8 +114,6 @@ python3 linux/package.py
 - PDF.js、PDFium、pypdfium2、Lucide、WebView2、CPython、CTranslate2、SentencePiece 等组件的版本、改动及许可见[第三方声明](THIRD_PARTY_NOTICES.md)。引用小研书可使用 [CITATION.cff](CITATION.cff)，并注明所用版本及实际翻译引擎。
 
 <a id="license"></a>
-## 许可范围
+## 许可
 
-项目原创部分使用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。该许可排除特定主体，与标准 MIT 有别，也不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)。项目按该许可公开源码。
-
-v0.8.0 发行包采用 [PDFium 版面分析](translate/layout_public.py)。第三方代码、模型、词表、图片和字体保留各自的许可与署名。重新分发时请核对[第三方声明](THIRD_PARTY_NOTICES.md)和随包许可。
+项目原创部分采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。第三方代码、模型、词表、图片和字体保留各自的许可与署名，详见[第三方声明](THIRD_PARTY_NOTICES.md)。

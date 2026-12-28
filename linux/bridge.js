@@ -1,4 +1,4 @@
-/* 小研书 0.8.0 — WebView-compatible transport for the Linux desktop browser. */
+/* 小研书 0.8.1 — WebView-compatible transport for the Linux desktop browser. */
 (() => {
   'use strict'
   const reader = location.pathname.startsWith('/pdf/')

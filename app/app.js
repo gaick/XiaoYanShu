@@ -890,10 +890,10 @@ async function sync(forceAll=false,explicitNames=null,automatic=false){
 function settings(){
  const profile=XysRec.profile(st,all()).slice(0,5)
  modal('prefs','设置与数据',`<div class="inside prefs">
- <div class="info"><img src="logo.svg" width="45" alt=""><div><h3>小研书 0.8 · ${L.native?(window.XYS_FULL?'全量版':'轻量版'):'网页版'}</h3><p class="hint">文库 ${db.size} 篇 · 本机保存${st.sync?' · 上次更新 '+esc(st.sync):''}</p></div></div>
+ <div class="info"><img src="logo.svg" width="45" alt=""><div><h3>小研书 0.8.1 · ${L.native?(window.XYS_FULL?'全量版':'轻量版'):'网页版'}</h3><p class="hint">文库 ${db.size} 篇 · 本机保存${st.sync?' · 上次更新 '+esc(st.sync):''}</p></div></div>
  <div class="summaryRow"><h3>阅读模式</h3>${languageBar()}</div>
  ${L.native?check('translate','本机自动翻译英文标题和摘要',st.translate):'<p class="hint">内置 Python 翻译在 桌面版中提供。</p>'}
- ${window.XYS_WINDOWS?'<p class="hint">首次翻译会从 PyPI 下载约 20 MB 的运行组件，校验后在本机复用。论文内容留在本机。</p>':''}
+ ${window.XYS_WINDOWS?'<p class="hint">翻译模型和运行组件已内置。首次使用会在本机解压，可离线翻译本地 PDF。</p>':''}
  ${transState.failure?'<p class="hint">'+esc(transState.failure)+'</p>':''}
  ${transState.failure?btn('retryTranslate','refresh-cw','翻译暂停，重试','','soft'):''}
  <p class="hint">${!L.native?'可离线查询中英文术语。':window.XYS_FULL?'标题由 OPUS-MT 快速翻译。打开论文时，摘要和 PDF 正文优先使用混元 MT2，支持 GPU 加速，必要时回退至 CPU 或 OPUS-MT。':'标题、摘要和 PDF 正文均使用本机 OPUS-MT，通过 CPU 翻译。'} 译文缓存在本机，两个版本各自保存。</p>

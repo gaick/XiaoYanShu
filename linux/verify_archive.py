@@ -107,7 +107,7 @@ def exercise(app, tmp):
         client.request('/rpc', {'type':'hello'}, auth=False, status=403)
         client.request('/rpc', {'type':'fetch', 'url':'http://127.0.0.1/'}, status=400)
         info = client.rpc('hello')
-        check(info['full'] == full and info['version'] == '0.8.0', 'Edition or release mismatch')
+        check(info['full'] == full and info['version'] == '0.8.1', 'Edition or release mismatch')
         title = client.translate('title', 'Assessing groundwater quality with machine learning', 'opus')
         text = 'The study area lies between two rivers connected by a broad valley.'
         expected = 'hy-cpu' if full else 'opus'

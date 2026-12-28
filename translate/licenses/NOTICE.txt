@@ -1,4 +1,4 @@
-小研书 0.8.0 本地英译中组件 / Local English-to-Chinese translation
+小研书 0.8.1 本地英译中组件 / Local English-to-Chinese translation
 
 翻译流程改编自 XiaoGitPlus 的 translate.py。
 Based on duanju9/XiaoGitPlus, commit 3a0d45ad2eec6439b8aab08e8dd5279923bf0f42
@@ -33,18 +33,19 @@ https://github.com/google/sentencepiece/tree/v0.2.1
 Copyright Google LLC. Apache License 2.0, see SP-LICENSE.txt.
 Windows x64 wheel, training data and source wrappers omitted.
 
-Windows x64 runtime dependencies
-The Windows executables do not include NVIDIA cuDNN (unused), Microsoft
-vcruntime140*.dll or Intel libiomp5md.dll. Microsoft Visual C++ x64 is
-a system prerequisite. Intel OpenMP is obtained separately from the official
-CTranslate2 wheel on PyPI on first use, unless already cached. For offline
-setup, place this exact wheel next to the application executable.
-https://pypi.org/project/ctranslate2/4.9.0/#files
-File: ctranslate2-4.9.0-cp311-cp311-win_amd64.whl
-SHA-256: a81306ee947ff9e8fdffd016c9131801c56472a89c50161a00dc802bd55d47b9
-Only ctranslate2/libiomp5md.dll is extracted and cached.
-DLL SHA-256: 982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f
-Vendor runtimes retain their respective terms.
+Intel OpenMP Runtime for Windows x64, 2025.3.0.640
+Copyright (C) 1997-2025, Intel Corporation. All rights reserved.
+https://www.nuget.org/packages/intelopenmp.redist.win/2025.3.0.640
+Redistributed without modification under the Intel Simplified Software
+License (October 2022). See Intel-OpenMP-LICENSE.txt and
+Intel-OpenMP-THIRD-PARTY.txt. Additional oneTBB notices referenced by
+Intel are in Intel-oneTBB-LICENSE.txt and Intel-oneTBB-THIRD-PARTY.txt
+from https://www.nuget.org/packages/inteltbb.redist.win/2022.3.0.380
+No separate oneTBB runtime is shipped.
+NuGet package SHA-256: a4212c4aec3e528864d56d8b0c87103cd5c21a888d1985124909a1f85624a449
+libiomp5md.dll SHA-256: 982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f
+The Windows executables omit NVIDIA cuDNN (unused) and vcruntime140*.dll.
+Microsoft Visual C++ x64 is a system prerequisite.
 
 PDF layout on Windows x64
 pypdfium2 5.16.1, pypdfium2 contributors, Apache-2.0 / BSD-3-Clause.
@@ -55,6 +56,5 @@ The complete wheel, including its PDFium and dependency notices, is installed
 under ../lib/. Keep pypdfium2-5.16.1.dist-info/licenses/ intact.
 The runtime entry point pdf_layout.py is built from translate/layout_public.py.
 
-翻译和版面分析在本机进行。首次翻译所需的 Windows 运行库可从本地安装，
-也可从 PyPI 获取。获取依赖时不上传原文。自动译文可能出现数值、术语和
+翻译和版面分析在本机进行，首次翻译无需联网。自动译文可能出现数值、术语和
 结论错误，引用之前请核对原文。

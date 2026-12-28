@@ -1,6 +1,6 @@
-# 小研书 0.8.0 第三方组件与来源说明
+# 小研书 0.8.1 第三方组件与来源说明
 
-除单独标注的旧版脚本外，本项目原创部分采用 **MIT + NO CLAUDE License（MITNC-1.0）**，以随附的 [LICENSE](LICENSE-XiaoYanShu.txt) 为准。许可模板见 [The Shop 发布的 MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。第三方代码、数据、模型、图片、字体和可选组件分别保留各自的许可和署名。
+除单独标注的旧版脚本外，本项目原创部分采用 **MIT + NO CLAUDE License（MITNC-1.0）**，以仓库根目录的 [LICENSE](LICENSE) 为准。许可模板见 [The Shop 发布的 MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。第三方代码、数据、模型、图片、字体和可选组件分别保留各自的许可和署名。
 
 Windows x64 和 Linux x86-64 的轻量版、全量版均支持双语 PDF 阅读和本地翻译。下列组件按平台和版本分别列出。
 
@@ -35,13 +35,14 @@ Windows 版在首次翻译时将运行时解压至 `%LOCALAPPDATA%\XiaoYanShu\Tr
 | [SentencePiece 0.2.1](https://github.com/google/sentencepiece/tree/v0.2.1) | 英文分词、模型结果解码，省去部分训练资源和源代码封装。 | Google LLC，[Apache License 2.0](https://github.com/google/sentencepiece/blob/v0.2.1/LICENSE)，见 `licenses/SP-LICENSE.txt`。 |
 | [Argos Translate 英译中 1.9 模型包](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) | 使用 OPUS-MT 模型权重、词表及 SentencePiece 模型。以上文件保持原样，未打包不使用的 Stanza 资源。 | 原始 OPUS 模型采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。作者 Jörg Tiedemann、Santhosh Thottingal。见 [OPUS-MT – Building open translation services for the World，EAMT 2020](https://aclanthology.org/2020.eamt-1.61/) 及 `translate-en_zh-1_9/README.md`。 |
 
-### Windows 首次翻译
+### Windows 本机翻译
 
-Windows 发布包不含以下三类运行库。各厂商提供的文件保留原有条款。
+轻量版和全量版在构建时装入推理库和模型，首次翻译只解压本机资源。使用时无需连接模型站点或 PyPI。
 
+* [Intel OpenMP 2025.3.0.640](https://www.nuget.org/packages/intelopenmp.redist.win/2025.3.0.640) 提供原样分发的 `libiomp5md.dll`。Copyright (C) 1997-2025, Intel Corporation. All rights reserved. 完整许可和第三方声明见 `licenses/Intel-OpenMP-LICENSE.txt` 和 `licenses/Intel-OpenMP-THIRD-PARTY.txt`。构建脚本核对 NuGet 包、DLL 和许可文件，并确认 DLL 与 CTranslate2 所需的版本逐字节一致。
+* 上述第三方声明另引用 [oneTBB 2022.3.0.380](https://www.nuget.org/packages/inteltbb.redist.win/2022.3.0.380) 的声明，随附 `licenses/Intel-oneTBB-LICENSE.txt` 和 `licenses/Intel-oneTBB-THIRD-PARTY.txt`。没有单独打包 oneTBB 运行库。
 * OPUS-MT 使用 CPU。全量版的混元模型可使用 Vulkan。两者均不使用 NVIDIA cuDNN，未打包 `cudnn64_9.dll`。
 * `vcruntime140*.dll` 由系统安装的 [Microsoft Visual C++ x64 运行库](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 提供。
-* 首次翻译时，如本地尚未准备好 [Intel OpenMP](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-1/openmp-support-libraries.html)，程序从 [PyPI 的 CTranslate2 4.9.0 发布页](https://pypi.org/project/ctranslate2/4.9.0/#files) 下载约 20 MB 的 `ctranslate2-4.9.0-cp311-cp311-win_amd64.whl`。离线安装时请将该 wheel 原样放在小研书 EXE 同一目录。程序校验整个 wheel 的 SHA-256，只提取 `libiomp5md.dll`，再次核验 DLL 的 SHA-256 后缓存。两项校验值见 `translate/licenses/NOTICE.txt`。获取运行库时不上传论文内容。
 
 ### Linux x86-64
 

@@ -1,4 +1,4 @@
-"""小研书 0.8.0 • Single-user desktop bridge. Requires Python 3.11+, stdlib only."""
+"""小研书 0.8.1 • Single-user desktop bridge. Requires Python 3.11+, stdlib only."""
 from __future__ import annotations
 
 import argparse
@@ -144,7 +144,7 @@ def remote(url, pdf=False):
         conn = PublicHTTPS(host, timeout=12 if pdf else 8, context=tls_context())
         try:
             conn.request('GET', path, headers={
-                'User-Agent': 'XiaoYanShu/0.8.0 (+https://github.com/gaick/XiaoYanShu)',
+                'User-Agent': 'XiaoYanShu/0.8.1 (+https://github.com/gaick/XiaoYanShu)',
                 'Accept': 'application/pdf' if pdf else 'application/json',
                 'Accept-Encoding': 'identity', 'Connection': 'close'})
             response = conn.getresponse()
@@ -355,7 +355,7 @@ def static(path):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'XiaoYanShu/0.8.0'
+    server_version = 'XiaoYanShu/0.8.1'
     sys_version = ''
 
     def log_message(self, *args):
@@ -492,7 +492,7 @@ class Desktop(ThreadingHTTPServer):
         if action in ('hello', 'ping'):
             if msg.get('doc'):
                 self.docs.get(msg['doc'])
-            return dict(ok=True, full=self.runtime.full, version='0.8.0')
+            return dict(ok=True, full=self.runtime.full, version='0.8.1')
         if action == 'quit':
             return dict(ok=True)
         if action == 'translate':
@@ -561,7 +561,7 @@ def create_server(port=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='小研书 0.8.0 · 本机阅读服务')
+    parser = argparse.ArgumentParser(description='小研书 0.8.1 · 本机阅读服务')
     parser.add_argument('--no-browser', action='store_true', help='在终端显示一次启动链接')
     parser.add_argument('--port', type=int, help='指定回环端口，0 表示测试用随机端口')
     options = parser.parse_args()

@@ -1,10 +1,10 @@
-# 小研书 v0.8.0 · Windows x64 宿主
+# 小研书 v0.8.1 · Windows x64 宿主
 
-[下载 Windows 轻量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Windows-x64-Lite.exe) · [下载 Windows 全量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/XiaoYanShu-Windows-x64-Full.exe) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.0/SHA256SUMS.txt) · [Linux 下载与运行](../README.md#start)
+[下载 Windows 轻量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Lite.exe) · [下载 Windows 全量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Full.exe) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/SHA256SUMS.txt) · [Linux 下载与运行](../README.md#start)
 
-Windows 需要 [Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)、[Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe) 和 .NET Framework 4.8。下载后双击 EXE 即可。两版都已内置翻译模型。首次翻译会从 PyPI 下载约 20 MB 的 CTranslate2 官方安装包，核对安装包和 `libiomp5md.dll` 的 SHA-256，仅提取并缓存这个 DLL。
+**下载一个 EXE，双击打开。** 轻量版和全量版都内置翻译模型、Python 和 Intel OpenMP。首次使用只需等待本机解压。即使没有网络，也可以从侧栏选择「打开 PDF」翻译本地英文论文。检索和更新论文仍需联网。
 
-**Windows 离线准备**　提前下载 [ctranslate2-4.9.0-cp311-cp311-win_amd64.whl](https://files.pythonhosted.org/packages/c8/c3/99c3155ac369fde882f53333558ff89aabcee910140318c2338bd1256d5b/ctranslate2-4.9.0-cp311-cp311-win_amd64.whl)，保留原文件名，放在 EXE 同一目录再启动。无需解压或安装 Python。
+系统需要 [Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)、[Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe) 和 .NET Framework 4.8。已有这些组件的电脑无需重复安装。
 
 两版 EXE 均内置 CPython、OPUS-MT、PDF.js 与 pypdfium2 5.16.1。全量版还包含腾讯混元 Hy-MT2 量化模型和本机推理程序。软件从内嵌资源加载界面，Windows 版不监听端口。检索请求由本机发出，外部链接交给系统默认浏览器。
 
@@ -45,9 +45,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Output .\bu
 
 **基础构建**使用 `-NoPdfLayout`。构建脚本不会编译 `PdfReader.cs`，也不会打包双语阅读站点、版面解析脚本或 PDFium。要保留离线翻译，请在 `..\translate\portable` 中准备包含 Python、`worker.py`、词表、依赖、模型和许可文件的翻译运行时，或用 `-RuntimeDir` 指定其目录。翻译资源按允许清单打包，使用独立的 `translator-basic.zip` 缓存。传入 `-NoTranslator` 或未找到完整翻译运行时会生成不含离线翻译的版本。
 
-**发行构建**启用 `-RequireReader`。脚本检查 `PdfReader.cs`、PDF.js 主模块与工作线程、PDFium 依赖，以及打包后的 `pdf_layout.py`。该解析器来自 [translate/layout_public.py](../translate/layout_public.py)。双栏页面默认从 `app\pdf` 加载，可用 `-ReaderDir` 指定。全量构建还需 `-Full -RuntimeDir ..\xys7\full`。应用不会将完整 PyPI wheel 打包进 EXE。
+**发行构建**启用 `-RequireReader`。脚本检查 `PdfReader.cs`、PDF.js 主模块与工作线程、PDFium 依赖，以及打包后的 `pdf_layout.py`。该解析器来自 [translate/layout_public.py](../translate/layout_public.py)。双栏页面默认从 `app\pdf` 加载，可用 `-ReaderDir` 指定。全量构建还需 `-Full -RuntimeDir ..\xys7\full`。构建时从 Intel 的 NuGet 发行包提取 OpenMP，核对 DLL 和随附许可。发布前在仓库根目录运行 `.\desktop\verify-offline.ps1`，检查两个 EXE 在没有缓存且翻译进程禁用网络时能否翻译标题、摘要和 PDF 正文。
 
-**能力检测**可由主站发送 `{type:"capabilities",id:"1"}`，宿主按原 ID 返回 `{type:"capabilities",id:"1",ok:true,version:"0.8.0",translation:true,pdfLayout:true,nativePdf:true}`。三个布尔值分别反映当前构建是否支持离线翻译、双语版面阅读和原文预览。
+**能力检测**可由主站发送 `{type:"capabilities",id:"1"}`，宿主按原 ID 返回 `{type:"capabilities",id:"1",ok:true,version:"0.8.1",translation:true,pdfLayout:true,nativePdf:true}`。三个布尔值分别反映当前构建是否支持离线翻译、双语版面阅读和原文预览。
 
 ## 本地数据
 

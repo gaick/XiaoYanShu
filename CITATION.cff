@@ -4,8 +4,8 @@ title: "小研书 · XiaoYanShu"
 type: software
 authors:
   - name: "XiaoYanShu contributors"
-version: "0.8.0"
-url: "https://github.com/gaick/XiaoYanShu/releases/tag/v0.8.0"
+version: "0.8.1"
+url: "https://github.com/gaick/XiaoYanShu/releases/tag/v0.8.1"
 repository-code: "https://github.com/gaick/XiaoYanShu"
 license-url: "https://github.com/gaick/XiaoYanShu/blob/main/LICENSE"
 keywords:

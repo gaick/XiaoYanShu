@@ -1,13 +1,13 @@
-name: XiaoYanShu v0.8.0
+name: XiaoYanShu v0.8.1
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-0.8.0.yml']
+    paths: ['.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
-concurrency: release-0.8.0
+concurrency: release-0.8.1
 
 jobs:
   build:
@@ -39,6 +39,10 @@ jobs:
       - name: Build Windows applications and verify translation and PDF layout
         if: runner.os == 'Windows'
         run: python -X utf8 build.py both
+      - name: Verify first translation offline in both Windows executables
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\desktop\verify-offline.ps1
       - name: Build and test Linux archives
         if: runner.os == 'Linux'
         run: |
@@ -71,7 +75,7 @@ jobs:
           path: dist
           pattern: release-*
           merge-multiple: true
-      - name: Verify the four files and publish v0.8.0
+      - name: Verify the four files and publish v0.8.1
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,7 +89,7 @@ jobs:
           done
           sha256sum "${files[@]}" > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release create v0.8.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "小研书 v0.8.0 · Windows 与 Linux 轻量版 / 全量版" \
-            --notes-file ../docs/RELEASE-0.8.0.md --latest "${files[@]}" SHA256SUMS.txt
-          gh release view v0.8.0 --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets
+          gh release create v0.8.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "小研书 v0.8.1 · Windows 与 Linux 轻量版 / 全量版" \
+            --notes-file ../docs/RELEASE-0.8.1.md --latest "${files[@]}" SHA256SUMS.txt
+          gh release view v0.8.1 --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets

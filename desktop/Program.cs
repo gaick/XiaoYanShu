@@ -20,13 +20,13 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("小研书 · 论文阅读器")]
 [assembly:AssemblyDescription("小研书 · 论文阅读器")]
 [assembly:AssemblyProduct("小研书")]
-[assembly:AssemblyVersion("0.8.0.0")]
-[assembly:AssemblyFileVersion("0.8.0.0")]
+[assembly:AssemblyVersion("0.8.1.0")]
+[assembly:AssemblyFileVersion("0.8.1.0")]
 [assembly:AssemblyInformationalVersion(Program.ReleaseVersion)]
 
 internal static class Program
 {
-    internal const string ReleaseVersion = "0.8.0";
+    internal const string ReleaseVersion = "0.8.1";
 #if HYBRID
     internal const string Edition = "全量版";
 #else
