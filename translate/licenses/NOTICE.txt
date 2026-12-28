@@ -1,4 +1,4 @@
-小研书 0.8.1 本地英译中组件 / Local English-to-Chinese translation
+小研书 0.10.0 本地英译中组件 / Local English-to-Chinese translation
 
 翻译流程改编自 XiaoGitPlus 的 translate.py。
 Based on duanju9/XiaoGitPlus, commit 3a0d45ad2eec6439b8aab08e8dd5279923bf0f42

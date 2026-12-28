@@ -1,4 +1,4 @@
-name: XiaoYanShu v0.8.1
+name: XiaoYanShu v0.11.1
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-concurrency: release-0.8.1
+concurrency: release-0.11.1
 
 jobs:
   build:
@@ -43,11 +43,18 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: .\desktop\verify-offline.ps1
+      - name: Verify encrypted credentials across Windows upgrades
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tests/model-vault.ps1
       - name: Build and test Linux archives
         if: runner.os == 'Linux'
         run: |
           python build.py web
           python linux/test_server.py
+          python linux/test_model_store.py
+          python linux/test_updates.py
+          python tests/providers10.py
           python linux/runtime.py --target runtime --full
           python linux/package.py
           python linux/verify_archive.py outputs/*.tar.gz
@@ -75,7 +82,7 @@ jobs:
           path: dist
           pattern: release-*
           merge-multiple: true
-      - name: Verify the four files and publish v0.8.1
+      - name: Verify the four files and publish v0.11.1
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,7 +96,7 @@ jobs:
           done
           sha256sum "${files[@]}" > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release create v0.8.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "小研书 v0.8.1 · Windows 与 Linux 轻量版 / 全量版" \
-            --notes-file ../docs/RELEASE-0.8.1.md --latest "${files[@]}" SHA256SUMS.txt
-          gh release view v0.8.1 --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets
+          gh release create v0.11.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "小研书 v0.11.1 · PDF 选句问答、按论文查对话、加密记住密钥" \
+            --notes-file ../docs/RELEASE-0.11.1.md --latest "${files[@]}" SHA256SUMS.txt
+          gh release view v0.11.1 --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets

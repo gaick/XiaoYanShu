@@ -1,0 +1,57 @@
+/* Keep tool buttons inside the flex item at intermediate widths.
+   The title can ellipsize, and the page navigator wraps on small screens. */
+header .actions{min-width:max-content}
+@media(max-width:380px){
+ header{padding:0 6px}
+ nav{gap:1px}
+ nav i{margin:0 3px}
+ nav button{min-width:27px;padding:0 4px}
+ #fit{width:44px}
+ #toggle{min-width:72px;padding:0 8px}
+ .title img{display:none}
+}
+#xys-pdf-model{color:#196c63;gap:6px;position:relative;flex-shrink:0}
+#xys-pdf-model[data-ready=true]::after{content:"";height:6px;width:6px;background:#15a58b;border-radius:50%}
+#xys-selection-menu{position:fixed;inset:auto;z-index:30;display:flex;width:max-content;max-width:calc(100vw - 16px);align-items:center;gap:2px;margin:0;padding:5px;border:1px solid #c4ded9;border-radius:11px;background:#fff;box-shadow:0 3px 9px #18383f12,0 10px 32px #12343b26;user-select:none}
+#xys-selection-menu button{background:transparent;border:0;color:#24434b;line-height:1;height:33px;padding:0 10px;border-radius:7px;font-weight:600}
+#xys-selection-menu button:first-child{color:white;background:#087f73}
+#xys-selection-menu button:hover{background:#ebf7f4;color:#056c5f}
+#xys-selection-menu button:first-child:hover{background:#086c63;color:white}
+#xys-selection-menu button:last-child{border-left:1px solid #e2ecea;border-radius:0 6px 6px 0;padding:0 7px;color:#638087}
+#xys-assistant{width:min(592px,95vw)}
+#xys-assistant .xai-head{padding:13px 20px}
+.xai-switch{display:flex;gap:4px;background:#eff4f4;border-radius:10px;padding:4px}
+.xai-switch button{position:relative;background:transparent;border:0;color:#526569;height:32px}
+.xai-switch button[data-ready=true][aria-pressed=false]::after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#058474}
+.xai-switch button[aria-pressed=true]{background:#fff;color:#08776a;box-shadow:0 1px 5px #2b535720;font-weight:600}
+.xa-body{overflow:auto;overflow-anchor:none;min-height:0;overscroll-behavior:contain;padding:17px 24px 18px;scrollbar-width:thin}
+.xa-label,.xa-options,#xa-config-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xa-label{font-size:12px;color:#597077}
+.xa-label button,.xa-options button,#xa-sources button{background:none;color:#146e63;min-width:0;border:0;padding:0 3px;height:auto;font-size:12px}
+.xa-label svg{height:14px;width:14px}
+#xa-quote{margin:9px 0 18px;padding:11px 14px;border-left:3px solid #48aa9a;background:#f3f8f7;color:#223d43;border-radius:0 8px 8px 0;font-size:15px;max-height:19vh;overflow:auto;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+#xa-quote:lang(en){font:17px/1.55 Georgia,"Times New Roman",serif}
+#xa-prompt label{font-weight:600}
+#xa-question{resize:vertical;height:88px;min-height:66px;max-height:26vh;line-height:1.65}
+#xa-translate-note{font-size:13px;color:#496067}
+.xa-options{margin:14px 0 12px;font-size:13px;flex-wrap:wrap}
+.xa-options label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#xa-related{width:15px;height:15px;accent-color:#087f73;margin:0}
+#xa-sources{max-height:24vh;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:0 12px;margin:0 0 13px}
+#xa-sources>div{padding:11px 0}
+#xa-sources>div+div{border-top:1px solid var(--line)}
+#xa-sources span{font-size:12px;color:#60747a;margin-left:10px}
+#xa-sources p{font:14px/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#405159;margin-top:4px}
+#xa-config-row{background:#f6f8f9;border-radius:9px;padding:11px;align-items:center}
+#xa-config{height:31px;padding:0 9px;max-width:44%;flex-shrink:0;color:#146e63}
+#xa-config span{text-overflow:ellipsis;overflow:hidden}
+#xa-config-row p{font-size:12px;line-height:1.6;color:#53676e;flex:1;overflow-wrap:anywhere}
+#xa-hint{font-size:12px;margin-right:auto;color:#61777c}
+#xa-send{min-width:96px}
+#xa-result{padding-top:16px}
+#xa-previous{overflow-wrap:anywhere;white-space:pre-wrap}
+#xa-output{font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#xa-output-title{color:#086b61;font-size:14px}
+@media(max-width:1160px){#xys-pdf-model span{display:none}#xys-pdf-model[data-ready=true]::after{position:absolute;right:3px;top:5px}}
+@media(max-width:760px){#xys-pdf-model,#refs,#help,#original{min-width:28px;padding:0 4px}.actions{gap:2px}.title{gap:4px}}
+@media(max-width:480px){.xai-switch button{padding:0 7px}.xa-body{padding:12px}#xa-config-row{align-items:start;flex-direction:column}#xa-config{max-width:100%}#xa-hint{max-width:55%}}

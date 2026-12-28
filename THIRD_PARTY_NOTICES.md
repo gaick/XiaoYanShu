@@ -1,4 +1,4 @@
-# 小研书 0.8.1 第三方组件与来源说明
+# 小研书 0.11.1 第三方组件与来源说明
 
 除单独标注的旧版脚本外，本项目原创部分采用 **MIT + NO CLAUDE License（MITNC-1.0）**，以仓库根目录的 [LICENSE](LICENSE) 为准。许可模板见 [The Shop 发布的 MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。第三方代码、数据、模型、图片、字体和可选组件分别保留各自的许可和署名。
 
@@ -11,12 +11,20 @@ Windows x64 和 Linux x86-64 的轻量版、全量版均支持双语 PDF 阅读�
 | [小 Git 书增强版 XiaoGitPlus](https://github.com/duanju9/XiaoGitPlus/tree/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42)，基于 [bigww41/xiaogit](https://github.com/bigww41/xiaogit) | `app/recommend.js` 把项目排序、兴趣权重和相邻位置调整适配到论文 DOI、期刊、主题、被引数及阅读记录。原实现和对应行号见 `app/NOTICE-XiaoGitPlus.txt`。 | Copyright © 2026 bigww41。[MIT](https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/LICENSE)，全文保留于 `app/LICENSE-XiaoGitPlus.txt` 和推荐脚本。 |
 | [Lucide Static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) | 从图标集中选取 SVG 路径，供主站和可选阅读界面的按钮、工具栏与导航使用。 | [Lucide 许可](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE)为 ISC，含源自 [Feather](https://github.com/feathericons/feather/blob/main/LICENSE) 的 MIT 部分。署名 Cole Bemis（2013–2022）及 Lucide Contributors（2022）。随附 `app/LICENSE-Lucide.txt`。 |
 
+模型连接参考 [XiaoGitPlus 的连接设置](https://github.com/duanju9/XiaoGitPlus/blob/e7620cb374cc2c968bf98b4e4a72fd086c43fe04/public/app.js#L2904-L2908)和[会话密钥交互](https://github.com/duanju9/XiaoGitPlus/blob/e7620cb374cc2c968bf98b4e4a72fd086c43fe04/public/app.js#L3020-L3028)。小研书自行实现 Windows、Linux 共用的 HTTPS 客户端、PDF 选句和上下文检索。外部模型由用户配置，可选 [DeepSeek](https://api-docs.deepseek.com/zh-cn/)、[OpenAI Responses](https://developers.openai.com/api/docs/guides/text)、[Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create)、[Gemini generateContent](https://aistudio.google.com/api-reference/generate-content/generate-content) 和 Chat Completions 兼容服务。发行包不含这些服务的密钥、额度或权重。
+
+首页近邻推荐将 [implicit v0.7.2](https://github.com/benfred/implicit/blob/v0.7.2/implicit/nearest_neighbours.py) 的 BM25 计权移植到 JavaScript，调整了平滑、归一化和反馈索引。Copyright © 2016 Ben Frederickson，[MIT 许可全文](app/LICENSE-implicit.txt)随包提供。偏好学习参考 [LinUCB](https://arxiv.org/abs/1003.0146)，相似内容重排参考 [MMR](https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf)。实现与评估见 [推荐说明](docs/RECOMMENDATION.md)。
+
+界面间距、控件状态和排版参考 Microsoft [Fluent 2 排版](https://fluent2.microsoft.design/typography)与[布局](https://fluent2.microsoft.design/layout)指南，以项目原有 HTML 和 CSS 实现。更新检查使用 [GitHub Releases](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)。
+
 ## 题录、全文与图片
+
+点击查找开放 PDF 可使用 [OpenAlex 开放位置](https://help.openalex.org/data/locations/)、[Europe PMC](https://europepmc.org/RestfulWebService)、[PubMed Central](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/) 和 arXiv 等线索。PDF 来自各原文来源，可能是预印本或作者稿，文献本身的许可与本程序分开。
 
 * [OpenAlex](https://help.openalex.org/data/licenses/) 提供题录、期刊、被引数、主题和开放版本线索。OpenAlex 自身的数据采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，各论文版本的许可另行标注。
 * [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 提供 DOI 题录和摘要补充。Crossref 提醒，部分摘要仍由作者或出版机构持有版权。
 * 论文摘要、全文、图表和用户打开的 PDF 均按原作及具体版本的许可使用。能够打开某个链接不代表获得了转载或再分发权限。本文和项目根许可不授予这些内容的额外权利。
-* 卡片配图来自 [Unsplash](https://unsplash.com/license)、[USGS](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)、[NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) 和 [Wikimedia Commons](https://commons.wikimedia.org/)。标题、作者、来源和使用条件逐张列在源码包根目录的 IMAGE_CREDITS.md。主题配图用于学术浏览，不能当作所配论文的图件或实证依据。
+* 卡片配图来自 [Unsplash](https://unsplash.com/license)、[USGS](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)、[NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) 和 [Wikimedia Commons](https://commons.wikimedia.org/)。标题、作者、来源和使用条件逐张列在源码包根目录的 IMAGE_CREDITS.md。小研书另用本地 SVG 绘制主题示意图和关键词卡片。封面只提示主题，不能当作所配论文的图件或实证依据。
 
 ## Windows 宿主
 

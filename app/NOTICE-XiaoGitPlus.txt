@@ -1,4 +1,4 @@
-小研书 · 个人版    推荐算法来源
+小研书 · 个人版    推荐算法与模型连接参考
 小 Git 书增强版（XiaoGitPlus）由 duanju9 在 bigww41/xiaogit 的基础上维护。
 https://github.com/duanju9/XiaoGitPlus/tree/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42
 
@@ -10,5 +10,9 @@ https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf
 
 主题与期刊穿插排序改编自 order 函数的近邻调整逻辑。
 https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/public/discovery.js#L98-L124
+
+模型连接参考小 Git 书的地址、模型名、API Key 设置和会话密钥交互。小研书的连接、PDF 选句、段落检索及问答由本项目实现。
+https://github.com/duanju9/XiaoGitPlus/blob/e7620cb374cc2c968bf98b4e4a72fd086c43fe04/public/app.js#L2904-L2908
+https://github.com/duanju9/XiaoGitPlus/blob/e7620cb374cc2c968bf98b4e4a72fd086c43fe04/public/app.js#L3020-L3028
 
 原代码遵循 MIT 许可，完整文本见 LICENSE-XiaoGitPlus.txt。

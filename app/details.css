@@ -1,0 +1,135 @@
+/* Scales from Microsoft Fluent 2 web typography and layout. Keep XiaoYanShu's brand palette. */
+:root{--radius:6px;--card-radius:10px;--control-height:36px;--edge:color-mix(in srgb,var(--line) 74%,var(--secondary));--rail-hover:color-mix(in srgb,var(--active) 46%,var(--panel))}
+body{font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:20px}
+button,input,select,textarea{font-family:inherit}
+button svg,a svg{stroke-width:1.75}
+h1{font-size:24px;line-height:32px;font-weight:600;letter-spacing:normal}
+h3{line-height:22px;font-weight:600}
+.brand{letter-spacing:0;gap:10px}
+.brand strong{font-weight:650}
+.brand img{width:33px;height:33px}
+#nav{gap:3px}
+.railitem,.sub{position:relative;border-radius:var(--radius)}
+.railitem.chosen::before{content:"";position:absolute;left:0;top:calc(50% - 9px);width:3px;height:18px;border-radius:2px;background:var(--teal)}
+.railitem:not(.chosen):hover{background:var(--rail-hover);color:var(--ink)}
+#nav .railitem svg{width:20px;height:20px}
+.local{border-radius:8px;background:var(--soft);margin:0;padding:12px 16px;text-align:left}
+.local:hover{background:var(--active)}
+.local .contour{display:none}
+.has-update .railitem[data-act=settings]::after{content:"";display:inline-block;width:7px;height:7px;background:var(--teal);border-radius:50%;position:absolute;right:10px;top:10px}
+.primary,.soft,.chip,.filter,.thin,.iconbtn,.bare,.react,dialog input:not([type=checkbox]),select,textarea,.tab{border-radius:var(--radius)}
+.iconbtn,.filter{border-color:var(--edge)}
+.primary,.soft,.iconbtn,.filter{font-size:14px;min-height:var(--control-height);height:auto;font-weight:500}
+.primary,.soft{padding-inline:15px}
+.primary{color:white;border:1px solid #047569;background:#087f76;box-shadow:inset 0 1px 0 #ffffff18}
+#search{height:38px;border-radius:7px;padding:0 12px;border:1px solid var(--edge);border-bottom-color:var(--muted)}
+#search:focus-within,.inside input:not([type=checkbox]):focus,.inside textarea:focus{border-color:var(--edge);border-bottom-color:var(--teal);box-shadow:inset 0 -1px var(--teal)}
+#q{font-size:14px}
+#tools{gap:8px}
+.bar{gap:10px}
+#topics{gap:4px}
+.tab,.tab.on{position:relative;font-weight:500;padding:9px 12px;line-height:20px}
+.tab.on{background:transparent;color:var(--ink);font-weight:600}
+.tab.on:after{position:absolute;content:"";left:12px;right:12px;bottom:1px;height:3px;border-radius:2px;background:var(--teal)}
+.tab.on:hover{background:var(--soft)}
+.filter{padding:0 12px;font-size:13px;min-height:32px}
+.pdf-only[aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:var(--active);font-weight:600}
+.feedStatus{font-size:13px;margin:0 1px 12px;min-height:28px}
+.rolling .tune{font-weight:500}
+.rolling .flowText small{font-size:12px}
+.paper,.journal,.ghost{border-radius:var(--card-radius);border-color:var(--line);box-shadow:0 1px 2px #0c25280a,0 2px 5px #0c252804}
+.paper:hover,.paper:focus-within{border-color:var(--edge);box-shadow:0 2px 8px #12262b12}
+.cover:hover img{transform:none}
+.cover img{image-rendering:auto}
+.cover.figure{background:#fff}
+.cover.figure img{object-fit:contain;padding:37px 10px 34px}
+.paper:has(.why) .cover.figure:after{display:none}
+.paper .access,.paper .haspdf,.paper .why{border-radius:5px;line-height:16px;font-size:12px;font-weight:500;gap:4px;min-height:24px;padding:4px 8px;box-shadow:0 1px 2px #0001}
+.paper .access,.paper .haspdf{background:#162426bf;top:10px}
+.paper .haspdf{right:10px}
+.paper .access{left:10px}
+.paper .why{left:10px;bottom:10px;background:#fffffff2}
+.paper .why:hover{background:white;box-shadow:0 1px 5px #11292928}
+.paper .haspdf:hover,.paper .haspdf:focus-visible{background:#087f76}
+.copy{padding:14px 16px 12px}
+.paper .source{gap:12px;line-height:18px}
+.paper .source button{font-weight:500;letter-spacing:0}
+.paper .text h2,.paper .text h2.en{font-size:16px;font-weight:600;line-height:23px;letter-spacing:0;margin:8px 0 6px;text-wrap:pretty}
+.paper .text h2:not(.en){line-height:24px}
+.paper .text p{font-size:13px;line-height:20px}
+.paper .text:hover h2{color:var(--teal)}
+.cardFoot{margin-top:12px;gap:6px}
+.paper .keyword{font-size:12px;line-height:16px;padding:3px 7px;border-radius:4px;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.keyword.primaryTag::before{display:none}
+.paper .keyword:hover{box-shadow:inset 0 0 0 1px var(--teal2);color:var(--teal)}
+.cardFoot .reactions{gap:2px}
+.reactions .react,.reactions .bare{height:30px;width:30px}
+.react:hover,.bare:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.cover:focus-visible{outline-offset:-4px;outline-color:white;box-shadow:inset 0 0 0 5px var(--teal)}
+dialog,dialog.xai{border-radius:12px}
+dialog::backdrop{background:#10252c54;backdrop-filter:blur(1px)}
+.modalhead h2{font-size:20px;line-height:28px;font-weight:600}
+.modalhead,.readhead{padding-block:14px}
+.inside{gap:16px}
+.inside>.hint,.prefs .hint{line-height:19px}
+#xys-version{padding:0 0 15px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+#xys-version>div,#xys-version label{display:flex;align-items:center;gap:8px}
+#xys-version button{margin-left:auto;min-height:32px;font-size:13px}
+#xys-version label{font-size:13px;line-height:20px;color:var(--secondary);cursor:pointer;width:fit-content}
+#xys-version input{width:15px;height:15px;padding:0;margin:0;accent-color:var(--teal)}
+#xys-version progress{accent-color:var(--teal);width:100%;height:8px}
+#xys-version .update-error{color:var(--hot)}
+@media(min-width:941px){
+ #rail{padding-inline:14px}
+ .railitem{font-size:14px;min-height:42px;gap:12px}
+ .brand{font-size:22px;margin:24px 14px 26px}
+}
+@media(max-width:940px){
+ #tools{gap:5px}
+ .filter,.iconbtn{padding-inline:9px}
+ .bar{gap:6px}
+ .moretopics{margin-left:-6px}
+}
+@media(max-width:615px){
+ .railitem.chosen::before{height:3px;top:0;left:calc(50% - 10px);width:20px}
+ .tab,.tab.on{font-size:13px;padding-inline:9px}
+ .pdf-only svg{display:none}
+ .filter{padding:0 8px}
+ .top .primary,.top .iconbtn{font-size:13px;min-height:33px;padding-inline:9px}
+}
+@media(max-width:420px){
+ .top h1{font-size:20px}
+ .top #tools{flex:0}
+ .top #tools .iconbtn{padding:0 7px;min-width:30px}
+ .top #tools .iconbtn span{display:none}
+ .inside,.modalhead{padding-inline:16px}
+}
+@media(forced-colors:active){.tab.on,.railitem.chosen,.pdf-only[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+
+.storage-entry,.space-foot,.space-group>div,.pdf-help>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.storage-entry{min-height:43px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-align:left}
+.storage-entry span{margin-left:auto;font-size:13px;color:var(--secondary)}
+.storage-entry:hover,.space-intro{background:var(--badge);color:var(--teal)}
+.space-intro{border-radius:12px;padding:14px 16px;line-height:1.55}
+.space-intro p{margin-top:5px;font-size:13px;color:var(--secondary)}
+.space-group{display:grid;gap:9px;border-bottom:1px solid var(--line);padding-bottom:15px}
+.space-group strong,.space-group [data-size]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.space-group strong{color:var(--teal)}
+.space-group .soft,.pdf-options .soft,.pdf-options .primary{width:fit-content;padding-inline:12px;min-height:34px;font-size:13px}
+.space-group.kept{font-size:14px;color:var(--secondary);gap:10px}
+.space-group.kept h3{font-size:15px;color:var(--ink)}
+.space-foot button{color:var(--teal);font-size:14px;padding:4px 0}
+#storage [role=status]:empty{display:none}
+.pdf-help{padding:18px 23px 23px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+.reader .pdf-help{flex:none;max-height:40dvh;overflow:auto;background:var(--badge);padding:10px 24px 14px;border-top:1px solid var(--line)}
+.pdf-help .bare{width:26px;height:26px}
+.pdf-help .hint{font-size:12px}
+.pdf-help .pdf-options{margin-top:10px;flex-wrap:wrap;justify-content:flex-start}
+.pdf-help a.primary{display:inline-flex;gap:6px;align-items:center}
+@media(max-width:620px){
+ .reader .pdf-help{padding-inline:14px}.pdf-help .pdf-options{gap:6px}
+ .reader .readfoot{flex-wrap:wrap}.reader .readfoot .spacer{display:none}
+ .pdf-options .soft,.pdf-options .primary{padding-inline:9px}
+ .storage-entry{flex-wrap:wrap}
+}

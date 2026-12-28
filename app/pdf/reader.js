@@ -17,7 +17,7 @@ host?.addEventListener('message',e=>pending.get(e.data?.id)?.(e.data))
 const scroll=$('scroll'), wrap=$('pages'), bar=$('bar')
 let doc, meta, pages=[], index=0, zoom=1, fraction=.5, drag=null, suppress=false, frame=0
 let ready=false, busy=false, paused=false, failure='', epoch=0, total=0, count=0, selected=null
-let db=null, storageOK=true
+let db=null, storageOK=true, modelContext=''
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
 const txt=e=>String(e?.message||e).slice(0,160)
 function alertUser(s=''){$('alert').hidden=!s;$('alert').textContent=s}
@@ -47,20 +47,19 @@ function retrieve(){
     req.onsuccess=()=>{
      const r=req.result
      if(!Array.isArray(r)||r.length!==p.blocks.length)return
-     p.blocks.forEach((b,i)=>{if(r[i]?.src===b.text&&usable(b,r[i].zh)){b.zh=r[i].zh;b.engine=r[i].engine}})
+     p.blocks.forEach((b,i)=>{if(r[i]?.src===b.text&&usable(b,r[i].zh)){b.zh=XysType.machine(r[i].zh,b.text,modelContext);b.engine=r[i].engine}})
     }
    }
   }catch{fallback()}
  })
 }
-function write(p,clear=false){
+function write(p){
  if(!db)return
  try{
   const tr=db.transaction('translations','readwrite')
   tr.onabort=()=>{storageOK=false;status()}
   const st=tr.objectStore('translations')
-  if(clear)st.delete(key(p.i))
-  else st.put(p.blocks.map(b=>({src:b.text,zh:b.zh||'',engine:b.engine})),key(p.i))
+  st.put(p.blocks.map(b=>({src:b.text,zh:b.zh||'',engine:b.engine})),key(p.i))
  }catch{storageOK=false}
 }
 function pageRow(p,i){
@@ -121,7 +120,7 @@ async function translate(){
   if(!Array.isArray(texts)||texts.length!==batch.length)throw Error('翻译结果不完整，请重试。')
   for(const [j,b] of batch.entries()){
    if(!usable(b,texts[j])){b.missed=true;if(selected===b)pairText(b);continue}
-   b.zh=XysType.chinese(texts[j]);b.engine=backend;count++
+   b.zh=XysType.machine(texts[j],b.text,modelContext);b.engine=backend;count++
    if(p.rendered)overlay(p,b)
    if(selected===b)pairText(b)
   }
@@ -134,7 +133,7 @@ function differentNumbers(b){
  return b.zh&&numbers(b.source)!==numbers(b.zh)
 }
 function pairText(b){
- $('en').textContent=b.text
+ if($('en').textContent!==b.text)$('en').textContent=b.text
  $('engineLabel').textContent='中文机译 · '+XysType.engine(b.engine)
  const warning=[differentNumbers(b)?'两侧的数字可能不一致，请核对原文。':'',XysType.risk(b.source,b.zh)].join('')
  $('numbers').hidden=!warning
@@ -145,6 +144,8 @@ function pairText(b){
 function expand(p,b){
  if(suppress)return
  selected=b
+ $('pair').dataset.page=p.i+1
+ $('pair').dataset.block=p.blocks.indexOf(b)
  $('heading').textContent=`第 ${p.i+1} 页 · 第 ${p.blocks.indexOf(b)+1} 段`
  pairText(b)
  $('pair').showModal()
@@ -240,6 +241,7 @@ function overlay(p,b){
  el.onmouseleave=()=>{el.classList.remove('active');b.mark.classList.remove('active')}
 }
 function unmount(p){
+ window.XysSelection?.unmount(p)
  p.serial++
  p.task?.cancel();p.task=null
  p.processing=false;p.rendered=false
@@ -336,6 +338,7 @@ function pan(){
 let qualityTimer
 function resize(z=zoom,anchor=scroll.clientHeight*.35){
  if(!pages.length)return
+ window.XysSelection?.clear()
  const current=pages.find(p=>p.row.offsetTop+p.height>=scroll.scrollTop+anchor)||pages[index]
  const at=(scroll.scrollTop+anchor-current.row.offsetTop)/(current.height||1)
  const first=!current.height
@@ -385,13 +388,25 @@ function bind(){
   else paused=!paused
   status();translate()
  }
- $('forget').onclick=()=>{
-  if(!ready)return
-  if(!window.confirm('要清除这篇论文在本机的译文缓存吗？此操作不会改动 PDF。'))return
-  epoch++;paused=true;failure=''
+ $('forget').onclick=async()=>{
+  if(!ready||!db)return
+  if(!window.confirm('删除这篇论文在当前版本的 PDF 译文？下次需要重新翻译。原文件、收藏、摘要和其他论文都会保留。'))return
+  const wasPaused=paused
+  epoch++;paused=true;ready=false;$('forget').disabled=true;status()
+  try{
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('translations','readwrite')
+    tx.oncomplete=resolve;tx.onabort=reject
+    const store=tx.objectStore('translations')
+    for(const p of pages)store.delete(key(p.i))
+   })
+  }catch{
+   paused=wasPaused;ready=true;$('forget').disabled=false;status();translate()
+   $('info').close();alertUser('删除未完成，原有译文已保留。');return
+  }
+  ready=true;$('forget').disabled=false;failure=''
   for(const p of pages){
-   write(p,true)
-   for(const b of p.blocks){delete b.zh;delete b.missed}
+   for(const b of p.blocks){delete b.zh;delete b.missed;delete b.engine}
    if(p.rendered||p.processing)unmount(p)
   }
   recalc();status();schedule();alertUser();$('info').close()
@@ -409,7 +424,7 @@ function bind(){
   setTimeout(()=>el.innerHTML=icon('copy'),1800)
  })
  document.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||e.target.tagName==='INPUT')return
+  if(document.querySelector('dialog[open]')||e.target.closest('input, textarea, [contenteditable], [data-xys-tool]'))return
   if(e.ctrlKey&&['+','=','-','0'].includes(e.key)){e.preventDefault();resize(e.key==='0'?1:zoom+(e.key==='-'?-.15:.15))}
   if(['ArrowLeft','ArrowRight','Home','End','PageDown','PageUp'].includes(e.key)){
    e.preventDefault()
@@ -460,8 +475,13 @@ async function start(){
  if(!info.pages||info.pages.length!==doc.numPages)throw Error(info.error||'版面与原文页数不符，请使用原版 PDF。')
  pages=info.pages.map(pageRow)
  if(!pages.length)throw Error('未能读取页面。')
+ const intro=pages[0].blocks.map(b=>b.text).join(' ').slice(0,3800)
+ if(XysType.transformerContext(intro))modelContext=intro
  db=await store
+ $('forget').disabled=!db
  await retrieve()
+ window.XysSelection?.install({pages,scroll,bar})
+ window.XysAssistant?.init?.({pages,meta,send,jumpPage:n=>jump(n-1)})
  recalc()
  ready=true
  $('loading').hidden=true
@@ -484,4 +504,3 @@ function problem(message){
  $('forget').disabled=true
 }
 start().catch(e=>problem(txt(e)))
-

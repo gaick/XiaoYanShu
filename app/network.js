@@ -1,12 +1,13 @@
 /* 小研书 · Public bibliographic feeds. No credentials and no third-party scripts.
- * A query goes only to /works on OpenAlex, falling back to Crossref. Neither
+ * Searches use OpenAlex and Crossref. An explicit request for an online PDF
+ * can also look up its DOI on Europe PMC if known links fail. Neither
  * reading history nor the rest of the local library is sent to either API.
  */
 (() => {
   "use strict";
   const oaRoot = "https://api.openalex.org/works?";
   const crRoot = "https://api.crossref.org/works?";
-  const selected = "title,doi,publication_date,primary_location,best_oa_location,authorships,open_access,cited_by_count,abstract_inverted_index,primary_topic,type,language,keywords";
+  const selected = "title,doi,publication_date,primary_location,best_oa_location,locations,authorships,open_access,cited_by_count,abstract_inverted_index,primary_topic,type,language,keywords";
   const crFields = "DOI,title,author,published,published-online,published-print,container-title,is-referenced-by-count,type,abstract,publisher,subject";
   const webview = window.chrome?.webview;
   const pending = new Map(), inFlight = new Map();
@@ -113,6 +114,243 @@
     if (!tags.length) tags.push(field==="水文地质" ? "水文地质勘查" : field);
     return {field,tags};
   }
+  // A URL in open_access.oa_url is often an HTML page. Only accept a PDF
+  // declared by an open location or a canonical link for a known archive.
+  // Do not use OpenAlex's metered content_urls, subscription text-mining
+  // endpoints, or arbitrary URL templates derived from a publisher DOI.
+  const arxivId=/^(?:\d{4}\.\d{4,5}|[a-z][a-z0-9.-]*\/\d{7})(?:v\d+)?$/i;
+  const pmcId=/^PMC\d{1,10}(?:\.\d{1,3})?$/i;
+  const pmcPath=/^\/(?:pmc\/)?articles\/(PMC\d{1,10}(?:\.\d{1,3})?)(?:\/|$)/i;
+  const doiLink=/^(?:dx\.)?doi\.org$|^(?:api|content)\.openalex\.org$/i;
+  const reputable=/^(?:arxiv\.org|aclanthology\.org|openreview\.net|openaccess\.thecvf\.com|proceedings\.mlr\.press|(?:www\.)?jmlr\.org|pmc-oa-opendata\.s3\.amazonaws\.com|europepmc\.org|(?:[\w-]+\.)?copernicus\.org|zenodo\.org|pubs\.usgs\.gov)$/;
+  function https(value) {
+    if (typeof value!=="string"||value.length>2048||/[\x00-\x1f\\]/.test(value)) return null;
+    try {
+      const u=new URL(value);
+      if (!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||doiLink.test(u.hostname)||
+          !/\.[a-z]{2,}$/i.test(u.hostname)||/\.(?:localhost|local|internal|lan|invalid)$/i.test(u.hostname)) return null;
+      u.protocol="https:"; u.hash="";
+      return u;
+    } catch { return null; }
+  }
+  function candidates(doi,locations,oa) {
+    const ranked=new Map();
+    function add(value,score) {
+      const u=https(value);
+      if(!u||u.pathname==="/"||/\.(?:html?|xml|zip)$/i.test(u.pathname))return;
+      if(window.XysPdfHosts && !window.XysPdfHosts.has(u.hostname))return;
+      const rank=score+(reputable.test(u.hostname)?10:0);
+      if(!ranked.has(u.href)||ranked.get(u.href)<rank)ranked.set(u.href,rank);
+    }
+    function arxiv(id) {
+      if(arxivId.test(id))add("https://arxiv.org/pdf/"+id,5);
+    }
+    function pmc(id) {
+      if(!pmcId.test(id))return;
+      // PMC publishes its open PDF objects at NLM's public S3 bucket. No
+      // scraping the HTML reader or bypassing its browser-only checks.
+      const base=id.toUpperCase(),v=base.includes(".")?base:base+".1";
+      add("https://pmc-oa-opendata.s3.amazonaws.com/"+v+"/"+v+".pdf",2);
+      if(!base.includes("."))add("https://europepmc.org/articles/"+base+"?pdf=render",1);
+    }
+    function visit(url,declared=false,score=0) {
+      const u=https(url);
+      if(!u)return;
+      const host=u.hostname,path=u.pathname;
+      if(["arxiv.org","www.arxiv.org","export.arxiv.org"].includes(host)){
+        const match=path.match(/^\/(?:abs|pdf|html)\/(.+?)(?:\.pdf)?$/);
+        if(match)arxiv(match[1]);
+        return;
+      }
+      if(["www.ncbi.nlm.nih.gov","pmc.ncbi.nlm.nih.gov","europepmc.org"].includes(host)){
+        const id=path.match(pmcPath)?.[1];
+        if(id)pmc(id);
+        if(host==="europepmc.org"&&id&&u.search==="?pdf=render")add(u.href,score);
+        return;
+      }
+      if(host==="openreview.net"&&/^\/(?:forum|pdf)$/.test(path)){
+        const id=u.searchParams.get("id");
+        if(/^[a-z0-9_-]{1,128}$/i.test(id||""))add("https://openreview.net/pdf?id="+id,3);
+        return;
+      }
+      if(host==="aclanthology.org"&&/^\/[\w-]+(?:\.[\w-]+)*\/?$/.test(path)&&!path.endsWith(".pdf")){
+        add("https://aclanthology.org"+path.replace(/\/$/,"")+".pdf",3);
+        return;
+      }
+      if(host==="www.mdpi.com"&&/^\/\d{4}-[\dX]{4}\/\d+\/\d+\/\d+\/?$/i.test(path)){
+        add(u.origin+path.replace(/\/$/,"")+"/pdf",1);
+        return;
+      }
+      if(host==="openaccess.thecvf.com"&&/^\/content[\w./-]+\/html\/[\w.-]+\.html$/.test(path)){
+        add(u.origin+path.replace("/html/","/papers/").replace(/\.html$/,".pdf"),3);
+        return;
+      }
+      if(host==="journals.plos.org"&&/^\/[a-z]+\/article$/.test(path)&&
+           /^10\.1371\/journal\.[a-z]+\.\d+$/.test(doi)&&u.searchParams.get("id")===doi){
+        add(u.origin+path+"/file?id="+doi+"&type=printable",3);
+        return;
+      }
+      if(host==="proceedings.mlr.press"){
+        const found=path.match(/^\/(v\d+)\/([\w-]+)\.html$/);
+        if(found)add(u.origin+"/"+found[1]+"/"+found[2]+"/"+found[2]+".pdf",3);
+      }
+      // A PDF field can still be a DOI resolver, a publisher landing page
+      // or an unstable signed link. Do not persist credentials in the library.
+      if([...u.searchParams.keys()].some(k=>/signature|token|credential|api[_-]?key|password/i.test(k)))return;
+      if(declared||/\.pdf$|\/pdf(?:\/|$)|\/article\/download\/[^/]+\/[^/]+/i.test(path))
+        add(u.href,score);
+    }
+    if(/^10\.48550\/arxiv\./i.test(doi))arxiv(doi.slice("10.48550/arxiv.".length));
+    if(/^10\.18653\/v1\/[\w.-]+$/i.test(doi)){
+      const key=doi.split("/").pop().replace(/^([a-z])(?=\d\d-)/,c=>c.toUpperCase());
+      add("https://aclanthology.org/"+key+".pdf",3);
+    }
+    for(const loc of locations) {
+      if(!loc||loc.is_oa===false)continue;
+      const version=loc.version==="publishedVersion"?2:loc.version==="acceptedVersion"?1:0;
+      visit(loc.pdf_url,true,version+3);
+      visit(loc.landing_page_url,false,version);
+    }
+    visit(oa);
+    return [...ranked].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([url])=>url);
+  }
+  function openCopies(w,doi) {
+    if(w.open_access?.is_oa===false||w.open_access?.oa_status==="closed"||w.is_retracted)return [];
+    const locations=[w.best_oa_location,...[w.primary_location,...arr(w.locations)].filter(loc=>loc?.is_oa===true)];
+    return candidates(doi,locations,w.open_access?.oa_url);
+  }
+  function pdfLinks(p){
+    if(!p||p.status==="closed")return [];
+    const listed=[p.pdf,...arr(p.pdfs).slice(0,5)].filter(Boolean);
+    // Preserve the last successfully opened URL before the slower fallbacks.
+    const list=candidates(cleanDoi(p.doi),listed.map(pdf_url=>({pdf_url})),p.oa);
+    if(p.pdf&&list.includes(p.pdf))return [p.pdf,...list.filter(url=>url!==p.pdf)];
+    return list;
+  }
+  function pdfHref(p){ return pdfLinks(p)[0]||""; }
+  function assignCopies(p,urls) {
+    p.pdf=urls[0]||"";
+    if(urls.length>1)p.pdfs=urls.slice(1,6);
+    else delete p.pdfs;
+  }
+  // Retry the exact links found on a user-initiated lookup even when none
+  // opened the first time. A timestamp alone used to suppress these links.
+  const checked=new Map();
+  function remember(key,result) {
+    checked.set(key,{...result,until:Date.now()+(result.failed?15000:300000)});
+    if(checked.size>2000)checked.delete(checked.keys().next().value);
+    return result;
+  }
+  async function findCopies(key,search) {
+    const hit=checked.get(key);
+    if(hit?.until>Date.now())return hit;
+    try{return remember(key,await search());}
+    catch{return remember(key,{failed:true,links:[]});}
+  }
+  async function europePmc(doi) {
+    // Restrict the extra lookup to an exact DOI on explicit reader action.
+    if(!/^10\.\d{4,9}\/[a-z0-9._()\/-]{1,220}$/.test(doi))return [];
+    const params=new URLSearchParams({query:'DOI:"'+doi+'" AND OPEN_ACCESS:Y AND HAS_PDF:Y',format:'json',resultType:'core',pageSize:1});
+    const url="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+params;
+    const data=JSON.parse(await (bridge?native:browser)(url,8500));
+    const hit=arr(data?.resultList?.result).find(w=>cleanDoi(w?.doi)===doi&&w.isOpenAccess==="Y"&&w.hasPDF==="Y"&&w.isRetracted!=="Y");
+    if(!hit)return [];
+    const links=arr(hit.fullTextUrlList?.fullTextUrl).filter(x=>x?.availabilityCode==="OA"&&x.documentStyle==="pdf")
+      .map(x=>({pdf_url:x.url}));
+    if(pmcId.test(raw(hit.pmcid)))links.push({landing_page_url:"https://europepmc.org/articles/"+hit.pmcid});
+    return candidates(doi,links,"");
+  }
+  const pdfErrors={
+    mismatch:"该 PDF 与对话中的文件不一致，请选择当时使用的原文件。",
+    verification:"来源网站要求验证。请在浏览器中完成验证，下载后打开本地 PDF。",
+    access:"来源网站限制了直接访问。请在浏览器中确认阅读权限，或打开本地 PDF。",
+    html:"链接返回了网页。请在浏览器中找到下载入口，再打开本地 PDF。",
+    rate:"来源网站请求过多，请稍后重试。",
+    incomplete:"PDF 下载不完整，请重试或在浏览器中下载。",
+    large:"PDF 超过 128 MB，请在浏览器中阅读。",
+    network:"连接论文来源失败，请检查网络后重试。",
+    other:"公开 PDF 链接未能载入，请从原文页下载后打开本地文件。",
+    unavailable:"开放版本查询暂时不可用，请稍后重试。",
+    missing:"暂未找到公开 PDF 直链，可查看原文或打开本地文件。"
+  };
+  function failureCode(e) {
+    // Native hosts send only local diagnostics. Never show untrusted text
+    // or a redirect target from the remote response.
+    const reason=raw(e?.message||e?.error);
+    if(reason.includes("与对话中的文件不一致"))return "mismatch";
+    if(reason.includes("浏览器验证"))return "verification";
+    if(reason.includes("限制了直接访问"))return "access";
+    if(reason.includes("网页"))return "html";
+    if(reason.includes("请求过多"))return "rate";
+    if(reason.includes("PDF 不完整"))return "incomplete";
+    if(reason.includes("128 MB")||reason.includes("响应过大"))return "large";
+    if(/来源暂时无响应|网站暂时无响应|连接(论文来源)?失败|连接中断|PDF 超时/.test(reason))return "network";
+    return "other";
+  }
+  async function openPdf(p,open,paper) {
+    const doi=cleanDoi(p?.doi);
+    const tried=new Set(),links=pdfLinks(p);
+    const session=window.XysPdfSession?.(paper);
+    const deadline=Date.now()+75000;
+    const failures=new Map();
+    let unavailable=false,transient="";
+    function failed(url,e) {
+      const code=failureCode(e);
+      failures.set(url,code);
+      if(!transient&&(code==="network"||code==="incomplete"))transient=url;
+    }
+    async function attempt(urls,retry=false) {
+      for(const url of urls){
+        if(!retry&&tried.has(url))continue;
+        if(tried.size>=5||Date.now()>deadline)break;
+        tried.add(url);
+        try {
+          const result=session?await session.read(url):await open(url);
+          if(result?.cancelled)return result;
+          if(!result?.ok){failed(url,result);continue;}
+          assignCopies(p,[url,...new Set([...urls,...links].filter(u=>u!==url))]);
+          if(!p.oa||p.status==="closed"){p.oa=url;p.status="unknown";}
+          return result;
+        }catch(e){failed(url,e);}
+      }
+    }
+    try{
+      const withdrawn=checked.get("oa:"+doi);
+      if(withdrawn?.retracted&&withdrawn.until>Date.now())throw Error("该论文已撤回，请核对出版商页面。");
+      let answer=await attempt(links.slice(0,3));
+      if(answer)return answer;
+      if(doi&&Date.now()<deadline){
+        const copies=await findCopies("oa:"+doi,async()=>{
+          const rows=await request(oaRoot,{filter:"doi:"+doi,per_page:1,select:"doi,is_retracted,open_access,primary_location,best_oa_location,locations"});
+          const item=rows.find(x=>cleanDoi(x?.doi)===doi);
+          return {retracted:item?.is_retracted,links:item?openCopies(item,doi):[]};
+        });
+        if(copies.retracted)throw Error("该论文已撤回，请核对出版商页面。");
+        if(copies.failed)unavailable=true;
+        answer=await attempt(copies.links);
+        if(answer)return answer;
+      }
+      if(doi&&Date.now()<deadline&&tried.size<5){
+        const copies=await findCopies("epmc:"+doi,async()=>({links:await europePmc(doi)}));
+        if(copies.failed)unavailable=true;
+        answer=await attempt(copies.links);
+        if(answer)return answer;
+      }
+      answer=await attempt(links.slice(3));
+      if(answer)return answer;
+      // A transient interruption gets one retry after other open sources.
+      // No automatic repeats of access checks, verification or rate limits.
+      if(transient&&tried.size<5&&Date.now()+1000<deadline){
+        await new Promise(resolve=>setTimeout(resolve,1000));
+        answer=await attempt([transient],true);
+        if(answer)return answer;
+      }
+      const cause=Object.keys(pdfErrors).find(key=>[...failures.values()].includes(key))||
+        (unavailable?"unavailable":"missing");
+      const source=[...failures].find(([url,code])=>code===cause)?.[0]||"";
+      throw Object.assign(Error(pdfErrors[cause]),{code:cause,source,tried:tried.size});
+    }finally{session?.finish();}
+  }
   function normalize(w) {
     if (!w || w.is_retracted || w.is_paratext) return null;
     const title = plain(w.title || w.display_name);
@@ -130,19 +368,21 @@
     const extra = restoreAbstract(w.abstract_inverted_index) || plain(w.abstract).replace(/^(?:abstract|summary)\b[.:：\s]*/i,"").trim();
     const {field,tags} = classify(w,title,journal,extra);
     const authors = arr(w.authorships).map(a => plain(a?.author?.display_name || a?.raw_author_name)).filter(Boolean);
-    const status = raw(w.open_access?.oa_status) || "unknown";
+    const status = w.open_access?.is_oa===false ? "closed" : raw(w.open_access?.oa_status) || "unknown";
     const closed = w.open_access?.is_oa===false || status==="closed";
-    const freeLink = closed ? "" : link(w.open_access?.oa_url) || link(w.best_oa_location?.landing_page_url);
-    const pdf=closed ? "" : link(w.best_oa_location?.pdf_url) ||
-      (w.primary_location?.is_oa ? link(w.primary_location.pdf_url) : "") ||
-      (/\.pdf(?:$|[?#])|^https?:\/\/arxiv\.org\/pdf\//i.test(freeLink) ? freeLink : "");
-    const oa=freeLink || pdf;
+    const copies=openCopies(w,doi);
+    const pdf=copies[0]||"";
+    const oa=closed ? "" : link(w.open_access?.oa_url) ||
+      (w.best_oa_location?.is_oa!==false&&link(w.best_oa_location?.landing_page_url)) ||
+      pdf || link(arr(w.locations).find(loc=>loc?.is_oa&&loc.landing_page_url)?.landing_page_url);
+    if(Array.isArray(w.locations))remember("oa:"+doi,{links:copies});
     const cited = Math.max(0,Math.trunc(Number(w.cited_by_count)||0));
     const place = places.find(([re]) => re.test(title))?.[1] || "";
     const keywords=arr(w.keywords).slice(0,24)
       .sort((a,b)=>(Number(b?.score)||0)-(Number(a?.score)||0))
       .map(k=>plain(k?.display_name || k)).filter(k=>k && k.length<=80).slice(0,10);
     const paper={doi,title,zh:"",note:"",basis:"",journal,date,authors,cited,oa,status,tags,place,field,abstract:extra,pdf,type,sourceType,language:raw(w.language)};
+    assignCopies(paper,copies);
     if(keywords.length) paper.keywords=keywords;
     const subfield=plain(w.primary_topic?.subfield?.display_name);
     if(subfield) paper.subfield=subfield.slice(0,80);
@@ -387,13 +627,15 @@
     if (page*per>10000) throw new Error("检索范围过大，请缩小年份区间或增加关键词。");
     const sort=latest ? "date" : ["date","cited"].includes(opts.sort) ? opts.sort : "relevance";
     const withAbstract=opts.scope==="abstract";
-    const onlyOA=!doi && opts.oa===true;
+    const onlyPDF=!doi && opts.pdf===true;
+    const onlyOA=!doi && (opts.oa===true||onlyPDF);
     const filters=["has_doi:true","type:article|review|preprint|book-chapter","is_retracted:false","to_publication_date:"+max];
     const byField=latest && !doi && Object.hasOwn(fields,opts.fieldId)
     if(byField)filters.push("primary_topic.field.id:"+opts.fieldId)
     if(latest && opts.feed && !doi)filters.push("language:en","has_abstract:true","primary_location.source.type:journal|conference");
     if (min) filters.push("from_publication_date:"+min);
     if (onlyOA) filters.push("is_oa:true");
+    if (onlyPDF) filters.push("has_pdf_url:true");
     const params=doi ? {filter:"doi:"+doi,per_page:1} : {
       filter:filters.join(","),page,per_page:per,
       sort:({date:"publication_date:desc",cited:"cited_by_count:desc",relevance:"relevance_score:desc"})[sort]
@@ -402,7 +644,7 @@
     params.select=selected;
     if (new URLSearchParams(params).toString().length > 7950) throw new Error("检索式过长，请缩短后再试。");
     const accept=p=>!!p && (doi ? p.doi===doi :
-      ((!onlyOA || !!p.oa) && (!min || p.date>=min) && p.date<=max));
+      ((!onlyOA || !!p.oa) && (!onlyPDF || !!p.pdf) && (!min || p.date>=min) && p.date<=max));
     try {
       const rows=await request(oaRoot,params);
       return unique(rows.map(normalize).filter(accept),sort);
@@ -488,13 +730,17 @@
     if(from)filters.push("from_publication_date:"+from);
     if(byField)filters.push("primary_topic.field.id:"+fieldId);
     if(doi)filters.push("doi:"+doi);
-    else if(lane!=="wide")filters.push("language:en","has_abstract:true","primary_location.source.type:journal|conference");
+    else if(lane!=="wide"){
+      filters.push("language:en","has_abstract:true");
+      if(options.pdf!==true)filters.push("primary_location.source.type:journal|conference");
+    }
+    if(options.pdf===true&&!doi)filters.push("is_oa:true","has_pdf_url:true");
     const params={filter:filters.join(","),page,per_page:per,
       sort:({date:"publication_date:desc,cited_by_count:desc",cited:"cited_by_count:desc",relevance:"relevance_score:desc"})[sort],
       select:selected};
     if(target)params[lane==="cross"?"search.title_and_abstract":"search.title"]=target;
     if(new URLSearchParams(params).toString().length>7950)throw new Error("检索式过长，请缩短后再试。");
-    const accept=p=>p&&(!doi||p.doi===doi)&&(!from||p.date>=from)&&p.date<=until;
+    const accept=p=>p&&(!doi||p.doi===doi)&&(options.pdf!==true||!!p.pdf)&&(!from||p.date>=from)&&p.date<=until;
     function pack(rows,items,source,lastDate) {
       const rawCount=rows.length;
       return {items:unique(items.filter(accept),sort),hasMore:!doi&&rawCount>=per,rawCount,
@@ -506,7 +752,7 @@
       // Keep all field, phrase and boolean constraints even when a source
       // is unavailable. Crossref can handle only the simpler wide searches.
       const words=translate(q);
-      if(lane!=="wide"||byField||(!doi&&boolean.test(words)))
+      if(options.pdf===true||lane!=="wide"||byField||(!doi&&boolean.test(words)))
         throw new Error(e.message.includes("429")?"OpenAlex 请求较多，请稍后重试。":"暂时无法连接 OpenAlex，请稍后重试。");
       const terms=doi?[]:words.toLowerCase().split(/\s+/).filter(Boolean);
       const filter=[doi?"doi:"+doi:"type:journal-article,type:proceedings-article,type:posted-content,type:book-chapter","until-pub-date:"+until];
@@ -553,5 +799,5 @@
     }
     return result;
   }
-  window.XysNet=Object.freeze({latest:(q="",opts={})=>lookup(q,true,opts),feed,discover,search:(q="",opts={})=>lookup(q,false,opts),preview,translate,abstract,normalize});
+  window.XysNet=Object.freeze({latest:(q="",opts={})=>lookup(q,true,opts),feed,discover,search:(q="",opts={})=>lookup(q,false,opts),preview,translate,abstract,normalize,pdfHref,pdfLinks,openPdf});
 })();

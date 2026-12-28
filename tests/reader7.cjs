@@ -27,6 +27,7 @@ await p.route('**/*',async r=>{
  const rel=url.slice(origin.length)
  if(rel==='document.json')return r.fulfill({json:{name:path.basename(src),hash:crypto.createHash('sha256').update(pdf).digest('hex'),size:pdf.length}})
  if(rel==='glossary.js')return r.fulfill({path:path.resolve('../app/glossary.js')})
+ if(['model.css','model.js','archive.js'].includes(rel))return r.fulfill({path:path.resolve('../app',rel)})
  if(rel==='typography.js')return r.fulfill({path:path.resolve('../app/typography.js')})
  if(rel==='document.pdf')return r.fulfill({contentType:'application/pdf',body:pdf})
  return r.fulfill({path:path.resolve('../app/pdf',rel),contentType:rel.endsWith('.mjs')?'application/javascript':undefined})
@@ -64,6 +65,34 @@ const blocks=layout.pages[1].blocks
 assert.equal(layout.pages.length,22)
 assert.equal(blocks.reduce((a,b)=>a+b.lines.length,0),37)
 assert.equal(blocks.length,6)
+if(process.env.XYS_PREVIEW){
+ const block=blocks[1], row=p.locator('.row[data-page="2"]')
+ const rect=await row.locator('.paper').first().boundingBox()
+ const scale=rect.width/layout.pages[1].w
+ const xy=(l,n)=>{
+  const [x,y,w,h]=block.lines[l]
+  return [rect.x+scale*(x+w*Buffer.from(block.glyphs[l],'base64').readUInt16LE(n*2)/65535),rect.y+scale*(y+h/2)]
+ }
+ const stop=block.text.indexOf('.')+1
+ await p.mouse.move(...xy(0,0))
+ await p.mouse.down({button:'right'})
+ await p.mouse.move(...xy(1,stop-block.lineStarts[1]),{steps:12})
+ await p.mouse.up({button:'right'})
+ await p.waitForSelector('#xys-selection-menu:visible')
+ await capture('-select')
+ await p.locator('#xys-selection-menu [data-mode=ask]').click()
+ assert.equal(await p.textContent('#xa-quote'),block.text.slice(0,stop))
+ await p.fill('#xa-question','文中用了哪些模型来评估地下水水质？它们在本研究中的表现有什么差异？')
+ await p.locator('#xa-source-toggle').click()
+ await capture('-ask')
+ assert.equal(await p.textContent('#xa-send'),'配置模型')
+ await p.click('#xa-send')
+ await p.waitForSelector('#xys-key:enabled')
+ await p.click('#xys-done')
+ assert((await p.inputValue('#xa-question')).includes('地下水'))
+ await p.click('#xa-close')
+ await p.waitForSelector('#xys-assistant',{state:'hidden'})
+}
 for(let i=0;i<6;i++){
  const t=p.locator('.row[data-page="2"] .para').nth(i)
  await t.click()
@@ -131,8 +160,3 @@ console.log('PASS',prefix,errors,calls)
 assert.equal(errors.length,0)
 }finally{translation.stdin.end();await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
-
-
-
-
-

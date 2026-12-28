@@ -4,8 +4,8 @@
 'use strict'
 const progressKey='xys-progress-v4', seenKey='xys-impressions-v4'
 const today=()=>new Date().toISOString().slice(0,10)
-const lengths={fresh:50,classic:15,cross:10,wide:50}
-function create({st,read,feedQuery,isBuiltIn,expressions}){
+const lengths={fresh:50,classic:15,cross:10,wide:50,pdf:40}
+function create({st,read,feedQuery,isBuiltIn,expressions,onlyPdf=()=>false}){
  const progress=new Map(), exposed=new Set()
  for(const item of read(progressKey,[])||[]){
   if(Array.isArray(item)&&typeof item[0]==='string'&&item[1]?.page>0&&Number.isSafeInteger(item[1].page))progress.set(...item)
@@ -53,9 +53,12 @@ function create({st,read,feedQuery,isBuiltIn,expressions}){
   }
   return pairs
  }
- function head(name){return track([name],'fresh')}
+ const isDoi=q=>/^10\.\d{4,9}\//i.test(q)
+ function head(name){return track([name],onlyPdf()&&!isDoi(feedQuery(name).q)?'pdf':'fresh')}
  function bonus(names){
-  return [...cross(names).slice(0,1),...names.slice(0,2).filter(n=>!/^10\.\d{4,9}\//i.test(feedQuery(n).q)).map(n=>track([n],'classic'))]
+  if(onlyPdf())return []
+  const extra=names.slice(0,2).filter(n=>!isDoi(feedQuery(n).q)).map(n=>track([n],st.preferPdf!==false?'pdf':'classic'))
+  return [...extra,...cross(names).slice(0,1)]
    .filter(t=>!progress.has(t.key))
  }
  function next(names,exclude=new Set()){
@@ -63,15 +66,17 @@ function create({st,read,feedQuery,isBuiltIn,expressions}){
   for(const name of names){
    const fresh=head(name)
    choices.push(fresh)
+   if(onlyPdf())continue
+   if(st.preferPdf!==false&&!isDoi(fresh.q))choices.push(track([name],'pdf'))
    if(progress.get(fresh.key)?.done)choices.push(track([name],'wide'))
    else if(!/^10\.\d{4,9}\//i.test(fresh.q))choices.push(track([name],'classic'))
   }
-  choices.push(...cross(names))
+  if(!onlyPdf())choices.push(...cross(names))
   // Offer a recent page for each topic before another round. Draw extra
   // candidates less frequently from the smaller cited and overlap pools.
   const priority=t=>{
    const rounds=progress.get(t.key)?.turn||0
-   return rounds*({fresh:1,wide:1,classic:2,cross:2}[t.lane])+({fresh:0,wide:.1,classic:.35,cross:.5}[t.lane])
+   return rounds*({fresh:1,wide:1,pdf:1,classic:2,cross:2}[t.lane])+({fresh:0,wide:.1,pdf:.2,classic:.35,cross:.5}[t.lane])
   }
   return choices.filter(t=>!exclude.has(t.key)&&!progress.get(t.key)?.done)
    .sort((a,b)=>priority(a)-priority(b)||(progress.get(a.key)?.at||0)-(progress.get(b.key)?.at||0))[0]
@@ -80,7 +85,7 @@ function create({st,read,feedQuery,isBuiltIn,expressions}){
   const old=progress.get(t.key)
   const page=refresh?1:old?.page||1
   const until=refresh?today():old?.until||today()
-  const result=await XysNet.discover(t.q,{fieldId:t.fieldId,lane:t.lane,per:t.per,page,until})
+  const result=await XysNet.discover(t.q,{fieldId:t.fieldId,lane:t.lane==='pdf'?'fresh':t.lane,pdf:t.lane==='pdf',per:t.per,page,until})
   for(const p of result.items){
    p.channels=t.names.filter(Boolean)
    p.lanes=[t.lane]
@@ -92,7 +97,7 @@ function create({st,read,feedQuery,isBuiltIn,expressions}){
    if(!pos.done&&pos.page*t.per>10000){
     // Date-ordered lanes can continue into older results. Keep the boundary
     // date inclusive; DOI deduplication handles the overlapping records.
-    if(['fresh','wide'].includes(t.lane)&&result.lastDate&&result.lastDate<until){
+    if(['fresh','wide','pdf'].includes(t.lane)&&result.lastDate&&result.lastDate<until){
      pos.page=1;pos.until=result.lastDate
     }else pos.done=true
    }
@@ -102,8 +107,7 @@ function create({st,read,feedQuery,isBuiltIn,expressions}){
   }
   return {...result,commit}
  }
- return {seen,wasSeen:id=>st.record&&exposed.has(id),clearSeen,allowed,head,wide:n=>track([n],'wide'),bonus,next,fetchPage}
+ return {seen,wasSeen:id=>st.record&&exposed.has(id),clearSeen,allowed,head,wide:n=>track([n],onlyPdf()?'pdf':'wide'),bonus,next,fetchPage}
 }
 window.XysFlow=Object.freeze({create})
 })()
-

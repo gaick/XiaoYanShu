@@ -49,7 +49,7 @@ function Test-XysBasicEntry {
     # Only include the established CPython + translation runtime. Nothing else in the
     # working folder, e.g. layout helpers, wheels or additional libraries, is public.
     if ($Path -match '(^|/)(_?(py)?mupdf|fitz|pdf[_-]layout|agpl[-_.]3)') { return $false }
-    return $Path -match '^((pythonw?\.exe|python\.cat|python\d+\.(cat|dll|zip|_pth)|vcruntime[\w-]*\.dll|lib(crypto|ssl|ffi)[\w-]*\.dll|sqlite3\.dll|[\w-]+\.pyd|worker\.py|term_engine\.py|supplement\.tsv|terms\.tsv|LICENSE\.txt)|lib/(ctranslate2|sentencepiece)(-[\d.]+\.dist-info)?/.+|translate-en_zh-1_9/(metadata\.json|README\.md|sentencepiece\.model|model/(shared_vocabulary\.json|model\.bin|config\.json))|licenses/[^/]+\.(md|txt))$'
+    return $Path -match '^((pythonw?\.exe|python\.cat|python\d+\.(cat|dll|zip|_pth)|vcruntime[\w-]*\.dll|lib(crypto|ssl|ffi)[\w-]*\.dll|sqlite3\.dll|[\w-]+\.pyd|worker\.py|model_client\.py|term_engine\.py|supplement\.tsv|terms\.tsv|LICENSE\.txt)|lib/(ctranslate2|sentencepiece)(-[\d.]+\.dist-info)?/.+|translate-en_zh-1_9/(metadata\.json|README\.md|sentencepiece\.model|model/(shared_vocabulary\.json|model\.bin|config\.json))|licenses/[^/]+\.(md|txt))$'
 }
 if (!$NoTranslator -and (Test-Path -LiteralPath (Join-Path $RuntimeDir 'worker.py')) -and
     !(Test-XysRuntimeParts @('term_engine.py','supplement.tsv','terms.tsv'))) {
@@ -132,11 +132,13 @@ if ($withTranslation) {
     $manifest = Join-Path $build "$base.manifest"
     $entries = @(Get-ChildItem -LiteralPath $RuntimeDir -File -Force -Recurse | Where-Object {
         $key = $_.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')
-        $key -notmatch '(^|/)(hy-cache|__pycache__)/|\.pyc$|\.pyo$' -and
+        $key -ne 'model_client.py' -and $key -notmatch '(^|/)(hy-cache|__pycache__)/|\.pyc$|\.pyo$' -and
         $key -notmatch '(^|/)(cudnn[^/]*|vcruntime[^/]*)\.dll$|(^|/)(pymupdf|fitz|agpl-3)' -and ($withLayout -or (Test-XysBasicEntry $key))
     } | Sort-Object FullName)
+    $modelHelper = Join-Path $PSScriptRoot '..\linux\model_client.py'
     $inventory = [Text.StringBuilder]::new()
-    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.8.1-notices') }
+    [void]$inventory.AppendLine('model_client.py|' + (Get-FileHash -LiteralPath $modelHelper -Algorithm SHA256).Hash)
+    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.10.0-notices') }
     foreach ($f in $entries) {
         if (($f.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Unexpected linked file in runtime folder: $($f.Name)" }
         $key=$f.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')
@@ -147,6 +149,7 @@ if ($withTranslation) {
         $raw = [IO.File]::Open("$bundle.tmp",[IO.FileMode]::Create,[IO.FileAccess]::ReadWrite)
         $z = [IO.Compression.ZipArchive]::new($raw,[IO.Compression.ZipArchiveMode]::Create,$false,[Text.Encoding]::UTF8)
         try {
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z,$modelHelper,'model_client.py',[IO.Compression.CompressionLevel]::Fastest) | Out-Null
             foreach ($f in $entries) {
                 $key = $f.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')
                 if (!$withLayout -and $key -eq 'licenses/NOTICE.txt') {
@@ -169,7 +172,7 @@ if ($withTranslation) {
     if (!$withLayout) {
         $verify = [IO.Compression.ZipFile]::OpenRead($bundle)
         try {
-            if ($verify.Entries.Count -ne $entries.Count) { throw 'Unexpected translation archive size' }
+            if ($verify.Entries.Count -ne ($entries.Count + 1)) { throw 'Unexpected translation archive size' }
             foreach ($item in $verify.Entries) {
                 if (!(Test-XysBasicEntry $item.FullName)) { throw "Unexpected runtime entry in basic build: $($item.FullName)" }
             }
@@ -178,12 +181,12 @@ if ($withTranslation) {
     $digest = Join-Path $build "$base.version"
     [IO.File]::WriteAllText($digest, (Get-FileHash -LiteralPath $bundle -Algorithm SHA256).Hash.Substring(0,20))
     $translationArgs = @("/resource:$bundle,translator.zip","/resource:$digest,translator.version")
-    Write-Host ("Offline translator: {0} files, compressed to {1:N1} MiB." -f $entries.Count,((Get-Item -LiteralPath $bundle).Length / 1MB))
+    Write-Host ("Offline translator: {0} files, compressed to {1:N1} MiB." -f ($entries.Count + 1),((Get-Item -LiteralPath $bundle).Length / 1MB))
 } else { Write-Warning 'Offline translation omitted (disabled or incomplete runtime). PDF uses native WebView2.' }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $flags = @('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001',
     "/out:$Output","/win32manifest:$PSScriptRoot\app.manifest",
-    '/reference:System.dll,System.Core.dll,System.Windows.Forms.dll,System.Drawing.dll,System.Net.Http.dll,System.Web.Extensions.dll,System.IO.Compression.dll',
+    '/reference:System.dll,System.Core.dll,System.Windows.Forms.dll,System.Drawing.dll,System.Security.dll,System.Net.Http.dll,System.Web.Extensions.dll,System.IO.Compression.dll',
     "/reference:$build\$core","/reference:$build\$win",
     "/resource:$build\$core,$core","/resource:$build\$win,$win","/resource:$build\$native,$native",
     "/resource:$build\LICENSE.txt,LICENSE.txt","/resource:$build\NOTICE.txt,NOTICE.txt",
@@ -192,7 +195,7 @@ if (Test-Path -LiteralPath $Icon) { $flags += "/win32icon:$Icon" }
 if ($Full) { if (!$withTranslation) { throw 'Missing full runtime' }; $flags += '/define:HYBRID' }
 if ($SelfTest) { $flags += '/define:SELFTEST' }
 if ($Probe) { $flags += '/define:PROBE' }
-$sources = @('Program.cs','Translator.cs','PdfWindow.cs')
+$sources = @('Program.cs','Translator.cs','PdfWindow.cs','ModelConnection.cs','ModelVault.cs','Updates.cs','Storage.cs','ChatBridge.cs')
 if ($withLayout) { $flags += '/define:PDF_LAYOUT'; $sources += 'PdfReader.cs' }
 $sources = @($sources | ForEach-Object { Join-Path $PSScriptRoot $_ })
 & $compiler @flags @sources

@@ -26,6 +26,51 @@ assert Path('hy').exists() == full
 if full:
     assert Path('hy/HyWorker.exe').is_file() and Path('hy/Hy-MT2-1.8B-1.25Bit.gguf').is_file()
 
+# Exercise the actual isolated model helper, with no valid endpoint or network call.
+model_checks = [
+    dict(type='modelStatus'),
+    dict(type='modelSave', model='test', apiKey='dummy-unit-only', baseUrl='https://test.example/v1/'),
+    dict(type='modelChat', baseUrl='https://other.example/v1', model='test', system='sys', prompt='msg'),
+    dict(type='modelClear')]
+batch = ''.join(json.dumps(m) + '\n' for m in model_checks)
+run = subprocess.run([sys.executable, '-I', '-B', '-u', 'model_client.py'], input=batch.encode(),
+                     capture_output=True, timeout=15, check=True)
+assert b'dummy-unit-only' not in run.stdout + run.stderr
+initial, saved, stale, cleared = map(json.loads, run.stdout.splitlines())
+assert not initial['configured'] and initial == cleared
+assert saved == dict(ok=True, configured=True, model='test', baseUrl='https://test.example/v1')
+assert not stale['ok'] and stale['status'] == 409
+
+# Exercise chat and test payloads in the packaged interpreter. No network access.
+import http.client
+def refuse_sockets(event, args):
+    if event.startswith('socket.'):
+        raise AssertionError('Model offline test attempted a connection')
+sys.addaudithook(refuse_sockets)
+helper = runpy.run_path('model_client.py')
+class Stub:
+    status, length, sock = 200, None, True
+    def __init__(self, host, **kw): assert host == 'test.example'
+    def connect(self): pass
+    def close(self): pass
+    def getresponse(self): return self
+    def __enter__(self): return self
+    def __exit__(self, *args): pass
+    def request(self, method, path, body, headers):
+        assert method == 'POST' and path == '/v1/chat/completions'
+        assert headers['Authorization'] == 'Bearer dummy-unit-only'
+        self.query = json.loads(body)['messages'][-1]['content']
+        assert self.query in ('OK', '\u95ee\u9898')
+    def read(self, n):
+        return json.dumps({'choices':[{'message':{'content':'answer:' + self.query}}]}).encode()
+session = helper['ModelSession']()
+session.rpc.__globals__['PublicHTTPS'] = Stub
+session.rpc(model_checks[1])
+assert session.rpc(dict(type='modelTest', prompt='ignore this'))['ok']
+chat = dict(model_checks[2], baseUrl=saved['baseUrl'], prompt='\u95ee\u9898')
+assert session.rpc(chat)['reply'] == 'answer:\u95ee\u9898'
+session.clear()
+
 guard = """
 import runpy, sys
 attempts = []

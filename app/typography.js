@@ -54,6 +54,18 @@ function chinese(value){
   .replace(/^(\d+(?:\.\d+)*[.、]?) *(?=[\u3400-\u9fff])/,'$1 ')
   .trim()
 }
+// Distinguish model names from electrical equipment. Only apply to machine
+// translations, never the text selected from the source page.
+function transformerContext(text){
+ return /\btransformers?\b/i.test(text)&&
+  /\b(?:time[- ]series (?:forecast|predict)|patchtst\b|crossformer\b|self[- ]attention\b|multi[- ]head attention\b|large language models?\b|vision transformer\b|transformer architecture\b|transformer[- ]based neural\b)/i.test(text)&&
+  !/\b(?:electri\w*|voltages?|current transformers?|alternating current|windings?|substations?|insulat\w+|dielectric\w*|power transformers?|transformer (?:oil|fault|health|temperature|condition)|magnetic flux|kva|kv|distribution transformers?)\b/i.test(text)
+}
+function machine(value,source,context){
+ if(/变压器/.test(value)&&/\btransformers?\b/i.test(source)&&transformerContext(source+' '+(context||'')))
+  value=value.replace(/变压器/g,'Transformer')
+ return chinese(value)
+}
 // Conservative review cues only. Never silently change model output here.
 function risk(en,zh){
  if(!zh)return ''
@@ -70,6 +82,5 @@ function engine(b){
  if(b==='mixed')return '混合翻译'
  return (b.startsWith('mixed-')?'混合翻译':'混元 MT2')+(b.endsWith('vulkan')?' · GPU':b.endsWith('cpu')?' · CPU':'')
 }
-window.XysType=Object.freeze({split,chinese,risk,engine})
+window.XysType=Object.freeze({split,chinese,machine,transformerContext,risk,engine})
 })()
-

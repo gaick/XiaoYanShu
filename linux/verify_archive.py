@@ -92,7 +92,8 @@ def exercise(app, tmp):
     check((app / 'runtime/hy/HyWorker').is_file() == full, 'Unexpected edition contents')
     for item in ('XiaoYanShu', 'runtime/python/bin/python3', *(('runtime/hy/HyWorker',) if full else ())):
         check(os.access(app / item, os.X_OK), f'Not executable: {item}')
-    env = {**os.environ, 'HOME': str(tmp), 'XDG_STATE_HOME': str(tmp / 'state'), 'TMPDIR': str(tmp)}
+    env = {**os.environ, 'HOME': str(tmp), 'XDG_STATE_HOME': str(tmp / 'state'), 'TMPDIR': str(tmp),
+           'XDG_RUNTIME_DIR': str(tmp), 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=' + str(tmp / 'no-bus')}
     process = subprocess.Popen(['./XiaoYanShu', '--no-browser', '--port', '0'], cwd=app,
                                stdout=subprocess.PIPE, env=env, stdin=subprocess.DEVNULL)
     try:
@@ -101,13 +102,24 @@ def exercise(app, tmp):
         check(b'/bridge.js' in home and b'app.js' in home and b'network.js' in home, 'Broken homepage')
         check(b'/bridge.js' in client.request('/pdf/'), 'Missing reader bridge')
         for file in ('/bridge.js', '/app.js', '/glossary.js', '/pdf/glossary.js',
-                     '/pdf/typography.js', '/pdf/pdf.mjs', '/pdf/pdf.worker.mjs'):
+                     '/pdf/typography.js', '/model.js', '/model.css', '/pdf/model.js', '/pdf/model.css',
+                     '/archive.js', '/pdf/archive.js', '/chats.js', '/chats.css', '/preferences.js', '/preferences.css',
+                     '/pdf/selection.js', '/pdf/pdf.mjs', '/pdf/pdf.worker.mjs'):
             check(client.request(file), f'Missing {file}')
+        check(client.request('/archive.js') == client.request('/pdf/archive.js'), 'Wrong reader archive')
         check(client.request('/pdf/reader.js').count(b'window.XysDocument(') == 2, 'Bad reader paths')
         client.request('/rpc', {'type':'hello'}, auth=False, status=403)
         client.request('/rpc', {'type':'fetch', 'url':'http://127.0.0.1/'}, status=400)
         info = client.rpc('hello')
-        check(info['full'] == full and info['version'] == '0.8.1', 'Edition or release mismatch')
+        check(info['full'] == full and info['version'] == '0.11.1', 'Edition or release mismatch')
+        check(client.rpc('updateStatus')['state'] == 'idle', 'Updater should be idle')
+        check(client.request('/updates.js') and client.request('/details.css'), 'Missing update controls')
+        check(not client.rpc('modelStatus')['configured'], 'Leaked model session')
+        state = client.rpc('modelSave', baseUrl='https://model.example/v1/chat/completions/',
+                           apiKey='dummy-offline-key', model='offline-test')
+        check(state == dict(ok=True, configured=True, model='offline-test',
+                            baseUrl='https://model.example/v1'), 'Unexpected model state')
+        check(not client.rpc('modelClear')['configured'], 'Model session did not clear')
         title = client.translate('title', 'Assessing groundwater quality with machine learning', 'opus')
         text = 'The study area lies between two rivers connected by a broad valley.'
         expected = 'hy-cpu' if full else 'opus'
@@ -117,6 +129,8 @@ def exercise(app, tmp):
         fixture(path)
         data = path.read_bytes()
         doc = client.request('/upload', data)['doc']
+        check(client.request('/storage.js') and client.rpc('storageStatus')['session'] == len(data), 'Storage status')
+        check(client.rpc('storageClear')['freed'] == 0, 'An active PDF must not be removed')
         meta = client.request('/document', {'kind':'json', 'doc':doc})
         check(meta['hash'] == hashlib.sha256(data).hexdigest() and meta['name'] == path.name,
               'Bad PDF fingerprint or filename')

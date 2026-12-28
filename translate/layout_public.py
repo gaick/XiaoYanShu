@@ -6,12 +6,14 @@ points from the displayed crop box's upper left corner, after page rotation.
 import sys
 sys.dont_write_bytecode = True
 from collections import Counter
+import base64
 import ctypes
 from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
 import re
+import struct
 
 if __name__ == '__main__':
     output = os.fdopen(os.dup(1), 'wb')
@@ -36,6 +38,7 @@ class Row:
     size: float
     font: str
     text: str
+    origins: bytes
 
     @property
     def bold(self):
@@ -103,6 +106,7 @@ def read_rows(tp, project, width, height):
     buf, flags = ctypes.create_string_buffer(256), ctypes.c_int()
     rows = []
     chars = []
+    origins = []
     space = False
     right = baseline = left = size = 0
     font = ''
@@ -113,8 +117,14 @@ def read_rows(tp, project, width, height):
             # A bold label such as "Abstract." may open a normal sentence.
             raw.FPDFText_GetFontInfo(tp, first + len(s)//2, buf, len(buf), flags)
             middle = buf.value.decode('latin1')
-            rows.append(Row(left, right, baseline, size, middle or font, s))
+            # Keep a compact copy of actual glyph positions for right-drag
+            # selection. Reuse the coordinates we already read from PDFium.
+            scale = 65535 / (right - left)
+            starts = [min(65535, max(0, round((x-left)*scale))) for x in origins]
+            packed = struct.pack(f'<{len(starts)}H', *starts)
+            rows.append(Row(left, right, baseline, size, middle or font, s, packed))
         chars.clear()
+        origins.clear()
 
     for i in range(count):
         code = raw.FPDFText_GetUnicode(tp, i)
@@ -146,6 +156,7 @@ def read_rows(tp, project, width, height):
             left, baseline, size, font = x, y, z, buf.value.decode('latin1')
         elif space or x-right > .22*size:
             chars.append(' ')
+            origins.append(right)
         if z > size*1.15 and len(chars) < 5:
             baseline, size = y, z
         if z < .85*size and c in '0123456789+-':
@@ -154,6 +165,7 @@ def read_rows(tp, project, width, height):
             elif y > baseline+.10*size:
                 c = '₀₁₂₃₄₅₆₇₈₉₊₋'['0123456789+-'.index(c)]
         chars.append(c)
+        origins.append(x)
         right = end
         space = False
     save()
@@ -274,19 +286,25 @@ def sections(rows, width):
 
 def paragraph(group, height):
     text = ''
+    starts = []
+    glyphs = []
     for line in group:
         if text.endswith('-') and line.text[0].islower():
             if not re.search(r'\b(?:semi|non|multi|high|low|cross|large|small|long|short|data|pre|post|well|real)-$', text, re.I):
                 text = text[:-1]
+                glyphs[-1] = glyphs[-1][:-2]
         elif text:
             text += ' '
+        starts.append(len(text))
+        glyphs.append(line.origins)
         text += line.text
     rects = [r.rect(height) for r in group]
     x, y = min(r[0] for r in rects), min(r[1] for r in rects)
     w = max(r[0]+r[2] for r in rects)-x
     h = max(r[1]+r[3] for r in rects)-y
     return dict(text=text, x=x, y=y, w=round(w, 2), h=round(h, 2),
-                lines=rects, size=round(group[0].size, 2), bold=group[0].bold)
+                lines=rects, size=round(group[0].size, 2), bold=group[0].bold,
+                lineStarts=starts, glyphs=[base64.b64encode(xs).decode('ascii') for xs in glyphs])
 
 
 def flows(lines, nxt):
@@ -380,8 +398,19 @@ if __name__ == '__main__':
     try:
         if len(sys.argv) != 2:
             raise LayoutError('请指定本机 PDF 文件。')
-        message = json.dumps(extract(Path(sys.argv[1])), ensure_ascii=False,
-                             separators=(',', ':'), allow_nan=False).encode('utf-8')
+        layout = extract(Path(sys.argv[1]))
+        def encode():
+            return json.dumps(layout, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+        message = encode()
+        # Selection metadata is optional. Never reject a previously readable
+        # large document solely because of the additional geometry.
+        for field in ('glyphs', 'lineStarts'):
+            if len(message) <= 16*1024**2:
+                break
+            for p in layout['pages']:
+                for b in p['blocks']:
+                    b.pop(field, None)
+            message = encode()
         if len(message) > 16*1024**2:
             raise LayoutError('排版结果过大，请先拆分文档。')
     except Exception as exc:
@@ -389,4 +418,3 @@ if __name__ == '__main__':
         message = json.dumps(dict(ok=False, error=error), ensure_ascii=False).encode('utf-8')
     output.write(message + b'\n')
     output.close()
-

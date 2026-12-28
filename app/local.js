@@ -181,6 +181,11 @@ function setEnabled(on){
  if(on){failure='';schedule()}
  status()
 }
-function pdf(url=''){return call('pdf',{url},300000)}
+// Keep the selection's identity local. Do not serialize the catalogue entry,
+// a conversation, a filesystem path or any model connection settings.
+function pdf(url='',paper){
+ const {title,doi,startPage,expectedHash}=paper||{}
+ return call('pdf',{url,paper:{title,doi,startPage,expectedHash}},300000)
+}
 window.LocalReader=Object.freeze({native,init,restore,queuePaper,setAbstract,setEnabled,pdf,isEnglish})
 })()

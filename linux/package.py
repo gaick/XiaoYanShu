@@ -14,7 +14,8 @@ EXEC = {'XiaoYanShu', 'runtime/python/bin/python3', 'runtime/hy/HyWorker'}
 
 def files(runtime, full):
     for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'IMAGE_CREDITS.md',
-                 'linux/server.py', 'linux/bridge.js'):
+                 'linux/server.py', 'linux/updates.py', 'linux/model_client.py', 'linux/bridge.js',
+                 'linux/model_store.py', 'linux/secret_service.py'):
         yield name, ROOT / name
     for name in ('XiaoYanShu', '使用说明.txt'):
         yield name, ROOT / 'linux' / name
@@ -40,7 +41,10 @@ def pack(runtime, full):
     required = ['runtime/python/bin/python3', 'runtime/worker.py', 'runtime/pdf_layout.py',
                 'runtime/term_engine.py', 'runtime/terms.tsv', 'runtime/supplement.tsv',
                 'runtime/licenses/NOTICE.txt', 'app/pdf/pdf.mjs', 'app/pdf/pdf.worker.mjs',
-                'app/index.html', 'app/pdf/index.html']
+                'app/index.html', 'app/pdf/index.html', 'app/model.js', 'app/model.css',
+                'app/archive.js', 'app/chats.js', 'app/chats.css', 'app/preferences.js', 'app/preferences.css',
+                'app/pdf/selection.js', 'app/updates.js', 'app/storage.js', 'linux/updates.py', 'linux/model_client.py',
+                'linux/model_store.py', 'linux/secret_service.py']
     if full:
         required += ['runtime/hy/HyWorker', 'runtime/hy/licenses/NOTICE.txt']
         if not valid(runtime / 'hy' / MODEL, MODEL_SHA):

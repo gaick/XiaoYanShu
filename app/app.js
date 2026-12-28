@@ -6,15 +6,16 @@ const el=(s)=>document.getElementById(s)
 const {photos,notices}=window.LIBRARY
 const topics=['地下水补给','岩溶水','污染修复','水文地球化学','数值模拟','地下水与地表水','海水入侵','地面沉降','遥感与AI','气候变化','地下水管理','水文地质勘查']
 const colors=['#219e96','#3982bd','#d59347','#9d73cb','#6e85c5','#519899','#427eab','#b97259','#647caa','#6c9c5e','#b48346','#ae726e']
-const sections={home:['compass','发现'],new:['newspaper','最新论文'],journals:['library','期刊'],saved:['bookmark','我的收藏'],history:['history','浏览历史']}
+const sections={home:['compass','发现'],new:['newspaper','最新论文'],journals:['library','期刊'],saved:['bookmark','我的收藏'],history:['history','浏览历史'],chats:['chat','AI 对话']}
 const SKEY='xys-local-v4', CKEY='xys-papers-v4'
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const defaults={saved:[],likes:[],history:[],events:[],hidden:[],interests:[],subscriptions:[],journals:[],metrics:{},sync:'',original:false,theme:'light',record:true,auto:false,lastCheck:0,view:'list'}
-const st={...defaults,personalize:true,endless:true,rotation:0,...(read(SKEY,null)||read('xys-local-v3',null)||read('xys-local-v2',null)||read('xys-local-v1',{}))}
+const st={...defaults,personalize:true,preferPdf:true,endless:true,rotation:0,...(read(SKEY,null)||read('xys-local-v3',null)||read('xys-local-v2',null)||read('xys-local-v1',{}))}
 for(const key of ['saved','likes','history','hidden','interests','journals','events'])if(!Array.isArray(st[key]))st[key]=[]
 const safeUrl=x=>{try{let u=new URL(x);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-const I=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||''}</svg>`
+const chatIcon='<path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-6.5 4v-5.5A3 3 0 0 1 2 15V6.5A2.5 2.5 0 0 1 4.5 4Z"/><path d="M7 9h10m-10 4h6"/>'
+const I=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${id==='chat'?chatIcon:ICONS[id]||''}</svg>`
 const btn=(a,ic,t,v='',cls='',title=t,more='')=>`<button type="button" class="${cls}" data-act="${a}" data-val="${esc(v)}" aria-label="${esc(title)}" title="${esc(title)}" ${more}>${ic?I(ic):''}${t?`<span>${esc(t)}</span>`:''}</button>`
 const link=(url,t,ic='arrow-up-right',cls='')=>safeUrl(url)?`<a class="${cls}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(t)}${ic?I(ic,16):''}</a>`:''
 const doiUrl=p=>'https://doi.org/'+p.doi.split('/').map(encodeURIComponent).join('/')
@@ -111,10 +112,19 @@ function nav(){
  el('nav').innerHTML=Object.entries(sections).map(([k,[ic,t]])=>`<button data-act="nav" data-val="${k}" class="railitem ${page===k&&!topic&&!query?'chosen':''}" title="${t}">${I(ic,21)}<span>${t}</span>${k==='saved'&&st.saved.length?`<small>${st.saved.length}</small>`:''}</button>`).join('')
  el('nav').children[0].insertAdjacentHTML('afterend',btn('find','search','辅助检索','', 'railitem '+(query?'chosen':'')))
  if(L.native)el('nav').insertAdjacentHTML('beforeend',btn('pdf','file-text','打开 PDF','','railitem','内置阅读器打开本地 PDF'))
+ const shortLabels={find:'检索',new:'最新',saved:'收藏',history:'历史',chats:'对话',pdf:'PDF'}
+ for(const item of el('nav').children){
+  const short=shortLabels[item.dataset.val||item.dataset.act]
+  if(short){
+   item.dataset.short=short
+   item.querySelector('span').dataset.short=short
+   item.setAttribute('aria-label',item.title)
+  }
+ }
  const favorites=selectedTopics()
  el('subs').innerHTML=`<div class="subhead"><button data-act="topics">我的主题</button>${btn('topics','plus','','','bare','管理主题与自定义订阅')}</div><div class="sublist">${favorites.map(t=>`<button class="sub ${t===topic?'current':''}" data-act="topic" data-val="${esc(t)}">${keyDot(t)}<span>${esc(t)}</span></button>`).join('')||btn('topics','plus','添加主题','','sub')}</div>`
  el('bottom').innerHTML=`<button class="local" data-act="settings"><div>${I('languages',18)}<span id="localStatus">本地文库</span></div><small>已收录 · ${db.size} 篇</small>
- <svg class="contour" viewBox="0 0 180 43" fill="none" stroke="currentColor" preserveAspectRatio="none">${Array.from({length:12},(_,i)=>`<path d="M-4 ${7+i*3} C42 ${i*2-12} 86 ${51+i*2} 126 ${16+i*3} S190 ${8+i*3} 211 ${-3+i*2}"/>`).join('')}</svg></button>${btn('settings','settings','设置','','railitem','设置与数据')}`
+ <svg class="contour" viewBox="0 0 180 43" fill="none" stroke="currentColor" preserveAspectRatio="none">${Array.from({length:12},(_,i)=>`<path d="M-4 ${7+i*3} C42 ${i*2-12} 86 ${51+i*2} 126 ${16+i*3} S190 ${8+i*3} 211 ${-3+i*2}"/>`).join('')}</svg></button>${btn('settings','settings','设置','','railitem'+(page==='settings'?' chosen':''),'设置与数据')}`
  setStatus(transState)
 }
 function switchPage(p,options={}){
@@ -127,6 +137,14 @@ function switchPage(p,options={}){
  render()
 }
 function renderHeader(){
+ const utility=utilityPage()
+ main.dataset.page=page
+ el('search').hidden=utility;bar.hidden=utility
+ if(utility){
+  el('pageTitle').textContent=page==='settings'?'设置':'AI 对话'
+  el('tools').innerHTML=page==='chats'&&L.native?btn('pdf','file-text','打开 PDF','','soft','打开本地 PDF 开始选句提问'):''
+  return
+ }
  el('pageTitle').textContent=query?'搜索':page==='home'?'发现':sections[page][1]
  const sync=btn('sync','refresh-cw',page==='new'?'获取新文':busy?'更新中':'更新','','iconbtn sync '+(busy?'pending':''),busy?'正在联网更新':topic&&page==='home'?'更新当前主题':'更新我的主题',busy?'disabled':'')
  el('tools').innerHTML=page==='home'&&!query?btn('topics','settings-2','主题','','iconbtn manageTopics','管理我的主题')+sync+btn('shuffle','shuffle','换一批','','primary','换一批推荐',rows.length<2?'disabled':'')
@@ -146,7 +164,7 @@ function renderHeader(){
  else if(page==='history')tabs=[['','最近浏览'],['hidden','已隐藏']]
  else tabs=['',...feedTabs()].map(t=>[t,t||'推荐'])
  bar.innerHTML=`<div id="topics">${tabs.map(([k,t])=>btn('tab','',t,k,'tab '+(k===topic?'on':''),t,'aria-pressed="'+(k===topic)+'"')).join('')}</div>
- ${page==='home'&&!query?btn('allTopics','chevron-down','','','moretopics bare','全部主题'):''}
+ ${page==='home'&&!query?btn('allTopics','chevron-down','','','moretopics bare','全部主题')+btn('pdfOnly','file-text','仅 PDF','','filter pdf-only','只看带公开 PDF 链接的论文','aria-pressed="'+!!filters.pdf+'"'):''}
  ${page==='journals'?'':btn('filters','sliders-horizontal',fc?'筛选 ('+fc+')':'筛选','','filter '+(fc?'active':''))}`
  const tabsBox=el('topics')
  const selected=$('#topics .on')
@@ -163,6 +181,7 @@ function getRows(){
  if(query){
    const local=topic==='web'?[]:all().filter(p=>matches(p,query))
    r=[...new Set([...local,...listBy(remote)])]
+   if(opts.pdf&&!/^((https?:\/\/)?doi.org\/)?10\.\d+\//i.test(terms||query))r=r.filter(p=>pdfHref(p))
  }else if(page==='home'){
   const blocked=new Set([...st.hidden,...skipped])
   r=all().filter(p=>!blocked.has(p.doi)&&(topic?inTopic(p,topic):belongs(p)))
@@ -183,7 +202,7 @@ function getRows(){
 }
 const selectCover=window.XysCovers.create(photos)
 const photo=p=>selectCover(p,inferred(p))
-const titleOf=p=>(st.lang==='en'||!p.zh)?p.title:XysType.chinese(p.zh)
+const titleOf=p=>(st.lang==='en'||!p.zh)?p.title:p.machine?XysType.machine(p.zh,p.title):XysType.chinese(p.zh)
 const access=p=>safeUrl(p.oa)?p.type==='preprint'?'开放预印本':p.status==='green'?'开放存档':'开放获取':'期刊访问'
 const metricLabel=m=>[m?.jif?'IF '+m.jif:'',m?.zone||''].filter(Boolean).join(' · ')
 function actions(p,detail=false){
@@ -211,12 +230,12 @@ function card(p,n){
  if(listView())return rowItem(p)
  const oa=!!safeUrl(p.oa)
  const mt=metricLabel(st.metrics[p.journal])
- const ratio=[1.72,1.43,1.88,1.57,1.7,1.47,1.83,1.54,1.72][n%9]
- const title=titleOf(p)
+ const title=titleOf(p),coverId=photo(p),art=photos[coverId]
+ const ratio=art?.figure?1.44:art?.w&&art.h?Math.min(1.88,Math.max(1.3,art.w/art.h)):5/3
  return `<article class="paper" data-doi="${esc(p.doi)}">
   <div class="media">
-  <button class="cover" data-act="read" data-val="${esc(p.doi)}" style="--ratio:${ratio}" aria-label="阅读 ${esc(title)}">
-   <img src="images/${photo(p)}.jpg" alt="" decoding="async" loading="${n<8?'eager':'lazy'}">
+  <button class="cover${art?.figure?' figure':''}" data-act="read" data-val="${esc(p.doi)}" style="--ratio:${ratio}" aria-label="阅读 ${esc(title)}">
+   ${coverId?`<img src="images/${coverId}.jpg" alt="" width="${art.w}" height="${art.h}" decoding="async" loading="${n<8?'eager':'lazy'}">`:XysCovers.art(p)}
    <span class="access">${I(oa?'lock-open':'book-open',13)}${access(p)}</span>
   </button>
   ${pdfHref(p)?btn('pdf','file-text','PDF',p.doi,'haspdf',L.native?'打开 PDF 中英对照阅读':'查看 PDF'):''}
@@ -250,7 +269,7 @@ function feedStatus(){
   const title=st.personalize?'个性化推荐':'推荐偏好'
   const line=busy?'正在更新主题':pendingPage?'正在加载下一批':rollingError?'网络暂停 · 本机仍可阅读':!canFlow()?'本机文库':flow.next(liveNames())?'下滑自动加载':'已获取全部结果'
   const feedback=warning||line
-  area.innerHTML=`<div class="feedStatus rolling">${btn('tune','sparkles',title,'','tune','调整推荐偏好')}<span class="flowText ${busy||pendingPage?'spinning':''}" role="status">${busy||pendingPage?I('refresh-cw',14):'<i class="feedDot"></i>'}${esc(feedback)}<small>· 已获取 ${rows.length} 篇</small></span>${extra||btn('tune','sliders-horizontal','调整偏好','','thin')}</div>`
+  area.innerHTML=`<div class="feedStatus rolling">${btn('tune','layers-3',title,'','tune','调整推荐偏好')}<span class="flowText ${busy||pendingPage?'spinning':''}" role="status">${busy||pendingPage?I('refresh-cw',14):'<i class="feedDot"></i>'}${esc(feedback)}<small>· 已获取 ${rows.length} 篇</small></span>${extra||btn('tune','sliders-horizontal','调整偏好','','thin')}</div>`
   return
  }
  area.innerHTML=rows.length?`<div class="feedStatus" role="status"><span class="${busy?'spinning':''}">${progress}${esc(text)}</span>${warning?'<small>'+esc(warning)+'</small>':''}${extra}</div>`:''
@@ -308,6 +327,12 @@ function layout(){
 function render(preserve=false){
  const y=preserve?window.scrollY:0,old=shown
  resetFlow(preserve)
+ window.XysChats?.unmount()
+ if(utilityPage()){
+  mountUtility()
+  window.scrollTo(0,y)
+  return
+ }
  const fixed=preserve&&isHome()&&!filters.sort?rows.slice(0,shown):[]
  rows=getRows()
  if(fixed.length){
@@ -549,7 +574,7 @@ function feedQuery(name){
 }
 // Discovery uses local candidates immediately and commits remote pages only
 // after a request is still relevant. All personal evidence stays in this view.
-const flow=XysFlow.create({st,read,feedQuery,isBuiltIn,expressions})
+const flow=XysFlow.create({st,read,feedQuery,isBuiltIn,expressions,onlyPdf:()=>page==='home'&&!query&&!!filters.pdf})
 const isHome=()=>page==='home'&&!query
 const contextKey=()=>JSON.stringify([page,topic,query,filters,st.following,st.custom.map(c=>[c.name,c.q])])
 const liveNames=()=>(topic?[topic]:st.following.length?st.following:['']).filter(flow.allowed)
@@ -643,14 +668,14 @@ function rankNext(from,n){
 function explainButton(p){
  const r=isHome()&&reasons.get(p.doi)
  if(!r)return ''
- const glyph={classic:'book-marked',personal:'sparkles',fresh:'clock-3',cross:'layers-3',explore:'compass'}[r.kind]
+ const glyph={classic:'book-marked',personal:'bookmark',fresh:'clock-3',cross:'layers-3',explore:'compass'}[r.kind]
  return btn('why',glyph,r.label,p.doi,'why '+r.kind,'为什么推荐 · '+r.detail)
 }
 function why(id){
  const p=db.get(id),reason=reasons.get(id)
  if(!p||!reason)return
  modal('why','为什么推荐这篇论文',`<div class="inside reasonBox">
- <h3>${esc(titleOf(p))}</h3><div class="kwset">${keywordButtons(p)}</div><div class="basis"><b>${I('sparkles',17)}${esc(reason.label)}</b><p>${esc(reason.detail)}</p></div>
+ <h3>${esc(titleOf(p))}</h3><div class="kwset">${keywordButtons(p)}</div><div class="basis"><b>${I('history',17)}${esc(reason.label)}</b><p>${esc(reason.detail)}</p></div>
  <p class="hint">${st.personalize?'喜欢、收藏、关注期刊和有效阅读会影响接下来的推荐。点“不感兴趣”可隐藏这篇并减少类似内容。':'个性化已关闭，当前按主题、出版日期与引用情况选取。'}</p>
  <div class="row">${btn('hide','eye-off','不感兴趣',id,'soft')}${btn('tune','settings-2','推荐偏好','','soft')}<div class="spacer"></div>${btn('read','book-open','阅读',id,'primary')}</div></div>`)
 }
@@ -669,16 +694,19 @@ function preferences(){
  const sources=st.following.length?st.following.join('、'):'全部学科'
  modal('tune','推荐偏好',`<div class="inside tuning">
  <section><h3>${I('layers-3',17)} 我的主题</h3><p>${esc(sources)}</p></section>
- <section><h3>${I('sparkles',17)} 近期兴趣</h3>${tags?'<div class="row">'+tags+'</div>':`<p class="hint">${st.personalize?'多读几篇，或用喜欢和收藏标记感兴趣的论文。':'个性化已关闭。'}</p>`}</section>
+ <section><h3>${I('history',17)} 近期兴趣</h3>${tags?'<div class="row">'+tags+'</div>':`<p class="hint">${st.personalize?'多读几篇，或用喜欢和收藏标记感兴趣的论文。':'个性化已关闭。'}</p>`}</section>
  ${check('personalize','根据我的阅读和反馈推荐',st.personalize)}
+ ${check('preferPdf','优先推荐带公开 PDF 链接的论文',st.preferPdf!==false)}
  ${check('endless','接近底部时自动联网续页',st.endless)}
  ${mixChart()}
- <details class="rankDetails"><summary>关键词如何影响推荐？</summary><p>一篇论文的收藏加 6 分，喜欢加 4 分，隐藏记为 −5 分。阅读满 10 秒也会增加分数，阅读记录的影响每 7 天减半。</p>
- <p>每篇论文把分数平分给具体关键词。匹配多个关键词时，取影响最大的两项，第二项按七成计入。常见词影响较小，同一篇论文不会给自己加分。排序在本机完成。</p></details>
+ <details class="rankDetails"><summary>如何推荐？</summary><p>收藏、喜欢和阅读会增加相近论文的优先级，点「不感兴趣」会减少类似内容。阅读记录的影响每 7 天减半。</p>
+ <p>先按题名、摘要和关键词找到相近论文，再根据你的反馈学习偏好。内容相似的论文会错开展示，也会留出位置探索新方向。推荐在本机完成。</p></details>
  <div class="row">${btn('topics','settings-2','管理主题','','soft')}${btn('hidden','eye-off','已隐藏 '+st.hidden.length,'','soft')}<div class="spacer"></div>${btn('applyTune','check','保存','','primary')}</div></div>`)
 }
 function setTune(){
- const changed=st.personalize!==$('.tuning [name=personalize]').checked
+ const prefer=$('.tuning [name=preferPdf]').checked
+ const changed=st.personalize!==$('.tuning [name=personalize]').checked||prefer!==st.preferPdf
+ st.preferPdf=prefer
  st.personalize=$('.tuning [name=personalize]').checked
  st.endless=$('.tuning [name=endless]').checked
  persist();close();invalidate()
@@ -754,7 +782,7 @@ async function fetchNext(manual=false){
     if(token!==viewEpoch)return
     error=e.message||'暂时无法联网，已保留阅读进度'
     failed.add(lane.key)
-    if(!navigator.onLine||/请求较多/.test(error))break
+    if(!navigator.onLine||/请求较多|失败|无法|fetch|联网|超时|连接|HTTP (429|5)/i.test(error))break
     if(lane.lane==='cross'||lane.lane==='classic')continue
     break
    }
@@ -829,7 +857,7 @@ async function sync(forceAll=false,explicitNames=null,automatic=false){
     const batch=await flow.fetchPage(flow.head(name),true)
     if(token!==syncToken)return
     accept(batch)
-    if(batch.items.length<12){
+    if(batch.items.length<12&&!(filters.pdf&&isHome())){
      const wide=await flow.fetchPage(flow.wide(name),true).catch(()=>null)
      if(token!==syncToken)return
      if(wide)accept(wide)
@@ -888,47 +916,29 @@ async function sync(forceAll=false,explicitNames=null,automatic=false){
 }
 
 function settings(){
- const profile=XysRec.profile(st,all()).slice(0,5)
- modal('prefs','设置与数据',`<div class="inside prefs">
- <div class="info"><img src="logo.svg" width="45" alt=""><div><h3>小研书 0.8.1 · ${L.native?(window.XYS_FULL?'全量版':'轻量版'):'网页版'}</h3><p class="hint">文库 ${db.size} 篇 · 本机保存${st.sync?' · 上次更新 '+esc(st.sync):''}</p></div></div>
- <div class="summaryRow"><h3>阅读模式</h3>${languageBar()}</div>
- ${L.native?check('translate','本机自动翻译英文标题和摘要',st.translate):'<p class="hint">内置 Python 翻译在 桌面版中提供。</p>'}
- ${window.XYS_WINDOWS?'<p class="hint">翻译模型和运行组件已内置。首次使用会在本机解压，可离线翻译本地 PDF。</p>':''}
- ${transState.failure?'<p class="hint">'+esc(transState.failure)+'</p>':''}
- ${transState.failure?btn('retryTranslate','refresh-cw','翻译暂停，重试','','soft'):''}
- <p class="hint">${!L.native?'可离线查询中英文术语。':window.XYS_FULL?'标题由 OPUS-MT 快速翻译。打开论文时，摘要和 PDF 正文优先使用混元 MT2，支持 GPU 加速，必要时回退至 CPU 或 OPUS-MT。':'标题、摘要和 PDF 正文均使用本机 OPUS-MT，通过 CPU 翻译。'} 译文缓存在本机，两个版本各自保存。</p>
- <button type="button" data-lex class="soft">查询专业术语</button>
- <p class="hint">自动翻译优先参考精选术语。遇到一词多义，可按英文或中文查询词源和候选译法。</p>
- ${check('record','在本机保留阅读记录',st.record)}
- ${check('auto','使用期间每天自动联网更新一次',st.auto)}
- <p class="hint">启用后会将所选主题的检索词，包括自定义检索词，发送给 OpenAlex 或 Crossref。收藏及阅读记录保留在本机。</p>
- ${check('dark','深色模式',st.theme==='dark')}
- <div class="sep"></div>
- <h3>推荐偏好</h3><p class="hint">${!st.personalize?'个性化推荐已关闭':profile.length?esc(profile.map(x=>x.tag).join('　')):'暂无偏好，阅读、喜欢或收藏会影响推荐顺序。'}</p>
- ${check('personalize','根据我的阅读和反馈推荐',st.personalize)}
- ${check('endless','接近底部时自动联网续页',st.endless)}
- <p class="hint">个性化在本机完成。自动续页会使用已启用的主题查找下一批论文。仅保存的自定义主题需要先点更新。</p>
- <div class="row">${btn('topics','settings-2','管理主题','','soft')}${btn('hidden','eye-off','已隐藏 '+st.hidden.length,'','soft')}</div>
- <div class="sep"></div><h3>本地备份</h3>
- <p class="hint">收藏、浏览记录和期刊指标按设备保存。更新和检索使用 OpenAlex 或 Crossref。阅读在线 PDF 会访问相应来源，阅读本地文件无需上传。导入仅合并收藏、喜欢、期刊与新记录。</p>
- <div class="row">${btn('backup','download','导出备份','','soft')}${btn('import','file-down','合并备份','','soft')}<input id="fileImport" type="file" accept=".json" hidden></div>
- <details><summary>快捷键和数据说明</summary><p class="hint">按 / 搜索，按 Esc 退出弹窗。详情页用 ← → 切换论文，按 S 收藏。中文导读依据公开摘要或题名整理，细节以原文为准。所有照片均为主题配图，点击详情署名可以查看来源。被引次数为收录时的快照，开放入口与版本可能发生变化。</p></details>
- <details><summary>组件来源与许可</summary><p class="hint">本地翻译基于小 Git 书的 CTranslate2 与 SentencePiece 实现。Argos 英中包 1.9 使用 OPUS-MT 模型（Jörg Tiedemann、Santhosh Thottingal，2020），${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}。推荐排序复用 ${link('https://github.com/duanju9/XiaoGitPlus','小 Git 书')}，图标来自 Lucide。共 ${Object.keys(photos).length} 张主题配图，来源和许可见各论文详情。</p><pre>${esc(notices)}</pre></details>
- </div>`)
- el('fileImport').onchange=importData
- for(const checkbox of $$('.prefs input[type=checkbox]'))checkbox.onchange=()=>{
-  if(checkbox.name==='dark'){st.theme=checkbox.checked?'dark':'light';document.documentElement.dataset.theme=st.theme}
-  else st[checkbox.name]=checkbox.checked
-  if(['personalize','endless'].includes(checkbox.name)){
-   invalidate();modalOnClose=()=>render(checkbox.name!=='personalize')
-  }else reloadAfterReader()
-  persist()
-  if(checkbox.name==='translate'){
-   L.setEnabled(st.translate)
-   if(st.translate)for(const p of rows.slice(0,shown))L.queuePaper(p,2,true)
-  }
-  if(checkbox.name==='auto'&&st.auto)setTimeout(daily,200)
- }
+ if(page==='settings'&&mode==='storage'){close();return}
+ switchPage('settings')
+}
+function utilityPage(){return page==='settings'||page==='chats'}
+function mountUtility(){
+ rows=[];shown=0;stream.style.height=''
+ stream.className='utility-page'
+ stream.replaceChildren()
+ el('strip').replaceChildren();el('tail').replaceChildren()
+ nav();renderHeader()
+ if(page==='settings'){
+  XysPreferences.mount({root:stream,st,db,L,profile:XysRec.profile(st,all()).slice(0,5),
+   transState,btn,I,esc,link,check,languageBar,photos,notices,importData,persist,invalidate,render,daily,syncLanguage})
+ }else XysChats.mount({root:stream,I,esc,btn,link,toast,openSource:openChatSource,db})
+}
+async function openChatSource(entry,local=false){
+ const original=db.get(entry.doi)
+ const meta={title:entry.title,doi:entry.doi,startPage:entry.page,expectedHash:entry.hash}
+ if(local||!entry.doi)return L.pdf('',meta)
+ const p=original||{title:entry.title,doi:entry.doi,status:'unknown'}
+ const result=await XysNet.openPdf(p,url=>L.pdf(url,meta),meta)
+ if(original&&!result.cancelled)cache()
+ return result
 }
 function download(name,body,mime){
  const a=document.createElement('a')
@@ -986,14 +996,30 @@ function setStatus(info){
  if(info.failure&&!previous.failure)toast('本地翻译暂停，保留原文。可在设置中重试')
  if(mode==='read'&&(previous.failure!==info.failure||previous.enabled!==info.enabled||previous.pdfBusy!==info.pdfBusy||previous.count&&!info.count))updateText(db.get(active))
 }
-function pdfHref(p){
- const url=safeUrl(p.pdf)||(/\.pdf(?:$|[?#])|\/pdf(?:[/?]|$)/i.test(p.oa)?safeUrl(p.oa):'')
- const ax=p.doi.match(/^10\.48550\/arxiv\.(\d{4}\.\d{4,5}(?:v\d+)?)$/i)
- return ax?'https://arxiv.org/pdf/'+ax[1]:url
+const pdfOpening=new Set()
+function pdfHref(p){return XysNet.pdfHref(p)}
+function pdfHelp(p,error){
+ const same=mode==='read'&&active===p.doi
+ if(reader.open&&!same&&mode!=='pdf-help'){toast(error.message);return}
+ const href=safeUrl(error.source)||doiUrl(p)
+ const name=new URL(href).hostname
+ const titles={verification:'需要在浏览器中验证',html:'来源返回了网页',access:'来源限制直接访问',network:'暂时连不上原文网站',large:'文件过大',rate:'来源暂时限流',incomplete:'文件下载不完整',missing:'还没有找到公开全文',unavailable:'暂时无法查询全文'}
+ const panel=`<section class="pdf-help" role="status" aria-live="polite">
+   <div><b>${esc(titles[error.code]||'PDF 未能载入')}</b>${same?btn('pdfDismiss','x','','','bare','收起提示'):''}</div>
+   <p class="hint">${esc(name)}${error.tried>1?' · 已尝试 '+Number(error.tried)+' 个链接':''}</p>
+   <p>${esc(error.message)}</p>
+   <div class="pdf-options">${link(href,'浏览器打开','arrow-up-right','primary')}
+   ${error.code==='large'?'':btn('pdf','file-text','打开本地 PDF','','soft')}
+   ${['large','missing'].includes(error.code)?'':btn('pdf','refresh-cw','重试',p.doi,'soft')}</div>
+   </section>`
+ if(same){
+  reader.querySelector('.pdf-help')?.remove()
+  reader.querySelector('.readfoot').insertAdjacentHTML('beforebegin',panel)
+ }else modal('pdf-help','获取论文全文',panel)
 }
 async function openPdf(id){
  const p=db.get(id),url=p?pdfHref(p):''
- if(p&&!url){toast('暂无公开 PDF 直链，请查看期刊原文');return}
+ if(p&&pdfOpening.has(id)){toast('正在尝试打开这篇论文，请稍候');return}
  if(!L.native){
   if(url)window.open(url,'_blank','noopener')
   else{
@@ -1004,18 +1030,43 @@ async function openPdf(id){
   }
   return
  }
- const trigger=reader.open?reader.querySelector('[data-act=pdf]'):null
+ const started=reader.querySelector('.reading')
+ const trigger=reader.open?reader.querySelector('.readfoot [data-act=pdf]'):null
+ const help=reader.querySelector('.pdf-help')
+ if(help)for(const button of help.querySelectorAll('[data-act=pdf]'))button.disabled=true
  if(trigger)trigger.disabled=true
- if(url)toast('正在打开 PDF，首次加载可能需要几秒…')
+ if(p){
+  pdfOpening.add(id)
+  toast(url?'正在打开 PDF，链接失效时会尝试其他开放版本…':'正在按 DOI 查找开放 PDF…')
+ }
  try{
-  const result=await L.pdf(url)
-  if(p&&st.record&&!result.cancelled&&!(mode==='read'&&active===p.doi)){
-   st.history=[p.doi,...st.history.filter(x=>x!==p.doi)].slice(0,400)
-   log(p.doi,'view');cache()
+  const paper=p?{doi:p.doi,title:p.title}:null
+  const result=p?await XysNet.openPdf(p,url=>L.pdf(url,paper),paper):await L.pdf()
+  if(p&&el('toast').textContent.startsWith('正在打开 PDF'))el('toast').classList.remove('show')
+  if(!result.cancelled&&help?.isConnected){
+   if(mode==='pdf-help')close()
+   else help.remove()
+  }
+  if(p&&!result.cancelled){
+   if(st.record&&!(mode==='read'&&active===p.doi)){
+    st.history=[p.doi,...st.history.filter(x=>x!==p.doi)].slice(0,400)
+    log(p.doi,'view')
+   }
+   if(trigger&&active===p.doi)trigger.querySelector('span').textContent='PDF 对照阅读'
+   cache()
   }
  }
- catch(e){toast(p?'未能直接打开 PDF，请通过原文入口查看或选择本地文件':e.message)}
- finally{if(trigger)trigger.disabled=false}
+ catch(e){
+  if(p&&e.code&&(!started||started.isConnected)){
+   el('toast').classList.remove('show')
+   pdfHelp(p,e)
+  }else toast(e.message)
+ }
+ finally{
+  if(trigger)trigger.disabled=false
+  if(help)for(const button of help.querySelectorAll('[data-act=pdf]'))button.disabled=false
+  pdfOpening.delete(id)
+ }
 }
 function languageBar(){
  return `<div class="langs" aria-label="阅读语言">${[['both','双语'],['zh','中文'],['en','原文']].map(([k,t])=>btn('lang','',t,k,'',t,`aria-pressed="${st.lang===k}"`)).join('')}</div>`
@@ -1047,7 +1098,7 @@ function abstractHtml(p){
  if(showZh&&supported&&!tasks&&d.backend)note+=' · '+XysType.engine(d.backend)
  const retry=showZh&&tasks&&L.native&&(!st.translate||transState.failure)
  const actions=retry?btn('retryTranslate','refresh-cw',!st.translate?'启用翻译':'重试','','thin'):''
- const translated=cn.map(s=>XysType.chinese(s))
+ const translated=cn.map((s,i)=>XysType.machine(s,en[i],p.title))
  const cautions=showZh?[...new Set(en.map((line,i)=>XysType.risk(line,translated[i])).filter(Boolean))]:[]
  return `<div class="absHeader"><h3>摘要</h3><small>${esc(note)}</small>${actions}</div>
  ${cautions.length?`<p class="hint" style="color:#b97517">${esc(cautions.join(" "))}</p>`:""}
@@ -1083,12 +1134,14 @@ function showSources(){
   <section><h3>论文出处</h3><div class="sourceTitle">${esc(p.title)}</div><p>${esc(p.journal)} · ${esc(p.date)}</p>
   <p>DOI　${link(doiUrl(p),p.doi)}</p>
   ${p.status!=='unknown'?`<p>收录时被引 ${Number(p.cited)||0} 次</p>`:''}
+  ${XysNet.pdfLinks(p).length?`<p>PDF 来源　${XysNet.pdfLinks(p).map(url=>link(url,new URL(url).hostname)).join('　')}</p>`:''}
+  <p class="hint">PDF 链接来自题录和公开存档，可能是预印本或作者稿。点击在线阅读时若直链不可用，会按 DOI 在 OpenAlex 和 Europe PMC 查找替代版本。</p>
   ${m?`<p>个人指标　${esc(metricLabel(m))}　${esc(m.year)}</p>`:''}
   <p class="hint">${safeUrl(p.oa)?p.status==='green'?'存档版本可能与正式发表版本不同。':'请以来源页面标明的开放范围为准。':'暂未检出开放版本，可通过学校图书馆访问期刊。'}</p></section>
   ${refs.length?`<section><h3>摘要引文</h3><p>${esc(refs.join('　'))}</p><p class="hint">按原文顺序列出，完整条目可在论文末尾查阅。</p></section>`:''}
   <section><h3>关键词来源</h3>${tags(p).map(t=>`<div class="tagOrigin"><b>${esc(t)}</b><small>${esc(XysKeywords.source(p,t)||'题录信息')}</small></div>`).join('')}
   <p class="hint">关键词用于检索和推荐，可能与作者在论文中列出的关键词不同。</p></section>
-  ${cover?`<section class="imageSource"><img src="images/${photo(p)}.jpg" alt=""><div><h3>主题配图</h3><p>${link(cover.url,cover.name)}</p><p>${esc(cover.author)} · ${link(cover.licenseUrl,cover.license)}</p></div></section>`:''}
+  ${cover?`<section class="imageSource"><img src="images/${photo(p)}.jpg" alt=""><div><h3>主题配图</h3><p>${link(cover.url,cover.name)}</p><p>${esc(cover.author)} · ${link(cover.licenseUrl,cover.license)}</p></div></section>`:'<section><h3>主题示意</h3><p>小研书根据论文题名和关键词生成的示意封面，非论文原图。</p></section>'}
   <p class="hint">译文由本机生成，术语、数值及公式请核对原文。</p>
  </div>`
  d.showModal();d.scrollTop=0
@@ -1126,7 +1179,7 @@ function showPaper(){
      <div id="abs">${abstractHtml(p)}</div>
      <div class="row"><button type="button" class="chip" data-lex>查术语</button>${btn('related','search','查找相似论文',active,'chip')}${btn('copy','copy','复制 DOI',active,'chip')}${btn('ris','file-down','导出 RIS',active,'chip')}${btn('pdf','file-text','打开本地 PDF','','chip')}${btn(isStored?'restore':'hide',isStored?'eye':'eye-off',isStored?'取消隐藏':'不感兴趣',active,'chip')}</div>
     </section></div>
-   <div class="readfoot">${pdf?btn('pdf','book-open-text',L.native?'PDF 对照阅读':'阅读 PDF',active,'primary'):btn('pdf','file-text','本地 PDF','','soft')}
+   <div class="readfoot">${pdf?btn('pdf','book-open-text',L.native?'PDF 对照阅读':'阅读 PDF',active,'primary'):L.native?btn('pdf','search','查找开放 PDF',active,'soft','按 DOI 在 OpenAlex 和 Europe PMC 查找开放 PDF'):btn('pdf','file-text','本地 PDF','','soft')}
     ${link(oa||originalLink,oa?(pdf?'开放原文':'查看开放版本'):'查看原文','arrow-up-right',pdf?'soft':'primary')}
    ${btn('sources','book-marked','来源与引文','','soft','查看论文出处、关键词来源与配图署名')}
    <div class="spacer"></div>${btn('next','arrow-right','下一篇','','soft','下一篇（→）',idx+1===readerList.length?'disabled':'')}</div>`,'reader')
@@ -1161,7 +1214,7 @@ function more(id){
 
 
 
-const basic={from:'',to:'',sort:'relevance',scope:'title',oa:false,page:1}
+const basic={from:'',to:'',sort:'relevance',scope:'title',oa:false,pdf:false,page:1}
 let opts={...basic}, terms='', networkDone=false,moreResults=true
 st.queries=st.queries||[]
 function smartSearch(prefill, custom){
@@ -1178,7 +1231,7 @@ function smartSearch(prefill, custom){
    ${field('起始年',`<input type="number" min="1600" max="${now}" name="from" value="${esc(cur.from)}" placeholder="不限">`)}
    ${field('截止年',`<input type="number" min="1600" max="${now}" name="to" value="${esc(cur.to)}" placeholder="${now}">`)}
   </div>
-  ${check('oa','仅检索有开放版本的论文',cur.oa)}
+  <div class="duo">${check('oa','仅检索开放版本',cur.oa)}${check('pdf','仅检索有 PDF 链接的论文',cur.pdf)}</div>
   <div class="foot">${btn('saveQuery','bookmark','保存检索','','soft')}<div class="spacer"></div>${btn('runQuery','search','联网检索','','primary')}</div>
   ${st.queries.length?`<h3>已保存的检索</h3><div class="savedqueries">${st.queries.map((s,i)=>{try{const v=JSON.parse(s);return `<div class="row">${btn('reuse','history',v.q,String(i),'line')+btn('dropQuery','x','',String(i),'bare','删除检索')}</div>`}catch{return ''}}).join('')}</div>`:''}
   <p class="hint">按多学科术语表转换中文，未识别的词可手动改成英文。题名或摘要检索优先使用 OpenAlex，部分查询可回退到 Crossref。输入完整 DOI 时直接查找，不限制年份和开放状态。</p>
@@ -1198,7 +1251,7 @@ function smartSearch(prefill, custom){
 }
 function readOptions(){
  const get=n=>$('.advanced [name="'+n+'"]')
- return {from:get('from').value,to:get('to').value,sort:get('sort').value,scope:get('scope').value,oa:get('oa').checked,page:1}
+ return {from:get('from').value,to:get('to').value,sort:get('sort').value,scope:get('scope').value,oa:get('oa').checked,pdf:get('pdf').checked,page:1}
 }
 function lookupForm(save){
  const o=readOptions(),en=el('terms').value.trim(),q=el('request').value.trim()||en
@@ -1221,11 +1274,15 @@ function addPapers(list,discovery=false){
   const existing=db.get(p.doi)
   existing.channels=[...new Set([...(existing.channels||[]),...(p.channels||[])])]
   existing.lanes=[...new Set([...(existing.lanes||[]),...(p.lanes||[])])]
-  if(p.pdf)existing.pdf=safeUrl(p.pdf)
+  if(p.pdf){
+   existing.pdf=safeUrl(p.pdf)
+   if(p.pdfs?.length)existing.pdfs=p.pdfs.map(safeUrl).filter(Boolean).slice(0,5)
+   else delete existing.pdfs
+  }
   if(p.abstract&&!existing.abstract){existing.abstract=p.abstract;L.setAbstract(existing,p.abstract,4)}
   if(p.status&&p.status!=='unknown'){
    Object.assign(existing,{oa:safeUrl(p.oa),status:p.status,cited:Number(p.cited)||0})
-   if(p.status==='closed')existing.pdf=''
+   if(p.status==='closed'){existing.pdf='';delete existing.pdfs}
   }
   for(const key of ['field','language','type','sourceType'])if(p[key])existing[key]=p[key]
   if(p.authors.length>existing.authors.length)existing.authors=p.authors
@@ -1297,6 +1354,11 @@ function act(a,v,b){
  case 'closeSources':el('sources').close();break
  case 'why':why(v);break
  case 'tune':preferences();break
+ case 'pdfOnly':
+  filters.pdf=!filters.pdf
+  render()
+  if(filters.pdf&&rows.length<20&&canFlow())fetchNext()
+  break
  case 'applyTune':setTune();break
  case 'fetchNext':fetchNext(true);break
  case 'resetFeed':skipped.clear();render();break
@@ -1318,6 +1380,7 @@ function act(a,v,b){
  case 'lang':st.lang=v;persist();syncLanguage();break
  case 'font':st.font=Math.max(13,Math.min(23,(st.font||16)+Number(v)));persist();$('.reading').style.setProperty('--reading',st.font+'px');break
  case 'pdf':openPdf(v);break
+ case 'pdfDismiss':reader.querySelector('.pdf-help')?.remove();break
  case 'retryTranslate':st.translate=true;persist();L.setEnabled(true);if(mode==='read')L.queuePaper(db.get(active),0,true);else{rows.slice(0,shown).forEach(p=>L.queuePaper(p,2,true));settings()}break
  case 'close':close();break
  case 'read':openPaper(v);break
@@ -1350,11 +1413,12 @@ function act(a,v,b){
   persist();close();render(true);toast('个人期刊指标已更新');break
  }
  case 'settings':settings();break
+ case 'storage':XysStorage.show({modal,protectedIds:()=>new Set([...db.keys(),...retained()]),saved:st.saved.length,back:settings});break
  case 'filters':filterBox();break
  case 'apply':{
   const form=el('filterform')
   if(!form.reportValidity())return
-  filters={...fields,...Object.fromEntries(new FormData(form))};close();render();break
+  filters={...fields,...Object.fromEntries(new FormData(form))};close();render();if(filters.pdf&&rows.length<20&&canFlow())fetchNext();break
  }
  case 'clearFilter':close();filters={...fields};render();break
  case 'hide':hide(v);break
@@ -1406,7 +1470,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!reader.open){if(query||input.value)switchPage('home');input.blur();return}
  if(e.key==='Enter'&&mode==='find'&&e.target===el('request')){e.preventDefault();lookupForm(false);return}
  if(e.target.closest('input,textarea,select'))return
- if(e.key==='/'&&!reader.open){e.preventDefault();input.focus();input.select()}
+ if(e.key==='/'&&!reader.open){e.preventDefault();if(utilityPage()){el('chat-search')?.focus()}else{input.focus();input.select()}}
  if(mode!=='read')return
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();next(e.key==='ArrowRight'?1:-1)}
  if(e.key.toLowerCase()==='s'&&!e.repeat)flag('saved',active)

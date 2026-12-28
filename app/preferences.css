@@ -1,0 +1,101 @@
+/* Settings live in the main workspace. Dialogs remain available for each task. */
+#stream.utility-page:has(>.prefs){display:block}
+.prefs{
+ --pref-pad:clamp(18px,1.55vw,26px);
+ max-width:1360px;
+ display:grid;
+ gap:16px;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ padding-bottom:32px;
+}
+.prefs>section{
+ min-width:0;
+ padding:var(--pref-pad);
+ border:1px solid var(--line);
+ border-radius:var(--card-radius,10px);
+ background:var(--panel);
+ box-shadow:0 1px 2px #0c252806;
+}
+.prefs h2{font-size:17px;line-height:24px;display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:8px}
+.prefs h2 svg{color:var(--teal)}
+.prefs .hint{font-weight:400;display:block;font-size:13px;line-height:1.6}
+.prefs .pref-row{display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:47px;padding-block:12px;line-height:21px;font-weight:500}
+.prefs .pref-row+.pref-row,.prefs p+.pref-row{border-top:1px solid var(--line)}
+.prefs .pref-row:last-child{padding-bottom:0;min-height:35px}
+.prefs .pref-row span.hint{margin-top:4px}
+.prefs .pref-row.row{gap:9px;justify-content:flex-start}
+.prefs .pref-row>span{min-width:0}
+.prefs .pref-switch{cursor:pointer}
+.prefs .pref-switch:hover>span{color:var(--teal)}
+.prefs .pref-switch input{
+ appearance:none;
+ flex:none;
+ position:relative;
+ width:38px;
+ height:21px;
+ border-radius:12px;
+ border:1px solid transparent;
+ background:color-mix(in srgb,var(--muted) 48%,var(--panel));
+ cursor:pointer;
+ padding:0;
+ margin:0;
+ transition:background .15s;
+}
+.prefs .pref-switch input::before{
+ content:"";
+ position:absolute;
+ top:2px;
+ left:2px;
+ width:15px;
+ height:15px;
+ border-radius:50%;
+ background:white;
+ box-shadow:0 1px 3px #17292c38;
+ transition:transform .15s;
+}
+.prefs .pref-switch input:checked{background:#088478}
+.prefs .pref-switch input:checked::before{transform:translateX(17px)}
+.prefs .pref-switch input:disabled{opacity:.65;cursor:wait}
+.prefs .pref-switch:has(span.hint) input{align-self:flex-start;margin-top:1px}
+.prefs .pref-error{color:var(--hot)}
+.prefs .soft{min-height:33px;padding-inline:12px;font-size:13px}
+.prefs .soft svg{width:16px;height:16px}
+.prefs .storage-entry,.prefs #xys-entry{display:flex;align-items:center;width:100%;min-height:44px;padding:10px 12px;margin:18px 0 8px;border:1px solid var(--edge);border-radius:7px;gap:9px;flex-wrap:nowrap}
+.prefs .storage-entry b,.prefs #xys-entry b{font-weight:500;white-space:nowrap}
+.prefs .storage-entry svg,.prefs #xys-entry>svg{color:var(--teal)}
+.prefs .storage-entry span,.prefs #xys-entry span{margin-left:auto;font-size:13px;min-width:0}
+.prefs .storage-entry:hover,.prefs #xys-entry:hover{border-color:var(--teal);background:var(--badge)}
+.prefs p.hint+.pref-row{margin-top:12px}
+.prefs .pref-files .row{padding-bottom:8px}
+.prefs .pref-ai .pref-switch{padding-bottom:4px}
+.prefs .info h2{margin-bottom:0}
+.prefs #xys-version{padding:14px 0 0;border:0}
+.prefs #xys-version b{font-weight:500}
+.prefs #xys-version label{margin-top:6px}
+.prefs details{padding:10px 0;line-height:21px}
+.prefs details+details{border-top:1px solid var(--line)}
+.prefs details:last-child{padding-bottom:0}
+.prefs details summary{font-size:14px}
+.prefs details pre{max-height:340px;padding:14px;background:var(--soft);border-radius:6px;overflow:auto;scrollbar-width:thin}
+@media(max-width:890px){
+ .prefs{grid-template-columns:minmax(0,1fr);gap:12px}
+ .prefs .pref-row{padding-block:13px}
+}
+@media(max-width:480px){
+ .prefs{--pref-pad:15px;gap:10px}
+ .prefs .pref-row{gap:10px}
+ .prefs .summaryRow{flex-wrap:wrap}
+ .prefs .langs button{padding-inline:10px}
+ .prefs .pref-row.row{gap:7px}
+ .prefs .soft{padding-inline:10px;gap:5px}
+ .prefs .storage-entry,.prefs #xys-entry{padding-inline:9px;gap:7px}
+ .prefs #xys-entry span,.prefs .storage-entry span{font-size:12px}
+}
+@media(max-width:355px){
+ .prefs .storage-entry span{font-size:0}
+ .prefs .storage-entry span::before{content:"管理";font-size:12px}
+}
+@media(forced-colors:active){
+ .prefs .pref-switch input{appearance:auto;width:20px;height:20px;accent-color:var(--teal)}
+ .prefs .pref-switch input::before{display:none}
+}

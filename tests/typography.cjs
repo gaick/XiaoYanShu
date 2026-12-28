@@ -3,6 +3,11 @@ const assert=require('node:assert/strict')
 global.window={}
 require('../app/typography.js')
 const {split,chinese}=window.XysType
+const {machine}=window.XysType
+assert.equal(machine('变压器应用于时间序列预测','Transformer Applying in the Time Series Prediction'),'Transformer 应用于时间序列预测')
+assert.equal(machine('变压器模型','Transformer model','Time series forecasting'),'Transformer 模型')
+assert.equal(machine('变压器温度','Power Transformer Temperature','Time series forecasting'),'变压器温度')
+assert.equal(machine('变压器','Transformer','substation voltages'),'变压器')
 const cases=[
  ['Groundwater quality deterioration[4].','Groundwater quality deterioration.',['[4]']],
  ['A study [5],[6] claims positive results (Li et al., 2020; Smith and Zhou, 2021).','A study claims positive results.',['[5],[6]','(Li et al., 2020; Smith and Zhou, 2021)']],
@@ -22,4 +27,3 @@ assert.equal(chinese('使用RF,SVM和ANN进行预测。'),'使用 RF、SVM 和 A
 assert.equal(chinese('人工智能 -- -- 辅助保健'),'人工智能——辅助保健')
 assert.equal(chinese('values: 3.14, -1e-3, 0.25'), 'values: 3.14, -1e-3, 0.25')
 console.log('PASS citation grouping, author-year references, cross-references, units, intervals, indices and Chinese spacing')
-

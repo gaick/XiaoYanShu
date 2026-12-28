@@ -20,13 +20,13 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("小研书 · 论文阅读器")]
 [assembly:AssemblyDescription("小研书 · 论文阅读器")]
 [assembly:AssemblyProduct("小研书")]
-[assembly:AssemblyVersion("0.8.1.0")]
-[assembly:AssemblyFileVersion("0.8.1.0")]
+[assembly:AssemblyVersion("0.11.1.0")]
+[assembly:AssemblyFileVersion("0.11.1.0")]
 [assembly:AssemblyInformationalVersion(Program.ReleaseVersion)]
 
 internal static class Program
 {
-    internal const string ReleaseVersion = "0.8.1";
+    internal const string ReleaseVersion = "0.11.1";
 #if HYBRID
     internal const string Edition = "全量版";
 #else
@@ -127,12 +127,17 @@ internal sealed class ReaderWindow : Form
     }
     private readonly HttpClient client;
     private readonly Translator translator = new Translator();
+    private readonly Updates updates = new Updates();
+    internal readonly ModelConnection Models = new ModelConnection();
+    private readonly ChatBridge archive = new ChatBridge();
     internal Translator SharedTranslator { get { return translator; } }
     private readonly HashSet<PdfWindow> busyReaders = new HashSet<PdfWindow>();
     private int priorityGeneration;
     private bool priorityPublished;
     private readonly CancellationTokenSource closing = new CancellationTokenSource();
 
+    private readonly Storage storage=new Storage(Program.Home, Translator.Available ?
+        Encoding.UTF8.GetString(Program.Resource("translator.version")).Trim() : "");
     public ReaderWindow()
     {
         Text = "小研书 · " + Program.Edition + " " + Program.ReleaseVersion;
@@ -163,7 +168,7 @@ internal sealed class ReaderWindow : Form
         client.MaxResponseContentBufferSize = Limit;
         client.DefaultRequestHeaders.UserAgent.ParseAdd("XiaoYanShu/" + Program.ReleaseVersion + " (Personal research reader)");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
-        FormClosing += delegate { closing.Cancel(); translator.Dispose(); client.Dispose(); };
+        FormClosing += delegate { closing.Cancel(); updates.Dispose(); Models.Dispose(); translator.Dispose(); client.Dispose(); };
         Shown += Initialize;
     }
 
@@ -192,6 +197,9 @@ internal sealed class ReaderWindow : Form
 #endif
             if (files.TryGetValue("typography.js", out typography)) PdfAssets["typography.js"] = typography;
             if (files.TryGetValue("glossary.js", out typography)) PdfAssets["glossary.js"] = typography;
+            if (files.TryGetValue("archive.js", out typography)) PdfAssets["archive.js"] = typography;
+            if (files.TryGetValue("model.js", out typography)) PdfAssets["model.js"] = typography;
+            if (files.TryGetValue("model.css", out typography)) PdfAssets["model.css"] = typography;
             var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.Home, "Profile"));
             if (closing.IsCancellationRequested) return;
             await view.EnsureCoreWebView2Async(env);
@@ -302,6 +310,15 @@ internal sealed class ReaderWindow : Form
         return page == Origin || page == Origin + "index.html";
     }
 
+    internal Task<string> ArchiveChat(string id, object entry, CancellationToken reader)
+    {
+        return archive.Archive(id,entry,message => {
+            if (IsDisposed || view.IsDisposed || view.CoreWebView2 == null ||
+                !IsTrustedPage(view.CoreWebView2.Source)) throw new InvalidOperationException();
+            view.CoreWebView2.PostWebMessageAsJson(message);
+        },closing.Token,reader);
+    }
+
     // Short reading batches should run before background title translation.
     internal async void PdfPriority(PdfWindow reader, bool busy)
     {
@@ -365,8 +382,13 @@ internal sealed class ReaderWindow : Form
 
     private static bool Allowed(string url, out Uri uri)
     {
-        return Uri.TryCreate(url, UriKind.Absolute, out uri) && uri.Scheme == "https" && uri.IsDefaultPort &&
-               uri.UserInfo == "" && uri.Fragment == "" && uri.AbsolutePath == "/works" &&
+        if (!Uri.TryCreate(url, UriKind.Absolute, out uri) || uri.Scheme != "https" ||
+            !uri.IsDefaultPort || uri.UserInfo != "" || uri.Fragment != "") return false;
+        if (uri.Host == "www.ebi.ac.uk")
+            return uri.AbsolutePath == "/europepmc/webservices/rest/search" && uri.Query.Length < 1024 &&
+                System.Text.RegularExpressions.Regex.IsMatch(Uri.UnescapeDataString(uri.Query.Replace("+", " ")),
+                    @"\A\?query=DOI:""10\.\d{4,9}/[a-z0-9._()/-]{1,220}"" AND OPEN_ACCESS:Y AND HAS_PDF:Y&format=json&resultType=core&pageSize=1\z");
+        return uri.AbsolutePath == "/works" &&
                (uri.Host == "api.openalex.org" || uri.Host == "api.crossref.org");
     }
 
@@ -400,6 +422,35 @@ internal sealed class ReaderWindow : Form
                 return;
             }
             if (!req.TryGetValue("id", out id)) return;
+            if (type as string == "chatReceipt")
+            {
+                if (IsTrustedPage(view.CoreWebView2.Source)) archive.Receipt(id as string,req);
+                return;
+            }
+            if (type as string == "storageStatus" || type as string == "storageClear" || type as string == "storagePurge")
+            {
+                if (!(id is string) || !IsTrustedPage(view.CoreWebView2.Source)) return;
+                req.TryGetValue("ticket", out value);
+                var report = await Task.Run(() => storage.Run((string)type,id,value as string));
+                if (!closing.IsCancellationRequested && IsTrustedPage(view.CoreWebView2.Source))
+                    view.CoreWebView2.PostWebMessageAsJson(json.Serialize(report));
+                return;
+            }
+            if (Updates.Accepts(type as string))
+            {
+                if (!(id is string) || !IsTrustedPage(view.CoreWebView2.Source)) return;
+                var updateResult = updates.Handle(type as string,id,this);
+                view.CoreWebView2.PostWebMessageAsJson(json.Serialize(updateResult));
+                return;
+            }
+            if (ModelConnection.Accepts(type as string))
+            {
+                if (!(id is string || id is int || id is long) || !IsTrustedPage(view.CoreWebView2.Source)) return;
+                string result = await Models.Dispatch(req, closing.Token);
+                if (!closing.IsCancellationRequested && IsTrustedPage(view.CoreWebView2.Source))
+                    view.CoreWebView2.PostWebMessageAsJson(result);
+                return;
+            }
             if (type as string == "translate")
             {
                 string[] texts = null;
@@ -426,7 +477,9 @@ internal sealed class ReaderWindow : Form
                 try
                 {
                     req.TryGetValue("url", out value);
-                    opened = await PdfWindow.Open(this, value as string, closing.Token);
+                    object paper;
+                    req.TryGetValue("paper", out paper);
+                    opened = await PdfWindow.Open(this, value as string, closing.Token, paper);
                 }
                 catch (InvalidDataException ex) { error = ex.Message; }
                 catch (OperationCanceledException) { error = "读取 PDF 超时，请稍后重试或在浏览器中查看。"; }

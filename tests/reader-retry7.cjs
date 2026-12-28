@@ -32,6 +32,7 @@ await p.route('**/*',async r=>{
  if(rel==='seed')return r.fulfill({contentType:'text/html',body:'<main></main>'})
  if(rel==='document.json')return r.fulfill({json:{name:path.basename(src),startPage:2,hash:crypto.createHash('sha256').update(pdf).digest('hex'),size:pdf.length}})
  if(rel==='glossary.js')return r.fulfill({path:path.resolve('../app/glossary.js')})
+ if(['model.css','model.js','archive.js'].includes(rel))return r.fulfill({path:path.resolve('../app',rel)})
  if(rel==='typography.js')return r.fulfill({path:path.resolve('../app/typography.js')})
  if(rel==='document.pdf')return r.fulfill({contentType:'application/pdf',body:pdf})
  return r.fulfill({path:path.resolve('../app/pdf',rel),contentType:rel.endsWith('.mjs')?'application/javascript':undefined})
@@ -85,8 +86,3 @@ assert.deepEqual(errors,[])
 console.log('PASS stale version and equal-length cache mismatch, startup page 2, untranslated English detected, only missed paragraph retried')
 }finally{translation.stdin.end();await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
-
-
-
-
-

@@ -1,4 +1,4 @@
-/* 小研书 0.8.1 — WebView-compatible transport for the Linux desktop browser. */
+/* 小研书 — WebView-compatible transport for the Linux desktop browser. */
 (() => {
   'use strict'
   const reader = location.pathname.startsWith('/pdf/')
@@ -55,7 +55,10 @@
 
   async function request(path, data, file) {
     const headers = {'X-XYS-Token': token, 'Content-Type': file ? 'application/pdf' : 'application/json'}
-    if (file) headers['X-XYS-Name'] = encodeURIComponent(file.name.slice(0, 180))
+    if (file) {
+      headers['X-XYS-Name'] = encodeURIComponent(file.name.slice(0, 180))
+      if (data.paper) headers['X-XYS-Paper'] = encodeURIComponent(JSON.stringify(data.paper))
+    }
     return fetch(path, {
       method: 'POST', mode: 'same-origin', redirect: 'error', credentials: 'omit', cache: 'no-store',
       headers, body: file || JSON.stringify(data)
@@ -113,6 +116,27 @@
     }
     return w
   }
+  // Reserve one tab while the click still carries user activation. Keep it
+  // through all legal OA alternatives instead of opening one tab per failure.
+  function pdfSession(paper) {
+    const {title, doi, startPage, expectedHash} = paper || {}
+    const target = blank()
+    let loaded = false
+    return {
+      async read(url) {
+        if (ended || target?.closed) return {ok: true, cancelled: true}
+        if (target) target.document.body.textContent = '正在打开公开版本 · ' + new URL(url).hostname
+        const {doc: key} = await rpc({type: 'pdf', url, paper: {title, doi, startPage, expectedHash}})
+        if (ended || target?.closed) return {ok: true, cancelled: true}
+        const path = '/pdf/#' + token + '.' + key
+        if (target) target.location.replace(path)
+        else location.assign(path)
+        loaded = true
+        return {ok: true}
+      },
+      finish() { if (!loaded) target?.close() }
+    }
+  }
   async function openPDF(message) {
     const file = message.url ? null : await choose()
     if (!file && !message.url) return {ok: true, cancelled: true}
@@ -158,6 +182,11 @@
   async function dispatch(message) {
     if (ended) throw Error('小研书已退出。')
     switch (message.type) {
+      case 'storageStatus': case 'storageClear':
+      case 'updateStatus': case 'updateCheck': case 'updateDownload': case 'updateInstall': case 'updateCancel':
+        if (!reader) return rpc(message)
+        break
+      case 'modelStatus': case 'modelSave': case 'modelClear': case 'modelTest': case 'modelChat':
       case 'fetch': case 'translate': return rpc(message)
       case 'pdf': if (!reader) return openPDF(message); break
       case 'layout': if (reader) return rpc({...message, doc}); break
@@ -198,6 +227,10 @@
     tab.set('token', token)
     if (reader) tab.set('doc', doc)
     window.XYS_FULL = !!info.full
+    if (!reader) {
+      window.XysPdfSession = pdfSession
+      if (Array.isArray(info.pdfHosts)) window.XysPdfHosts = new Set(info.pdfHosts)
+    }
     window.chrome ||= {}
     window.chrome.webview = Object.freeze({
       postMessage, addEventListener: events.addEventListener.bind(events),

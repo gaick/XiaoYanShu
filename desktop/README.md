@@ -1,6 +1,6 @@
-# 小研书 v0.8.1 · Windows x64 宿主
+# 小研书 0.11.1 · Windows x64 宿主
 
-[下载 Windows 轻量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Lite.exe) · [下载 Windows 全量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/XiaoYanShu-Windows-x64-Full.exe) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.8.1/SHA256SUMS.txt) · [Linux 下载与运行](../README.md#start)
+[下载 Windows 轻量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.11.1/XiaoYanShu-Windows-x64-Lite.exe) · [下载 Windows 全量版](https://github.com/gaick/XiaoYanShu/releases/download/v0.11.1/XiaoYanShu-Windows-x64-Full.exe) · [SHA256SUMS.txt](https://github.com/gaick/XiaoYanShu/releases/download/v0.11.1/SHA256SUMS.txt) · [Linux 下载与运行](../README.md#start)
 
 **下载一个 EXE，双击打开。** 轻量版和全量版都内置翻译模型、Python 和 Intel OpenMP。首次使用只需等待本机解压。即使没有网络，也可以从侧栏选择「打开 PDF」翻译本地英文论文。检索和更新论文仍需联网。
 
@@ -8,7 +8,13 @@
 
 两版 EXE 均内置 CPython、OPUS-MT、PDF.js 与 pypdfium2 5.16.1。全量版还包含腾讯混元 Hy-MT2 量化模型和本机推理程序。软件从内嵌资源加载界面，Windows 版不监听端口。检索请求由本机发出，外部链接交给系统默认浏览器。
 
+## 模型连接
+
+[ModelConnection.cs](ModelConnection.cs) 在同一进程的主页和 PDF 窗口间共享本次连接。设置时启动独立 Python 子进程，通过标准输入输出调用与 Linux 共用的 [model_client.py](../linux/model_client.py)。勾选「记住密钥」后，[ModelVault.cs](ModelVault.cs) 使用 [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) 的 CurrentUser 范围加密密钥、服务商、接口地址与模型名。密文写入 %LOCALAPPDATA%\XiaoYanShu\Credentials\model.v1.dpapi，不依赖 EXE 路径和版本号。重启后读取连接状态不会访问模型服务。点「移除密钥」会停止该子进程并删除密文。仅在用户确认提问或重译后，所选文字和预览中的原文才发给指定服务。详见[使用示例](../使用说明.md#记住模型密钥)。
+
 ## 升级和使用
+
+[软件更新](Updates.cs)从固定仓库读取最新稳定版及对应系统、版本类型的安装包信息。文件校验通过后，用户再次确认才会替换并重启。检查更新不会安装较旧版本。
 
 * 主窗口标题显示轻量版或全量版及版本号。主站沿用原有 WebView2 数据目录，保留收藏、阅读记录和文档缓存。已解压的翻译组件与新版内嵌包一致时可直接复用。
 * 主站和双语阅读器共用内嵌的中文排版脚本，分别在各自的本地来源中加载。中文译文默认省略参考文献序号，对照阅读时可从英文原文核对引文。
@@ -47,7 +53,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Output .\bu
 
 **发行构建**启用 `-RequireReader`。脚本检查 `PdfReader.cs`、PDF.js 主模块与工作线程、PDFium 依赖，以及打包后的 `pdf_layout.py`。该解析器来自 [translate/layout_public.py](../translate/layout_public.py)。双栏页面默认从 `app\pdf` 加载，可用 `-ReaderDir` 指定。全量构建还需 `-Full -RuntimeDir ..\xys7\full`。构建时从 Intel 的 NuGet 发行包提取 OpenMP，核对 DLL 和随附许可。发布前在仓库根目录运行 `.\desktop\verify-offline.ps1`，检查两个 EXE 在没有缓存且翻译进程禁用网络时能否翻译标题、摘要和 PDF 正文。
 
-**能力检测**可由主站发送 `{type:"capabilities",id:"1"}`，宿主按原 ID 返回 `{type:"capabilities",id:"1",ok:true,version:"0.8.1",translation:true,pdfLayout:true,nativePdf:true}`。三个布尔值分别反映当前构建是否支持离线翻译、双语版面阅读和原文预览。
+**能力检测**可由主站发送 `{type:"capabilities",id:"1"}`，宿主按原 ID 返回 `{type:"capabilities",id:"1",ok:true,version:"0.11.1",translation:true,pdfLayout:true,nativePdf:true}`。三个布尔值分别反映当前构建是否支持离线翻译、双语版面阅读和原文预览。
 
 ## 本地数据
 

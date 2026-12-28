@@ -19,14 +19,14 @@ async function run(){
   if(u.hostname!=='api.openalex.org')throw Error('unexpected network call '+u)
   const page=Number(s.get('page')), per=Number(s.get('per_page')), query=s.get('search.title')||s.get('search.title_and_abstract')||''
   const id=s.get('filter').includes('field.id:17')?'cs':s.has('search.title_and_abstract')?'cross':'hydro'
-  const lane=s.get('sort').startsWith('cited')?'classic':id==='cross'?'cross':'fresh'
+  const lane=s.get('filter').includes('has_pdf_url:true')?'pdf':s.get('sort').startsWith('cited')?'classic':id==='cross'?'cross':'fresh'
   const key=[id,lane,page].join('-')
   calls.push({key,query,offline,stall})
   if(offline)return r.abort('internetdisconnected')
   if(stall){stall=false;await new Promise(resolve=>{release=resolve})}
   const results=Array.from({length:per},(_,i)=>({
     doi:'10.1234/'+key+'-'+i,publication_date:'2022-01-12',title:(id==='cs'?'Computer vision':'Hydrogeology')+' test paper '+key+' '+i,
-    type:'article',primary_location:{source:{display_name:'Journal '+i,type:'journal'}},cited_by_count:i,language:'en'
+    type:'article',primary_location:{is_oa:lane==='pdf',pdf_url:lane==='pdf'?'https://arxiv.org/pdf/2601.'+(10000+i):null,source:{display_name:'Journal '+i,type:'journal'}},cited_by_count:i,language:'en'
   }))
   await r.fulfill({headers:{'access-control-allow-origin':'*'},json:{results}})
  })
@@ -41,6 +41,8 @@ async function run(){
  console.log('first',calls.map(c=>c.key))
  const first=await getIds(), count=calls.length
  assert(first.length>0)
+ assert(calls.some(c=>c.key.includes('-pdf-')))
+ assert((await p.locator('.paper .haspdf').count())>0)
  offline=true
  await down()
  await awaitCalls(count+1)

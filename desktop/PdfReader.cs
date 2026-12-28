@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -31,7 +30,7 @@ internal sealed partial class PdfWindow
         return url != null && url.Split('#','?')[0] == ReaderPage;
     }
 
-    private async Task<bool> DisplayReader(ReaderWindow owner, CancellationToken appToken)
+    private async Task<bool> DisplayReader(ReaderWindow owner, CancellationToken appToken, string hash, PaperInfo paper)
     {
         parent = owner;
         FormClosed += (s,e) => parent.PdfPriority(this,false);
@@ -39,15 +38,14 @@ internal sealed partial class PdfWindow
         int length = (int)pdf.Length;
         var token = lifetime.Token;
         layout = Task.Run(() => ParseLayout(bytes,length,token),token);
-        var fingerprint = Task.Run(() => {
-            using (var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes,0,length)).Replace("-","").ToLowerInvariant();
-        },token);
         var env = await CoreWebView2Environment.CreateAsync(null,Path.Combine(Program.Home,"PdfReaderProfile"));
         if (IsDisposed || appToken.IsCancellationRequested) return false;
         await viewer.EnsureCoreWebView2Async(env);
         if (IsDisposed || appToken.IsCancellationRequested) return false;
-        string hash = await fingerprint;
-        metadata = Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(new { name = documentName, hash = hash, size = length, startPage = startPage }));
+        metadata = Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(new {
+            name = documentName, hash = hash, size = length, startPage = startPage,
+            title = paper == null ? "" : paper.Title, doi = paper == null ? "" : paper.Doi
+        }));
         var web = viewer.CoreWebView2;
         web.Settings.AreHostObjectsAllowed = false;
         web.Settings.IsStatusBarEnabled = false;
@@ -167,6 +165,18 @@ internal sealed partial class PdfWindow
                 return;
             }
             if (!(id is string || id is int || id is long)) return;
+            if (kind == "chatArchive")
+            {
+                object entry = null;
+                if (Encoding.UTF8.GetByteCount(raw) <= ChatBridge.MaxBytes) request.TryGetValue("entry",out entry);
+                Reply(await parent.ArchiveChat(id as string,entry,lifetime.Token));
+                return;
+            }
+            if (ModelConnection.Accepts(kind))
+            {
+                Reply(await parent.Models.Dispatch(request,lifetime.Token));
+                return;
+            }
             if (kind == "layout")
             {
                 var result = await layout;
