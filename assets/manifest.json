@@ -1,0 +1,58 @@
+{
+  "covers-computing-01.zip": {
+    "sha256": "87b324f5e0e7d95a82181cf65220fe73a405d3dc07a8338933900a5b57ad2aea",
+    "count": 20
+  },
+  "covers-computing-02.zip": {
+    "sha256": "fe4722e7cc8824e64057381787b25d93867ccbb532c3bc7244e3146b191450d7",
+    "count": 25
+  },
+  "covers-computing-03.zip": {
+    "sha256": "b266daba05eae8849ca08d36ad97fd150a5b19594cf24e45ca8d1bd9897f07dd",
+    "count": 23
+  },
+  "covers-computing-04.zip": {
+    "sha256": "92b39a270330a86279820122c526387d8da06948e0dfd6bc21760710df0718a5",
+    "count": 22
+  },
+  "covers-computing-05.zip": {
+    "sha256": "85400fc22c8be58992535390a4b576bb1d85f6c8af13d8caf155b97eac0c28a7",
+    "count": 13
+  },
+  "covers-earth-01.zip": {
+    "sha256": "bdfed4a7abdd5c8af4538f33cd741c2ea243d41eb316c8ee934fda695cd7e94c",
+    "count": 33
+  },
+  "covers-earth-02.zip": {
+    "sha256": "593833c554fa00c195aeebabb621175db61d5b1d2e7a995e6c4c1ebbb13446bd",
+    "count": 34
+  },
+  "covers-earth-03.zip": {
+    "sha256": "f6d7b10766d6f015de29a1faca861be8aec1292cf0f64f2f48634bbfa8aff0c2",
+    "count": 31
+  },
+  "covers-earth-04.zip": {
+    "sha256": "bf522392a70c14c008dba7f5d1b2937e243832b6c211a155b662991dad0ae458",
+    "count": 15
+  },
+  "covers-general-01.zip": {
+    "sha256": "32927b9ad7388990ca97a9283c8285a1de0f06e215ed0bb875049c853c4203e7",
+    "count": 21
+  },
+  "covers-general-02.zip": {
+    "sha256": "c8135fe26128e7a24e6b381e8701403dbed3e36d17029b408427d6318592348f",
+    "count": 20
+  },
+  "covers-general-03.zip": {
+    "sha256": "6878eac781791338c2ce545818735d935ef367b4d3fa18428f25bb48ef2402cb",
+    "count": 24
+  },
+  "covers-general-04.zip": {
+    "sha256": "235e6aeb805f236e16951696d96c78d812b36027ccfec9866127c4574b533733",
+    "count": 12
+  },
+  "pdfjs-6.5.438.zip": {
+    "sha256": "f1c2946f69170b338cfed1ce9958d731a05177f478018873c7778b09ec066a56",
+    "count": 204
+  }
+}

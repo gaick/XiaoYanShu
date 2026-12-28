@@ -1,0 +1,322 @@
+[
+ {
+  "id": 1,
+  "field": "水文地质",
+  "type": "标题",
+  "source": "Tracing the origin of salinity in a coastal aquifer using chloride-to-bromide ratios",
+  "ref": "利用氯溴比追溯滨海含水层中盐分的来源",
+  "focus": "氯溴比用于追溯盐分来源，不能误解为氯与溴两种比值。",
+  "A": "利用氯化物与溴化物的比率来寻找沿海含水层中盐分的来源",
+  "B": "利用氯化物与溴化物的比率来寻找沿海含水层中盐分的来源"
+ },
+ {
+  "id": 2,
+  "field": "水文地质",
+  "type": "标题",
+  "source": "Seasonal shifts in the boundary between fresh and saline groundwater beneath reclaimed land",
+  "ref": "围垦地地下咸淡水界面的季节性移动",
+  "focus": "交代界面位于围垦地下方，变化具有季节性。",
+  "A": "开垦地下淡水和盐碱地下水的分界季节性变化",
+  "B": "开垦地下淡水和盐碱地下水的分界季节性变化"
+ },
+ {
+  "id": 3,
+  "field": "水文地质",
+  "type": "标题",
+  "source": "Estimating specific yield from water table fluctuations in a fractured sandstone aquifer",
+  "ref": "利用地下水位波动估算裂隙砂岩含水层的给水度",
+  "focus": "specific yield 指给水度，且水位波动是估算依据。",
+  "A": "根据破裂砂岩含水层的潜水面起伏估计给水度",
+  "B": "根据破裂砂岩含水层的潜水面起伏估计给水度"
+ },
+ {
+  "id": 4,
+  "field": "水文地质",
+  "type": "标题",
+  "source": "Controls on the travel time of dissolved organic carbon through the unsaturated zone",
+  "ref": "溶解性有机碳穿过包气带的运移时间及其控制因素",
+  "focus": "controls on 指控制因素，穿过包气带的物质为溶解性有机碳。",
+  "A": "控制溶解有机碳经过不饱和区的旅行时间",
+  "B": "控制溶解有机碳经过不饱和区的旅行时间"
+ },
+ {
+  "id": 5,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "The first tracer pulse reached the outlet in 36 hours, well before the flood peak arrived.",
+  "ref": "第一股示踪剂脉冲在 36 小时内到达出口，远早于洪峰。",
+  "focus": "well before 强调示踪剂到达显著早于洪峰，36 小时是示踪剂的运移时间。",
+  "A": "第一个示踪剂脉冲在36小时后到达出口，远早于洪水高峰的到来。",
+  "B": "最早的示踪剂脉冲在36小时内到达出入口，远在洪水高峰到来之前。"
+ },
+ {
+  "id": 6,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "A packer isolated the lower fracture so that only the upper fracture contributed water to the test interval.",
+  "ref": "封隔器隔离了下部裂隙，因此只有上部裂隙向试验段供水。",
+  "focus": "下部裂隙被隔离，上部裂隙单独供水，不能颠倒。",
+  "A": "一个打包机将下部骨折隔离出，这样只有上部骨折才能为测试间隔提供出水。",
+  "B": "包装工将下部骨折分离出来，使得只有上部骨折对测试区间供水。"
+ },
+ {
+  "id": 7,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "The wells were screened between 18 and 24 m below ground level and sampled at low flow.",
+  "ref": "这些井的滤水管位于地面以下 18 至 24 米处，采样时采用低流量抽水。",
+  "focus": "screened 指井的滤水管设置区段，低流量描述采样过程。",
+  "A": "水井在地平下18至24米之间经过筛选，以低流量取样。",
+  "B": "这些井在地下18至24米之间进行了筛选，并在低流量条件下进行了采样。"
+ },
+ {
+  "id": 8,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "We rejected samples with a charge balance error greater than 5% in absolute value.",
+  "ref": "我们剔除了电荷平衡误差绝对值大于 5% 的样品。",
+  "focus": "阈值是误差绝对值严格大于 5%，正负误差均适用。",
+  "A": "我们拒绝了绝对值中电荷平衡误差大于5%的样品。",
+  "B": "我们拒绝抽取绝对值大于5%的电荷平衡出错的样本。"
+ },
+ {
+  "id": 9,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "After the canal was lined, seepage fell to 40% of its previous rate.",
+  "ref": "渠道衬砌后，渗漏速率降至原来的 40%。",
+  "focus": "降至原值的 40%，即减少 60%。",
+  "A": "运河衬砌完成后，渗漏量降至之前水平的40%。",
+  "B": "在运河被排出后，渗出率下降到了之前的40%。"
+ },
+ {
+  "id": 10,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "Neither the shallow piezometer nor the deep one responded to the brief rise in river stage.",
+  "ref": "浅层和深层测压管均未对河水位的短暂上涨产生响应。",
+  "focus": "浅、深两支测压管都无响应，river stage 指河水位。",
+  "A": "浅地的\"测压管\"和\"深地\"都没有对河道舞台短暂起伏的反应。",
+  "B": "浅测压管和深测压管对河流水位短暂上升都没有作出反应。"
+ },
+ {
+  "id": 11,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "The estimated age of the water increases eastward by about 120 years per kilometre.",
+  "ref": "估算的水龄向东每千米增加约 120 年。",
+  "focus": "水龄沿向东方向递增，保留 120 年每千米的变化率。",
+  "A": "估计水龄向东增加约每公里120年。",
+  "B": "水的估计年龄每公里向东增加约120年。"
+ },
+ {
+  "id": 12,
+  "field": "水文地质",
+  "type": "正文",
+  "source": "At a pH of 7.2, sorption accounted for less than a third of the arsenic removed.",
+  "ref": "当 pH 为 7.2 时，吸附去除的砷不到砷总去除量的三分之一。",
+  "focus": "不到三分之一的分母为砷的总去除量，不能当作初始含量。",
+  "A": "在pH值为7.2时，吸附作用占去除砷量的不到三分之一。",
+  "B": "在7.2的pH值中，吸附占去除的砷的不到三分之一。"
+ },
+ {
+  "id": 13,
+  "field": "水文地质",
+  "type": "长句",
+  "source": "Although the water table rose within hours of each storm, the isotopic composition of water from the shallow wells remained nearly constant, suggesting that the initial rise reflected pressure transmission rather than the arrival of new rainwater.",
+  "ref": "尽管每场暴雨后数小时内地下水位就会升高，浅井水的同位素组成却几乎不变。这表明水位起初的上升可能源于压力传递，而非新降雨入渗水已经到达。",
+  "focus": "同位素组成基本不变支持压力传递的解释，不能归因为新雨水到达。",
+  "A": "尽管每次风暴后几小时内潜水面都会上升，但浅层井水中的同位素组成几乎保持不变，这表明最初的上升反映了压力传递，而非新雨水的到来。",
+  "B": "虽然潜水面在每次风暴发生后数小时内上升，但浅井出水的同位素组成仍然几乎保持不变，这表明最初的上升反映了压力的传播，而不是新的雨水的到来。"
+ },
+ {
+  "id": 14,
+  "field": "水文地质",
+  "type": "长句",
+  "source": "When the two pumping wells operated together, the zone from which they captured groundwater extended beyond the mapped watershed divide, even though neither well drew water from the adjoining basin when operated alone.",
+  "ref": "两口抽水井同时运行时，地下水捕获区越过了图上标示的流域分水岭，尽管任一口井单独运行时都不会从相邻流域取水。",
+  "focus": "联合抽水时跨越分水岭，单井运行时均不跨流域取水。",
+  "A": "当两口抽水井同时运行时，它们捕获地下水的水域超出了已绘制的流域分界线，尽管单独运行时，两口井都无法从相邻的流域中取水。",
+  "B": "当两口抽取井一起作业时，它们从那里取取取地下水的区域已超出所绘制的分水岭，尽管在单独作业时没有从相邻的流域取出井水。"
+ },
+ {
+  "id": 15,
+  "field": "水文地质",
+  "type": "长句",
+  "source": "Because the sensor in the upstream reach failed in June, we used the median of the three downstream readings to fill gaps shorter than two days and left all longer gaps unfilled.",
+  "ref": "由于上游河段的传感器在 6 月发生故障，我们用下游三个读数的中位数填补不足两天的数据缺口，更长的缺口则保留为空缺。",
+  "focus": "用下游读数中位数填补短缺口，不能把中位数译成均值或延长补值范围。",
+  "A": "因为上游的传感器在6月失败了，我们用下游三个读取的中位数来填补短于两天的空隙，并留下了所有更长时间的空隙被填充。",
+  "B": "因为上游的传感器在6月失败了，我们用下游三个读取的中位数来填补短于两天的空隙，并留下了所有更长时间的空隙被填充。"
+ },
+ {
+  "id": 16,
+  "field": "水文地质",
+  "type": "长句",
+  "source": "The model attributed 62% of the annual water loss to evapotranspiration, but that fraction dropped to 48% when we allowed the rooting depth to vary across the floodplain instead of fixing it at 1.5 m.",
+  "ref": "模型将全年水量损失的 62% 归因于蒸散发。将根系深度从固定的 1.5 米改为允许其随洪泛平原上的位置变化后，这一比例降至 48%。",
+  "focus": "允许根系深度随空间变化后，蒸散发占比从 62% 降至 48%，1.5 米为原设定。",
+  "A": "该模型将年度水分流失的62%归因于蒸散发，但当我们允许根系深度在洪泛区内变化，而不是固定为1.5米时，这一比例下降到了48%。",
+  "B": "该模型将每年62%的水损失归为蒸散发，但当我们允许根深度在洪泛平地上变化而不是固定在1.5 m时，该分数下降到了48%。"
+ },
+ {
+  "id": 17,
+  "field": "计算机",
+  "type": "标题",
+  "source": "Learning to rank scientific articles from sparse citation graphs",
+  "ref": "基于稀疏引文图的科学论文排序学习",
+  "focus": "rank 指对论文排序，图中稀疏的是引用关系。",
+  "A": "学习从稀有的引用图表中排列科学文章的分级",
+  "B": "学习从稀有的引用图表中排列科学文章的分级"
+ },
+ {
+  "id": 18,
+  "field": "计算机",
+  "type": "标题",
+  "source": "Detecting changes in satellite imagery with no labels from the target region",
+  "ref": "在目标区域没有标注数据的条件下检测卫星影像变化",
+  "focus": "缺少的是目标区域的标注，不能理解为完全不用卫星影像。",
+  "A": "探测没有目标区域标签的卫星图像的变化",
+  "B": "探测没有目标区域标签的卫星图像的变化"
+ },
+ {
+  "id": 19,
+  "field": "计算机",
+  "type": "标题",
+  "source": "A memory-efficient index for nearest-neighbor search in high-dimensional spaces",
+  "ref": "用于高维空间最近邻搜索的低内存占用索引",
+  "focus": "index 是检索索引，强调节省内存，nearest neighbor 为最近邻。",
+  "A": "用于在高维空间中最近邻居搜索的内存高效索引",
+  "B": "用于在高维空间中最近邻居搜索的内存高效索引"
+ },
+ {
+  "id": 20,
+  "field": "计算机",
+  "type": "标题",
+  "source": "How much context do language models need to resolve ambiguous references?",
+  "ref": "语言模型需要多少上下文才能消除指代歧义？",
+  "focus": "references 指语言中的指代，标题询问所需上下文的多少。",
+  "A": "语言模型需要多少背景才能解决模棱两可的引用?",
+  "B": "语言模型需要多少背景才能解决模棱两可的引用?"
+ },
+ {
+  "id": 21,
+  "field": "计算机",
+  "type": "正文",
+  "source": "We froze the encoder and updated only the weights of the final linear layer.",
+  "ref": "我们冻结了编码器，只更新最后一个线性层的权重。",
+  "focus": "编码器被冻结，唯一更新的是最后一个线性层的权重。",
+  "A": "我们冻结了编码器，仅更新了最终线性层的权重。",
+  "B": "我们冻结了编码器只更新了最后线性层的重量。"
+ },
+ {
+  "id": 22,
+  "field": "计算机",
+  "type": "正文",
+  "source": "The test error fell from 6% to 4%, a relative reduction of one third.",
+  "ref": "测试误差从 6% 降至 4%，相对降幅为三分之一。",
+  "focus": "区分 2 个百分点与三分之一的相对降幅，保留两个原始百分比。",
+  "A": "测试误差从6%降至4%，减少了三分之一。",
+  "B": "测试出错由6%下降到4%，相对减少了三分之一。"
+ },
+ {
+  "id": 23,
+  "field": "计算机",
+  "type": "正文",
+  "source": "On a single CPU core, sorting the records took twice as long as reading them from disk.",
+  "ref": "使用单个 CPU 核心时，记录排序所需的时间是从磁盘读取记录所需时间的两倍。",
+  "focus": "排序耗时为磁盘读取耗时的两倍，倍率方向正确。",
+  "A": "在单一的CPU核心上，整理记录需要从磁盘上读取的两倍长的时间。",
+  "B": "在单个CPU核心上，对记录进行排序的时间是从磁盘读取它们时间的两倍。"
+ },
+ {
+  "id": 24,
+  "field": "计算机",
+  "type": "正文",
+  "source": "The decoder can attend to earlier tokens but cannot see any tokens to its right.",
+  "ref": "解码器可以关注先前的词元，但无法看到右侧的任何词元。",
+  "focus": "解码器可利用先前词元，右侧词元不可见。",
+  "A": "解码器可以处理较早的标记，但无法看到其右侧的任何标记。",
+  "B": "解码器可以注意更早的符号，但不能看到其右侧的任何符号。"
+ },
+ {
+  "id": 25,
+  "field": "计算机",
+  "type": "正文",
+  "source": "A cache miss forces the operating system to fetch the requested block from secondary storage.",
+  "ref": "缓存未命中时，操作系统必须从外存读取所请求的数据块。",
+  "focus": "cache miss 是缓存未命中，数据块须从外存读取。",
+  "A": "缓存未命中迫使操作系统从辅助存储中获取请求的块。",
+  "B": "一个缓存未命中强迫操作系统从二次存储取取请求的块。"
+ },
+ {
+  "id": 26,
+  "field": "计算机",
+  "type": "正文",
+  "source": "Only predictions with a confidence score of at least 0.85 were forwarded for manual review.",
+  "ref": "只有置信度得分不低于 0.85 的预测结果才会被送交人工复核。",
+  "focus": "阈值包含 0.85，送审的是高置信度结果。",
+  "A": "只有至少是0.85的信心分数的预测才被转交人工审查。",
+  "B": "只有置信度至少为0.85的预测才被转发进行人工审核。"
+ },
+ {
+  "id": 27,
+  "field": "计算机",
+  "type": "正文",
+  "source": "The model learned to ignore the background even though it had never seen a segmentation mask.",
+  "ref": "尽管模型从未见过分割掩膜，它仍学会了忽略背景。",
+  "focus": "训练中没有见过分割掩膜，模型仍能忽略背景。",
+  "A": "模型虽然从未见过分块口罩，但还是学会了忽略背景。",
+  "B": "该模型学会了忽略背景，尽管它从未见过分割掩码。"
+ },
+ {
+  "id": 28,
+  "field": "计算机",
+  "type": "正文",
+  "source": "The scheduler gives short jobs priority unless a longer job has waited more than 30 seconds.",
+  "ref": "调度器优先处理短作业，除非已有长作业等待了超过 30 秒。",
+  "focus": "短作业优先存在例外，等待超过 30 秒的主体是长作业。",
+  "A": "调度员给予短期工作优先权，除非更长的工作已经等了超过30秒。",
+  "B": "调度器会给予短任务优先权，除非较长的任务等待时间超过30秒。"
+ },
+ {
+  "id": 29,
+  "field": "计算机",
+  "type": "长句",
+  "source": "If a document appeared in several languages, we assigned all of its translations to the same split so that a passage in the training set could not reappear in another language during evaluation.",
+  "ref": "如果一份文档有多个语言版本，我们便将所有译本划入同一数据子集，以免训练集中的段落在评估时以另一种语言再次出现。",
+  "focus": "同一文档不同语言的版本放在同一子集，用于防止跨语言数据泄漏。",
+  "A": "如果文档以多种语言出现，我们将其所有翻译都归入同一组，这样在评估时训练集中的某段内容就不会以另一种语言重新出现。",
+  "B": "如果某一文件以几种语文出现，我们将其所有译文都归入同一分页，这样，在评价期间，培训集中的一段语句不能以另一种语文重新出现。"
+ },
+ {
+  "id": 30,
+  "field": "计算机",
+  "type": "长句",
+  "source": "Although the smaller model processed more images per second, it missed twice as many small objects as the larger model when both were evaluated at the same false positive rate.",
+  "ref": "尽管较小的模型每秒能处理更多图像，但在相同的假阳性率下，它漏检的小目标数量是较大模型的两倍。",
+  "focus": "在假阳性率相同的条件下，小模型吞吐量更高，但小目标漏检数是大模型的两倍。",
+  "A": "尽管较小的模型每秒处理的图像数量更多，但在相同的假阳性率下，它遗漏的小物体数量是较大模型的两倍。",
+  "B": "虽然更小的模型每秒处理更多的图像，但当两者在同一假阳性率被评价时，它错过了两倍于更大的模型的小型物体。"
+ },
+ {
+  "id": 31,
+  "field": "计算机",
+  "type": "长句",
+  "source": "To measure the cost of synchronization alone, we timed each training step twice, once with communication enabled and once with the workers performing the same computation independently, and reported the difference.",
+  "ref": "为了单独衡量同步开销，我们对每个训练步骤计时两次。一次启用通信，另一次让各工作进程独立执行相同的计算，最后报告两次耗时之差。",
+  "focus": "两种计时条件只改变通信方式，用耗时之差衡量同步开销。",
+  "A": "单是衡量同步成本，我们就为每个培训步骤定了两次时间，一次是通信功能化，一次是独立进行同一计算工作的工人，并报告了差异。",
+  "B": "为了单独衡量同步成本，我们将每个训练步骤的时间设定为两次：一次在通信功能开启的情况下，另一次在工作人员独立执行相同计算的情况下，并报告了差异。"
+ },
+ {
+  "id": 32,
+  "field": "计算机",
+  "type": "长句",
+  "source": "The apparent gain disappeared after we removed duplicate images from the validation set, raising the possibility that the model had memorized individual examples rather than learned features that transfer to new sites.",
+  "ref": "从验证集中删除重复图像后，原先观察到的性能提升消失了。这意味着模型可能只记住了个别样本，未能学到可迁移到新地点的特征。",
+  "focus": "验证集去重后增益消失，记忆样本是可能的解释，不能写成已证实结论。",
+  "A": "在从验证集中移除了重复图像后，这一明显收益消失了，从而提出了模型记忆单个实例的可能性，而不是向新站点转移的所学到的特征。",
+  "B": "当我们从验证集中移除重复图像后，看似获得的收益消失了，这让人怀疑模型是记住了单个样本，而不是学习了可以转移到新位置的特征。"
+ }
+]

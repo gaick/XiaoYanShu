@@ -1,0 +1,633 @@
+groundwater flow models	地下水流模型
+groundwater flow model	地下水流模型
+groundwater flow	地下水流
+groundwater storage and recovery	地下水储存与回采
+aquifer storage and recovery	含水层储存与回采
+aquifer thermal energy storage	含水层储热
+groundwater storage changes	地下水储量变化
+groundwater storage	地下水储量
+groundwater modeling	地下水建模
+groundwater modelling	地下水建模
+groundwater level dynamics	地下水位动态
+groundwater level fluctuations	地下水位波动
+groundwater levels	地下水位
+groundwater level	地下水位
+groundwater depth	地下水埋深
+groundwater table	地下水位
+water table	潜水面
+water-table depth	潜水埋深
+groundwater abstraction	地下水开采
+groundwater withdrawal	地下水开采
+groundwater extraction	地下水开采
+groundwater pumping	地下水抽取
+groundwater quality	地下水水质
+groundwater remediation	地下水修复
+groundwater depletion	地下水亏损
+groundwater turbidity	地下水浊度
+groundwater drought	地下水干旱
+groundwater sustainability	地下水可持续利用
+hydrological extremes	极端水文事件
+aquifer resilience	含水层韧性
+climate variability	气候变率
+water stress	水资源压力
+climate-driven	气候驱动的
+anthropogenic	人为
+overfitting	过拟合
+underfitting	欠拟合
+groundwater salinization	地下水盐化
+groundwater salinity	地下水盐度
+artesian aquifer	承压含水层
+artesian aquifers	承压含水层
+artesian wells	自流井
+artesian well	自流井
+artesian areas	自流区
+artesian area	自流区
+water quality index	水质指数
+water quality indices	水质指数
+groundwater discharge	地下水排泄
+groundwater recharge	地下水补给
+submarine groundwater discharge	海底地下水排泄
+groundwater-surface water interactions	地下水与地表水相互作用
+surface water-groundwater interactions	地表水与地下水相互作用
+groundwater-surface water exchange	地下水与地表水交换
+groundwater-dependent ecosystems	地下水依赖型生态系统
+managed aquifer recharge	人工回灌
+aquifer recharge	含水层补给
+recharge rate	补给速率
+spring recharge	泉水补给
+spring discharge	泉流量
+recharge areas	补给区
+recharge area	补给区
+karst spring recharge	岩溶泉补给
+karst springs	岩溶泉
+karst spring	岩溶泉
+karst aquifers	岩溶含水层
+karst aquifer	岩溶含水层
+karst water	岩溶水
+karst waters	岩溶水
+confined aquifers	承压含水层
+confined aquifer	承压含水层
+unconfined aquifers	潜水含水层
+unconfined aquifer	潜水含水层
+carbonate aquifers	碳酸盐岩含水层
+carbonate aquifer	碳酸盐岩含水层
+saline aquifers	咸水含水层
+saline aquifer	咸水含水层
+fractured aquifers	裂隙含水层
+fractured aquifer	裂隙含水层
+aquitard	弱透水层
+aquitards	弱透水层
+vadose zone	包气带
+unsaturated zone	非饱和带
+saturated zone	饱和带
+alluvial fan	冲洪积扇
+freshwater lens	淡水透镜体
+freshwater lenses	淡水透镜体
+freshwater-seawater mixing zone	咸淡水混合带
+freshwater-seawater mixing-zone	咸淡水混合带
+saltwater intrusion	海水入侵
+seawater intrusion	海水入侵
+specific yield	给水度
+transmissivity	导水系数
+hydraulic conductivity	渗透系数
+hydraulic conductivities	渗透系数
+hydraulic head	水头
+hydraulic heads	水头
+vertical hydraulic gradients	垂向水力梯度
+hydraulic gradient	水力梯度
+hydraulic gradients	水力梯度
+preferential flow	优先流
+pumping tests	抽水试验
+pumping test	抽水试验
+observation wells	观测井
+monitoring wells	监测井
+tracer tests	示踪试验
+tracer test	示踪试验
+stable isotopes	稳定同位素
+water-rock interaction	水岩相互作用
+geoelectrical monitoring	地电监测
+artificial tracers	人工示踪剂
+electrical resistivity tomography	电阻率成像
+electrical conductivity	电导率
+hydrogeochemical	水文地球化学
+hydrochemical	水化学
+hydrochemistry	水化学
+land subsidence	地面沉降
+ground subsidence	地面沉降
+subsidence rates	沉降速率
+delayed compaction	滞后压密
+streamflow	河川径流
+baseflow	基流
+rainfall-runoff	降雨径流
+catchments	流域
+catchment	流域
+contaminant transport	污染物运移
+solute transport	溶质运移
+reactive transport	反应运移
+permeable reactive barrier	可渗透反应墙
+contaminant plume	污染羽
+denitrification	反硝化
+salinization	盐化
+groundwater-surface water	地下水与地表水
+north china plain	华北平原
+yellow river basin	黄河流域
+yellow river delta	黄河三角洲
+yangtze river basin	长江流域
+loess plateau	黄土高原
+tibetan plateau	青藏高原
+explainable artificial intelligence	可解释人工智能
+explainable ai	可解释人工智能
+deep learning	深度学习
+deep neural networks	深度神经网络
+convolutional neural networks	卷积神经网络
+convolutional neural network	卷积神经网络
+reinforcement learning	强化学习
+large language models	大语言模型
+large language model	大语言模型
+neural networks	神经网络
+neural network	神经网络
+ensemble kalman filter	集合卡尔曼滤波
+physics-guided	物理引导
+physics-informed	物理约束
+spatiotemporal	时空
+spatio-temporal	时空
+transfer learning	迁移学习
+random forest	随机森林
+uncertainty quantification	不确定性量化
+cross-validation	交叉验证
+source code	源代码
+open-source	开源
+open source	开源
+gradient boosting	梯度提升
+gradient boosting machine	梯度提升机
+gradient boosting machines	梯度提升机
+land cover	土地覆盖
+emerging contaminants	新兴污染物
+micropollutants	微量污染物
+groundwater chemistry	地下水化学
+groundwater body	地下水体
+groundwater bodies	地下水体
+groundwater management	地下水管理
+karst	岩溶
+karstic	岩溶
+karstic aquifer	岩溶含水层
+artificial tracer tests	人工示踪试验
+dye trace	染料示踪试验
+dye tracing	染料示踪
+tracer	示踪剂
+tracers	示踪剂
+environmental tracers	环境示踪剂
+wastewater tracers	污水示踪剂
+dry wash	干沟
+faults	断层
+jointing	节理
+flow paths	流动路径
+flowpaths	流动路径
+preferential flowpaths	优先流通道
+stable isotopes of water	水稳定同位素
+per- and polyfluoroalkyl substances	全氟和多氟烷基物质
+total dissolved solids	溶解性总固体
+dissolved oxygen	溶解氧
+bicarbonate	碳酸氢根
+carbamazepine	卡马西平
+diclofenac	双氯芬酸
+1h-benzotriazole	1H-苯并三唑
+tolyltriazole	甲基苯并三唑
+acesulfame	安赛蜜
+annual precipitation	年降水量
+well depth	井深
+well depths	井深
+wellbore	井筒
+hydraulic connectivity	水力联系
+hydrogeological	水文地质
+geochemical	地球化学
+paleocollapse	古塌陷
+late miocene	晚中新世
+lithofacies	岩相
+groundwater loss	地下水亏损
+contaminant fate and transport	污染物归趋与运移
+fate and transport	归趋与运移
+density-driven flow	密度驱动流
+multispecies	多组分
+semi-analytical solution	半解析解
+semi-analytical solutions	半解析解
+nonequilibrium sorption	非平衡吸附
+convolutional gated recurrent unit	卷积门控循环单元
+feature enhancement	特征增强
+partial dependence plot	偏依赖图
+mean squared error	均方误差
+shapley additive explanations	沙普利加性解释
+numerical groundwater flow model	地下水流数值模型
+heterogeneous aquifers	非均质含水层
+heterogeneous aquifer	非均质含水层
+model calibration	模型率定
+model validation	模型验证
+steady-state flow	稳态流
+transient flow	瞬变流
+coding agent	编程智能体
+runtime errors	运行时错误
+runtime error	运行时错误
+workflow	工作流程
+simulation results	模拟结果
+residual architecture	残差网络架构
+non-stationary	非平稳
+recharge-storage-discharge	补给、储存与排泄
+recharge-storage-discharged	补给、储存与排泄
+pfas	PFAS
+pfoa	PFOA
+pfos	PFOS
+modflow 6	MODFLOW 6
+swat-modflow	SWAT-MODFLOW
+convgru	ConvGRU
+convgru-resnet	ConvGRU-ResNet
+convgru-segnet	ConvGRU-SegNet
+resnet	ResNet
+segnet	SegNet
+insar	InSAR
+xgboost	XGBoost
+natural language processing	自然语言处理
+language modeling	语言建模
+reasoning models	推理模型
+reasoning model	推理模型
+vision-language models	视觉语言模型
+vision-language model	视觉语言模型
+computer vision	计算机视觉
+image segmentation	图像分割
+object detection	目标检测
+image classification	图像分类
+visual tokens	视觉词元
+language model	语言模型
+language models	语言模型
+training data	训练数据
+training datasets	训练数据集
+data augmentation	数据增强
+post-training	后训练
+pre-training	预训练
+pretraining	预训练
+pre-trained	预训练的
+fine-tuning	微调
+instruction tuning	指令微调
+prompt engineering	提示工程
+chain-of-thought	思维链
+in-context learning	上下文学习
+transformer architecture	Transformer 架构
+retrieval-augmented generation	检索增强生成
+supervised learning	监督学习
+self-supervised learning	自监督学习
+contrastive learning	对比学习
+federated learning	联邦学习
+representation learning	表征学习
+action recognition	动作识别
+knowledge distillation	知识蒸馏
+multi-modal	多模态
+multimodal	多模态
+multimodal learning	多模态学习
+learning rate	学习率
+machine learning	机器学习
+machine translation	机器翻译
+multi-agent systems	多智能体系统
+deep reinforcement learning	深度强化学习
+knowledge graphs	知识图谱
+knowledge graph	知识图谱
+graph neural network	图神经网络
+graph neural networks	图神经网络
+reinforcement learning from human feedback	基于人类反馈的强化学习
+generalization ability	泛化能力
+operating system	操作系统
+operating systems	操作系统
+distributed systems	分布式系统
+software engineering	软件工程
+human-computer interaction	人机交互
+hallucinations	幻觉
+hallucination	幻觉
+systematic review	系统综述
+literature review	文献综述
+solar cells	太阳能电池
+solar cell	太阳能电池
+perovskite	钙钛矿
+chatgpt	ChatGPT
+llms	LLMs
+llm	LLM
+llm performance	大语言模型性能
+llm inference	大语言模型推理
+test-time scaling	推理时扩展
+scaling laws	缩放定律
+ai coding assistants	AI 编程助手
+model performance	模型性能
+model training	模型训练
+web-scale data	网络规模数据
+research community	研究界
+multimodal understanding	多模态理解
+training techniques	训练技术
+pretrained models	预训练模型
+neural language models	神经语言模型
+feature extraction	特征提取
+model inference	模型推理
+diffusion models	扩散模型
+diffusion model	扩散模型
+data mining	数据挖掘
+few-shot learning	小样本学习
+zero-shot learning	零样本学习
+ablation study	消融实验
+ablation studies	消融实验
+multi-head attention	多头注意力
+multihead attention	多头注意力
+scaled dot-product attention	缩放点积注意力
+dot-product attention	点积注意力
+dot product attention	点积注意力
+additive attention	加性注意力
+cross-attention	交叉注意力
+self-attention	自注意力
+self attention	自注意力
+attention mechanism	注意力机制
+attention mechanisms	注意力机制
+attention weights	注意力权重
+attention heads	注意力头
+attention layers	注意力层
+attention layer	注意力层
+sequence transduction models	序列转换模型
+sequence transduction	序列转换
+sequence-to-sequence	序列到序列
+recurrent neural networks	循环神经网络
+recurrent neural network	循环神经网络
+recurrent models	循环模型
+recurrent layers	循环层
+encoder-decoder	编码器与解码器
+encoder	编码器
+decoder	解码器
+embedding layer	嵌入层
+input embeddings	输入嵌入
+positional encoding	位置编码
+positional encodings	位置编码
+feed-forward networks	前馈网络
+feed-forward neural network	前馈神经网络
+feed-forward network	前馈网络
+dot product	点积
+dot products	点积
+layer normalization	层归一化
+residual connections	残差连接
+residual connection	残差连接
+beam search	束搜索
+gradient descent	梯度下降
+gradient clipping	梯度裁剪
+batch normalization	批归一化
+pretrained model	预训练模型
+training time	训练时间
+training cost	训练成本
+training costs	训练成本
+training set	训练集
+test set	测试集
+validation set	验证集
+benchmark datasets	基准数据集
+benchmark dataset	基准数据集
+computational complexity	计算复杂度
+space complexity	空间复杂度
+time complexity	时间复杂度
+training steps	训练步数
+loss function	损失函数
+knowledge graph completion	知识图谱补全
+temporal knowledge graph completion	时序知识图谱补全
+synthetic data	合成数据
+groundwater resources	地下水资源
+groundwater withdrawals	地下水开采量
+groundwater balance	地下水均衡
+groundwater-dependent ecosystem	地下水依赖型生态系统
+groundwater use	地下水利用
+surface water resources	地表水资源
+hydrogeological conditions	水文地质条件
+hydrogeological model	水文地质模型
+hydrogeological models	水文地质模型
+hydrological models	水文模型
+hydrological model	水文模型
+hydrological processes	水文过程
+hydraulic head distribution	水头分布
+observed data	观测数据
+spatial distribution	空间分布
+temporal variations	时间变化
+spatial variability	空间变异性
+confidence interval	置信区间
+confidence intervals	置信区间
+root mean square error	均方根误差
+mean absolute error	平均绝对误差
+statistically significant	具有统计显著性
+statistical significance	统计显著性
+study area	研究区
+site descriptions	研究区概况
+site description	研究区概况
+methods and materials	材料与方法
+support vector regression	支持向量回归
+support vector machine	支持向量机
+support vector machines	支持向量机
+decision tree	决策树
+decision trees	决策树
+k-nearest neighbors	K 近邻
+artificial neural networks	人工神经网络
+artificial neural network	人工神经网络
+materials and methods	材料与方法
+results and discussion	结果与讨论
+data availability	数据可用性
+acknowledgements	致谢
+acknowledgments	致谢
+abstract	摘要
+introduction	引言
+background	研究背景
+methods	研究方法
+methodology	研究方法
+results	结果
+discussion	讨论
+conclusions	结论
+conclusion	结论
+gradient-based learning	基于梯度的学习
+gradient based learning	基于梯度的学习
+document recognition	文档识别
+handwritten digit recognition	手写数字识别
+handwriting recognition	手写识别
+microbial community	微生物群落
+microbial communities	微生物群落
+riparian	河岸带
+riparian zone	河岸带
+riparian wetland	河岸湿地
+groundwater-surface water interface	地下水与地表水交界面
+groundwater-surface water interfaces	地下水与地表水交界面
+nitrogen cycling	氮循环
+phosphorus cycling	磷循环
+carbon cycling	碳循环
+carbon-nitrogen-phosphorus cycling	碳氮磷循环
+cycling potential	循环潜力
+receding-water phase	退水期
+xiangjiang river	湘江
+dongting lake	洞庭湖
+ordinal numbers	序数
+ordinals	序数
+the reals	实数集
+real numbers	实数
+recursively defined functions	递归定义的函数
+recursive functions	递归函数
+recursive algorithms	递归算法
+porewater	孔隙水
+pore water	孔隙水
+porewater microbiota	孔隙水微生物群落
+groundwater microbiota	地下水微生物群落
+prokaryotic communities	原核生物群落
+land use	土地利用
+coastal aquifers	滨海含水层
+coastal aquifer	滨海含水层
+coastal lagoon	滨海潟湖
+coastal lagoons	滨海潟湖
+coastal groundwater	滨海地下水
+drawdown	降深
+drawdowns	降深
+residual drawdown	剩余降深
+maximum drawdown	最大降深
+water-level drawdown	水位降深
+pumping well	抽水井
+pumping wells	抽水井
+observation well	观测井
+monitoring well	监测井
+well loss	井损
+well losses	井损
+well screen	滤水管
+pumping rate	抽水流量
+pumping rates	抽水流量
+pumping duration	抽水持续时间
+specific discharge	比流量
+specific storage	单位储水系数
+storativity	储水系数
+storage coefficient	储水系数
+hydraulic diffusivity	导压系数
+saturated hydraulic conductivity	饱和渗透系数
+water table depth	地下水埋深
+depth to the water table	地下水埋深
+depth to water table	地下水埋深
+depth to groundwater	地下水埋深
+groundwater discharge zone	地下水排泄区
+groundwater recharge zone	地下水补给区
+spring flow	泉流量
+losing stream	失水河流
+losing streams	失水河流
+gaining stream	得水河流
+gaining streams	得水河流
+losing reach	失水河段
+gaining reach	得水河段
+streambed	河床
+riverbed	河床
+downward leakage	向下越流
+upward leakage	向上越流
+leaky aquifer	越流含水层
+overlying aquitard	上覆弱透水层
+underlying aquifer	下伏含水层
+groundwater divide	地下分水岭
+cone of depression	降落漏斗
+cones of depression	降落漏斗
+water-bearing strata	含水岩层
+zero-flux boundary	零通量边界
+no-flow boundary	隔水边界
+constant-head boundary	定水头边界
+specified head boundary	给定水头边界
+water budget	水量平衡
+catchment area	集水面积
+base flow	基流
+baseflow separation	基流分割
+longitudinal dispersivity	纵向弥散度
+transverse dispersivity	横向弥散度
+hydrodynamic dispersion	水动力弥散
+dispersion coefficient	弥散系数
+seepage velocity	渗流速度
+effective porosity	有效孔隙度
+dual porosity	双重孔隙
+density-dependent flow	变密度流
+freshwater-saltwater interface	淡咸水界面
+wet season	雨季
+dry season	旱季
+pressure head	压力水头
+elevation head	位置水头
+hydraulic head difference	水头差
+runoff coefficient	径流系数
+water retention curve	持水曲线
+matric potential	基质势
+retardation factor	阻滞系数
+fracture network	裂隙网络
+residence time	停留时间
+groundwater residence time	地下水停留时间
+mean residence time	平均停留时间
+groundwater age	地下水年龄
+piezometric head	测压水头
+piezometer	测压管
+piezometers	测压管
+hydrochemical facies	水化学相
+attention module	注意力模块
+attention modules	注意力模块
+generalization	泛化能力
+generalisation	泛化能力
+generalization error	泛化误差
+out-of-distribution	分布外
+out-of-distribution datasets	分布外数据集
+out-of-distribution data	分布外数据
+in-distribution	分布内
+inference latency	推理延迟
+inference time	推理时间
+key-value cache	键值缓存
+key-value caches	键值缓存
+kv cache	键值缓存
+kv caches	键值缓存
+held-out test set	预留测试集
+held-out data	留出数据
+precision and recall	精确率与召回率
+recall and precision	召回率与精确率
+false positive rate	假阳性率
+false negative rate	假阴性率
+false positives	假阳性
+false negatives	假阴性
+class imbalance	类别不平衡
+confusion matrix	混淆矩阵
+precision-recall curve	精确率-召回率曲线
+area under the curve	曲线下面积
+accuracy score	准确率
+batch size	批量大小
+memory footprint	内存占用
+peak memory usage	峰值内存占用
+data leakage	数据泄漏
+spatial cross-validation	空间交叉验证
+leave-one-out cross-validation	留一交叉验证
+k-fold cross-validation	K 折交叉验证
+domain adaptation	领域自适应
+domain shift	领域偏移
+distribution shift	分布偏移
+ensemble learning	集成学习
+hidden layer	隐藏层
+hidden layers	隐藏层
+early stopping	早停
+rotary position embeddings	旋转位置嵌入
+causal attention	因果注意力
+training loss	训练损失
+training samples	训练样本
+greedy decoding	贪心解码
+model weights	模型权重
+model parameters	模型参数
+parameter-efficient fine-tuning	参数高效微调
+low-rank adaptation	低秩适配
+gradient accumulation	梯度累积
+weight decay	权重衰减
+regularization term	正则化项
+hyperparameters	超参数
+hyperparameter	超参数
+optimization algorithm	优化算法
+neural network architecture	神经网络架构
+feature importance	特征重要性
+input features	输入特征
+semantic segmentation	语义分割
+point cloud	点云
+point clouds	点云
+throughput	吞吐量
+computational cost	计算开销
+wall-clock time	实际运行时间
+floating-point operations	浮点运算
+message passing	消息传递
+word embeddings	词嵌入
+named entity recognition	命名实体识别
+word error rate	词错误率
+tokenization	分词
+percentage points	个百分点
+root-mean-square error	均方根误差
+coefficient of determination	决定系数
+standard deviation	标准差

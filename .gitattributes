@@ -1,0 +1,9 @@
+* -text
+*.zip binary
+*.png binary
+*.ico binary
+*.js linguist-language=JavaScript
+app/glossary.js linguist-generated=true
+app/data.js linguist-generated=true
+docs/translation-report.html linguist-generated=true
+

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "naer15272",
+    "title": "國家教育研究院-兩岸對照名詞-地質學學術名詞",
+    "url": "https://data.gov.tw/dataset/15272",
+    "license": "政府資料開放授權條款第1版",
+    "licenseUrl": "https://data.gov.tw/license",
+    "note": "國家教育研究院 2024 年 7 月 8 日 CSV 版本，取英文名称与中国大陆译名，筛选、归类并规范标记。",
+    "count": 607
+  },
+  {
+    "id": "naer15275",
+    "title": "國家教育研究院-兩岸對照名詞-計算機學術名詞",
+    "url": "https://data.gov.tw/dataset/15275",
+    "license": "政府資料開放授權條款第1版",
+    "licenseUrl": "https://data.gov.tw/license",
+    "note": "國家教育研究院 2024 年 7 月 8 日 CSV 版本，取英文名称与中国大陆译名，筛选、归类并规范标记。",
+    "count": 740
+  },
+  {
+    "id": "naer15253",
+    "title": "國家教育研究院-地理學名詞-兩岸地理學學術名詞",
+    "url": "https://data.gov.tw/dataset/15253",
+    "license": "政府資料開放授權條款第1版",
+    "licenseUrl": "https://data.gov.tw/license",
+    "note": "國家教育研究院 2024 年 7 月 8 日 CSV 版本，取英文名称与中国大陆译名，筛选、归类并规范标记。",
+    "count": 287
+  },
+  {
+    "id": "gml",
+    "title": "Google Developers · Machine Learning Glossary",
+    "url": "https://developers.google.com/machine-learning/glossary?hl=zh-cn",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Google 2026 年 12 月 11 日中英文术语表，按标题锚点匹配。仅选录词条标题，调整部分译名、简写和标记。",
+    "count": 468
+  },
+  {
+    "id": "xys",
+    "title": "小研书 · 领域补充词表",
+    "url": "",
+    "license": "MITNC-1.0",
+    "licenseUrl": "https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE",
+    "note": "本项目按水文地质、计算机论文常用译法补充与核订，仅供阅读参考。",
+    "count": 209
+  }
+]

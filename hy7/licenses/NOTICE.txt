@@ -1,0 +1,26 @@
+小研书离线精译组件（Windows x64）
+
+Hy-MT2-1.8B-1.25Bit-GGUF
+Copyright (C) 2026 Tencent. All rights reserved.
+https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF/tree/3f2fe202e781633b8c0210a88e6961719e76213e
+The unmodified model file is separately distributed under Apache-2.0.
+See Hy-MT2-LICENSE.txt for the full copyright and license.
+File: Hy-MT2-1.8B-1.25Bit.gguf
+SHA-256: cc497fe8f033b52b3b8b00a7669e9661435432f9d4cd43f7ed24400c01507a93
+
+Sdcb.HyMT2Sharp 2.0.0 (sdcb)
+https://www.nuget.org/packages/Sdcb.HyMT2Sharp/2.0.0
+https://github.com/sdcb/HyMT2Sharp/tree/6909941c57e61b6623eb64d14b4b18b31fbae959
+Apache License 2.0. See HyMT2Sharp-LICENSE.txt.
+The library is included via the .NET self-contained publish process.
+The local translation loop uses the upstream inference example as a reference.
+The host adds prompt construction, terminology hints, chunking, model fallback,
+decimal checks and a JSON Lines input/output protocol.
+
+Microsoft .NET runtime for Windows x64
+Copyright (c) .NET Foundation and Contributors.
+https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.8
+https://github.com/dotnet/runtime
+Redistributed in trimmed, single-file form. See dotnet-LICENSE.txt (MIT)
+and dotnet-THIRD-PARTY-NOTICES.txt for additional attribution.
+

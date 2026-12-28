@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "引用小研书时，请注明版本、轻量版或全量版，以及实际使用的翻译模型。引用论文请使用原作者和 DOI。"
+title: "小研书 · XiaoYanShu"
+type: software
+authors:
+  - name: "XiaoYanShu contributors"
+version: "0.7.0"
+repository-code: "https://github.com/gaick/XiaoYanShu"
+license-url: "https://github.com/gaick/XiaoYanShu/blob/main/LICENSE"
+keywords:
+  - literature discovery
+  - research papers
+  - local translation
+  - bilingual PDF
+

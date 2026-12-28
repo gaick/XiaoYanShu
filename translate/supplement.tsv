@@ -1,0 +1,179 @@
+drawdown curve	降深曲线	xys
+drawdown cone	降落漏斗	xys
+drawdown test	降深试验	xys
+well drawdown	水井降深	xys
+water level drawdown	水位降深	xys
+groundwater drawdown	地下水位降深	xys
+pumping-induced drawdown	抽水引起的降深	xys
+depression cone	降落漏斗	xys
+groundwater depression cone	地下水降落漏斗	xys
+aquifer	含水层	xys
+aquiclude	隔水层	xys
+aquifuge	不透水层	xys
+water-bearing formation	含水岩层	xys
+hydrostratigraphic unit	水文地层单元	xys
+hydrogeological unit	水文地质单元	xys
+hydrogeologic unit	水文地质单元	xys
+hydrogeological conceptual model	水文地质概念模型	xys
+perched groundwater	上层滞水	xys
+perched water	上层滞水	xys
+phreatic water	潜水	xys
+confined water	承压水	xys
+unconfined groundwater	潜水	xys
+flowing artesian well	自流井	xys
+confined groundwater	承压地下水	xys
+alluvial aquifer	冲积含水层	xys
+porous aquifer	孔隙含水层	xys
+fissured aquifer	裂隙含水层	xys
+bedrock aquifer	基岩含水层	xys
+underlying aquitard	下伏弱透水层	xys
+confining layer	隔水层	xys
+semi-confining layer	弱透水层	xys
+vertical leakage	垂向越流	xys
+interaquifer leakage	层间越流	xys
+inter-aquifer leakage	层间越流	xys
+leakage factor	越流参数	xys
+leakance	越流系数	xys
+coefficient of storage	贮水系数	xys
+specific retention	持水度	xys
+aquifer transmissivity	含水层导水系数	xys
+unsaturated hydraulic conductivity	非饱和渗透系数	xys
+intrinsic permeability	固有渗透率	xys
+total hydraulic head	总水头	xys
+potentiometric surface	测压水位面	xys
+piezometric surface	测压水位面	xys
+groundwater flow direction	地下水流向	xys
+water table fluctuation method	水位波动法	xys
+static water level	静水位	xys
+dynamic water level	动水位	xys
+pumping water level	抽水水位	xys
+well interference	井间干扰	xys
+well efficiency	水井效率	xys
+wellbore storage	井筒储水	xys
+aquifer test	含水层试验	xys
+constant-rate pumping test	定流量抽水试验	xys
+step-drawdown test	阶梯降深抽水试验	xys
+slug test	瞬时水位变化试验	xys
+recovery test	水位恢复试验	xys
+production well	开采井	xys
+seepage face	渗出面	xys
+capillary fringe	毛细带	xys
+zone of aeration	包气带	xys
+hyporheic zone	潜流带	xys
+streambed conductance	河床水力传导系数	xys
+surface water-groundwater interaction	地表水与地下水相互作用	xys
+discharge area	排泄区	xys
+karst conduit	岩溶管道	xys
+epikarst	表层岩溶带	xys
+matrix diffusion	基质扩散	xys
+groundwater dating	地下水测年	xys
+major ions	主要离子	xys
+saturation index	饱和指数	xys
+oxygen isotopes	氧同位素	xys
+baseflow index	基流指数	xys
+flow duration curve	流量历时曲线	xys
+flow-duration curve	流量历时曲线	xys
+low flow	低流量	xys
+runoff depth	径流深	xys
+runoff generation	产流	xys
+peak discharge	洪峰流量	xys
+direct runoff	直接径流	xys
+drainage basin	流域	xys
+river discharge	河流流量	xys
+water balance	水量平衡	xys
+potential evapotranspiration	潜在蒸散发	xys
+actual evapotranspiration	实际蒸散发	xys
+evapotranspiration	蒸散发	xys
+infiltration rate	入渗速率	xys
+water equivalent	水当量	xys
+snow water equivalent	积雪水当量	xys
+thread pool	线程池	xys
+memory usage	内存占用	xys
+running time	运行时间	xys
+key–value cache	键值缓存	xys
+cache miss	缓存未命中	xys
+generalization performance	泛化性能	xys
+feature selection	特征选择	xys
+out-of-distribution detection	分布外检测	xys
+random cross-validation	随机交叉验证	xys
+sequence length	序列长度	xys
+classification accuracy	分类准确率	xys
+baseline model	基线模型	xys
+root mean squared error	均方根误差	xys
+context length	上下文长度	xys
+physics-informed neural network	物理信息神经网络	xys
+physics-informed neural networks	物理信息神经网络	xys
+deep convolutional neural networks	深度卷积神经网络	xys
+long short-term memory network	长短期记忆网络	xys
+machine learning model	机器学习模型	xys
+machine learning models	机器学习模型	xys
+acidic rock	酸性岩	naer15272
+alkali rock	碱性岩	naer15272
+argillaceous rocks	泥质岩	naer15272
+artesian water	自流水	naer15272
+barrier lake	堰塞湖	naer15272
+basic rock	基性岩	naer15272
+biogenic rock	生物岩	naer15272
+carbonate rock	碳酸盐岩	naer15272
+clastic rock	碎屑岩	naer15272
+country rock	围岩	naer15272
+extrusive rock	喷出岩	naer15272
+fault block	断块	naer15272
+fault displacement	断距	naer15272
+hypabyssal rock	浅成岩	naer15272
+igneous rock	火成岩	naer15272
+intermediate rock	中性岩	naer15272
+intrusive rock	侵入岩	naer15272
+lateritic soil	红土	naer15272
+lunar rock	月岩	naer15272
+magmatic rock	岩浆岩	naer15272
+metamorphic rock	变质岩	naer15272
+mud flow	泥流	naer15272
+plutonic rock	深成岩	naer15272
+rock specimen	岩样	naer15272
+sedimentary basin	沉积盆地	naer15272
+sedimentary rock	沉积岩	naer15272
+soil mechanics	土力学	naer15272
+underground river	地下河	naer15272
+volcanic rock	火山岩	naer15272
+wall rock	围岩	naer15272
+water content	含水量	naer15272
+water-bearing stratum	含水层	naer15272
+analog data	模拟数据	naer15275
+batch processing	批处理	naer15275
+computer art	计算机艺术	naer15275
+computer crime	计算机犯罪	naer15275
+computer game	计算机游戏	naer15275
+computer language	计算机语言	naer15275
+computer network	计算机网络	naer15275
+computer program	计算机程序	naer15275
+computer simulation	计算机模拟	naer15275
+computer system	计算机系统	naer15275
+concurrent processes	并发进程	naer15275
+data acquisition	数据采集	naer15275
+data administration	数据管理	naer15275
+data bus	数据总线	naer15275
+data communication	数据通信	naer15275
+data compression	数据压缩	naer15275
+data dictionary	数据字典	naer15275
+data directory	数据目录	naer15275
+data encapsulation	数据封装	naer15275
+digital computer	数字计算机	naer15275
+absolute age of soil	土壤绝对年龄	naer15253
+accelerated erosion	加速侵蚀	naer15253
+acid sulphate soil	酸性硫酸盐土	naer15253
+aeolian sandy soil	风沙土	naer15253
+aeolian soil	风积土	naer15253
+agricultural hydrology	农业水文学	naer15253
+alpine lake	高山湖	naer15253
+alpine meadow soil	高山草甸土	naer15253
+alpine soil	高山土壤	naer15253
+alpine steppe soil	高山草原土	naer15253
+antecedent river	先成河	naer15253
+anthropogenic soil	人为土壤	naer15253
+artesian basin	自流水盆地	naer15253
+artificial groundwater recharge	地下水人工回灌	naer15253
+artificially frozen soil	人工冻土	naer15253
+attribute data	属性数据	naer15253
+automated data processing	自动数据处理	naer15253
+available soil moisture	土壤有效含水量	naer15253

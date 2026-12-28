@@ -1,0 +1,48 @@
+小研书离线英译中组件 / Local English-to-Chinese translation
+
+翻译流程改编自 XiaoGitPlus 的 translate.py。
+Based on duanju9/XiaoGitPlus, commit 3a0d45ad2eec6439b8aab08e8dd5279923bf0f42
+https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/translate.py
+Copyright (c) 2026 bigww41. MIT license enclosed in XiaoGitPlus-LICENSE.txt.
+Changes include worker lifecycle and JSON Lines I/O, segmentation, terminology
+handling, normalization and an embedded Windows CPU runtime.
+
+OPUS-MT English–Chinese via Argos Translate package 1.9
+Jörg Tiedemann and Santhosh Thottingal (2020).
+OPUS-MT — Building open translation services for the World.
+Proceedings of the 22nd Annual Conference of the European Association
+for Machine Translation (EAMT), Lisbon, Portugal.
+https://argos-net.com/v1/translate-en_zh-1_9.argosmodel
+https://creativecommons.org/licenses/by/4.0/
+Original OPUS model licensed under CC BY 4.0. Argos package model weights,
+vocabulary and SentencePiece tokenizer supplied without further modification.
+Unused Stanza segmentation files omitted. See translate-en_zh-1_9/README.md.
+
+CPython 3.11.9 for Windows x64 (embedded distribution)
+https://www.python.org/downloads/release/python-3119/
+PSF license and third-party notices in ../LICENSE.txt.
+Isolated search path configured in python311._pth.
+
+CTranslate2 4.9.0
+https://github.com/OpenNMT/CTranslate2/tree/v4.9.0
+SYSTRAN and The OpenNMT Authors. MIT, see CT-LICENSE.txt.
+Windows x64 wheel, inactive conversion modules omitted.
+
+SentencePiece 0.2.1
+https://github.com/google/sentencepiece/tree/v0.2.1
+Copyright Google LLC. Apache License 2.0, see SP-LICENSE.txt.
+Windows x64 wheel, training data and source wrappers omitted.
+
+PyMuPDF 1.28.2 including MuPDF, by Artifex Software, Inc.
+https://github.com/pymupdf/PyMuPDF/tree/1.28.2
+https://pypi.org/project/PyMuPDF/1.28.2/
+https://mupdf.com/releases/
+Unmodified runtime from the Python Windows x64 wheel. Development headers
+and import libraries omitted. Used in a separate local PDF layout process.
+GNU Affero General Public License v3.0, see AGPL-3.0.txt and
+../lib/pymupdf-1.28.2.dist-info/COPYING. Alternative commercial licenses
+are available from Artifex. No commercial license is supplied.
+Local layout script pdf_layout.py is provided as source under AGPL-3.0-only.
+
+本组件在本机离线运行。自动译文可能误译专有名词、缩写、数值或结论，
+引用之前请核对原文。组件不会发送论文内容、下载全文或绕过访问权限。

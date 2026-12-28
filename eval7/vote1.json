@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，氯溴比与盐分来源的关系清楚。"
+  },
+  {
+    "id": 2,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，季节变化尚能理解，围垦地下方的空间关系含混，咸水也未必呈碱性。"
+  },
+  {
+    "id": 3,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，均正确保留给水度与潜水面波动的关系。"
+  },
+  {
+    "id": 4,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均将探究运移时间的控制因素写成主动控制运移时间，改变研究问题。"
+  },
+  {
+    "id": 5,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均保留示踪剂早于洪峰到达。A 的出口准确，B 的 36 小时内更贴近原文。"
+  },
+  {
+    "id": 6,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均把裂隙译为骨折，也未识别封隔器。"
+  },
+  {
+    "id": 7,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均将滤水管的设置区段误解为筛选井，改变井结构描述。"
+  },
+  {
+    "id": 8,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 仍可读出误差阈值与剔除样品的关系。B 把检验后剔除改为拒绝采样。"
+  },
+  {
+    "id": 9,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "两者均保留降至原来的 40%，但 B 把渠道衬砌误译为排出运河。"
+  },
+  {
+    "id": 10,
+    "win": "B",
+    "severeA": true,
+    "severeB": false,
+    "note": "B 正确指出深浅测压管对河水位上涨均无响应，A 将河水位译为河道舞台。"
+  },
+  {
+    "id": 11,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者都保留向东每千米增加约 120 年的关系。"
+  },
+  {
+    "id": 12,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 直接说明分母为砷去除量，B 连用多个“的”，分母较难辨认。"
+  },
+  {
+    "id": 13,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均保留水位上升、同位素组成稳定以及压力传递的推论。"
+  },
+  {
+    "id": 14,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 明确区分两口井联合及单独运行。B 出现“取取取”，单井情形的主体不够清楚。"
+  },
+  {
+    "id": 15,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均漏掉长缺口不填补的否定，反转处理规则。"
+  },
+  {
+    "id": 16,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 清楚表达根系深度的空间变化和蒸散发占比，B 将比例称为分数且语序较生硬。"
+  },
+  {
+    "id": 17,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均将稀疏的引文图译为稀有的图表，丢失图结构与稀疏性的核心含义。"
+  },
+  {
+    "id": 18,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，保留目标区域缺少标签和检测影像变化的含义。"
+  },
+  {
+    "id": 19,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，保留高维最近邻检索与索引的内存效率。"
+  },
+  {
+    "id": 20,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均把指代消歧误译为解决含混的引用，改变语言模型需要完成的任务。"
+  },
+  {
+    "id": 21,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 正确表达冻结编码器并仅更新末层权重，B 将权重译为物理重量。"
+  },
+  {
+    "id": 22,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者都保留从 6% 降至 4% 及三分之一的相对降幅。"
+  },
+  {
+    "id": 23,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 明确比较排序和磁盘读取的耗时。A 的“整理”未准确说明所测操作。"
+  },
+  {
+    "id": 24,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者都保留可利用先前词元、无法看到右侧词元的限制，术语均可改进。"
+  },
+  {
+    "id": 25,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 的辅助存储和读取关系更清楚，B 有“取取”重复和二次存储的生硬译法。"
+  },
+  {
+    "id": 26,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 使用规范术语置信度，清晰表明至少为 0.85 才送审。"
+  },
+  {
+    "id": 27,
+    "win": "B",
+    "severeA": true,
+    "severeB": false,
+    "note": "B 译为分割掩码，A 将图像分割的监督信息误作口罩。"
+  },
+  {
+    "id": 28,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 用调度器与长短任务准确表达调度规则，A 误用调度员，条件本身仍可辨认。"
+  },
+  {
+    "id": 29,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 表达将译本分在同一组以避免跨语言泄漏。B 把数据子集误译为分页。"
+  },
+  {
+    "id": 30,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 明确两倍所比较的是漏检数量。B 的语序容易把倍数理解为目标的大小。"
+  },
+  {
+    "id": 31,
+    "win": "B",
+    "severeA": true,
+    "severeB": true,
+    "note": "B 对通信启用条件及同步开销的表达较清楚，但两者都把工作进程当成人，并误解了计量耗时的操作。"
+  },
+  {
+    "id": 32,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 清晰区分记忆样本与学习可迁移特征，也保留推断语气。A 末段语法残缺。"
+  }
+]

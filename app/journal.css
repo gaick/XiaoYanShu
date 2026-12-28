@@ -1,0 +1,93 @@
+/* Topic chips are actual filters. Give actions a reserved position without
+   letting a long keyword or a narrow column push them off the card. */
+.kwset,.cardFoot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.cardFoot{justify-content:flex-start;gap:6px 5px;margin-top:13px}
+.cardFoot .kwset{display:contents}
+.cardFoot .reactions{margin-left:auto;flex:none}
+.keyword{max-width:100%;gap:3px;background:var(--soft);color:var(--secondary);font-size:12px;font-weight:500;line-height:1.6;min-height:24px;border-radius:6px;padding:3px 8px}
+.keyword span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+.keyword.primaryTag{background:var(--badge);color:var(--teal);font-weight:600}
+.keyword.primaryTag::before{content:"#";font:600 13px/1 "Segoe UI";opacity:.8}
+.keyword:is(:hover,:focus-visible){background:var(--active);color:var(--teal)}
+.rowitem .cardFoot{margin-top:9px;gap:6px}
+.rowFacts{margin-left:5px;gap:10px}
+.reading .content{padding:28px clamp(23px,3.1vw,44px) 29px}
+.reader .source{color:var(--teal);font-size:14px}
+.reader .source button{justify-content:flex-start;line-height:1.45}
+.reader .source time{font-size:13px}
+.reader .content h2{font-weight:680;line-height:1.43;letter-spacing:.009em;text-wrap:pretty;color:var(--ink);margin:11px 0 6px}
+.reader .content .orig{font:calc(var(--reading) + 2px)/1.53 Georgia,"Times New Roman",serif;color:var(--secondary);text-wrap:pretty}
+.reader .byline{font-size:13px;margin:11px 0 14px;line-height:1.7}
+.paperTags,.paperTags .kwset{gap:7px}
+.paperTags .keyword{font-size:13px;padding:4px 10px}
+.reader #abs{margin:23px 0 19px;padding:21px 0 16px;border-block:1px solid var(--line)}
+.reader .absHeader h3{font-size:calc(var(--reading) + 2px);font-weight:650;gap:8px}
+.reader .absHeader h3::before{content:"";width:4px;height:16px;background:var(--teal2);border-radius:3px}
+.reader .absHeader small{font-size:12px;letter-spacing:.02em}
+#abs .pairs{margin:12px 0 0}
+#abs .pairs.one{line-height:2;letter-spacing:.015em;text-align:justify;text-indent:2em}
+#abs .pairs.one [lang=en]{font:calc(var(--reading) + 2px)/1.77 Georgia,serif;letter-spacing:0}
+#abs .pairs.two{border:0;border-radius:0;background:var(--panel);overflow:visible}
+#abs .pair{position:relative;padding:0;background:transparent}
+#abs .pair+.pair{border-top:0}
+#abs .pair>*{position:relative;margin:0;min-width:0;padding:10px 0 10px 23px}
+#abs .pair>*:first-child{padding:10px 23px 10px 0}
+#abs .pair>*+*{border-left:1px solid var(--line)}
+#abs .pair p[lang=en]{font:calc(var(--reading) + 2px)/1.68 Georgia,"Times New Roman",serif;color:var(--secondary);text-wrap:pretty}
+#abs .pair p[lang=zh-CN]{line-height:1.95;letter-spacing:.01em;text-align:justify;line-break:strict}
+#abs .pair .waiting[lang=zh-CN]{font-size:13px;color:var(--muted)}
+#abs .pairlabel{letter-spacing:.04em;color:var(--muted);margin-bottom:0}
+#abs .pairlabel span{font-size:12px;font-weight:550;padding-block:3px 7px!important}
+#abs .pairlabel span+span{color:var(--teal)}
+#abs .pair:not(.pairlabel):hover::before{content:"";position:absolute;inset:0 -10px;background:color-mix(in srgb,var(--badge) 68%, transparent);border-radius:9px}
+#abs .pair:not(.pairlabel):hover p+p{border-left-color:var(--teal2)}
+.readfoot [data-act=sources]{font-weight:500;background:transparent;color:var(--secondary);border:0;flex-direction:row}
+.readfoot [data-act=sources]:hover{color:var(--teal);background:var(--badge)}
+#sources{width:min(520px,92vw);max-height:82dvh;overflow:auto;overscroll-behavior:contain}
+#sources .modalhead{padding:14px 18px 14px 24px}
+#sources .modalhead h2{font-size:17px}
+.sourceBody{padding:0 25px 20px;overflow-wrap:anywhere;color:var(--secondary)}
+.sourceBody section{padding:17px 0}
+.sourceBody section+section{border-top:1px solid var(--line)}
+.sourceBody .sourceTitle{font:17px/1.5 Georgia,serif;color:var(--ink);margin:6px 0}
+.sourceBody p,.tagOrigin{font-size:13px;line-height:1.65;margin-top:6px}
+.sourceBody h3{font-size:14px;font-weight:650;color:var(--ink);margin-bottom:6px}
+.sourceBody .hint{font-size:12px;color:var(--muted)}
+.sourceBody a{color:var(--teal);display:inline}
+.sourceBody a svg{display:inline-block;width:13px;height:13px;vertical-align:middle;margin-left:4px}
+.tagOrigin{display:flex;align-items:baseline;gap:13px;justify-content:space-between}
+.tagOrigin b{font-weight:500}
+.tagOrigin small{color:var(--muted);font-size:12px;white-space:nowrap}
+.imageSource{display:grid;grid-template-columns:95px minmax(0,1fr);gap:14px}
+.imageSource img{border-radius:8px;width:95px;height:73px;object-fit:cover}
+.mixChart{padding-block:2px}
+.mixChart h3 small{margin-left:auto;color:var(--muted);font-weight:400}
+.mixBar{display:flex;gap:3px;overflow:hidden;border-radius:6px;margin:13px 0 10px;height:9px}
+.mixChart .fresh{background:#129c8b}.mixChart .personal{background:#477aca}.mixChart .classic{background:#dea045}.mixChart .cross{background:#8e71c4}.mixChart .explore{background:#8ea7aa}
+.mixKey{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;font-size:12px;color:var(--secondary)}
+.mixKey span{display:inline-flex;gap:5px;align-items:center}
+.mixKey b{color:var(--ink)}
+.mixKey i{width:7px;height:7px;border-radius:50%}
+.mixChart .hint{margin-top:10px;font-size:12px}
+.rankDetails{border-block:1px solid var(--line);padding:10px 0}
+.rankDetails summary{cursor:pointer;color:var(--teal);font-weight:600}
+.rankDetails p{margin-top:8px}
+@media(max-width:780px){
+ .reading .content{padding:20px}
+ #abs .pair{display:block;padding:12px 0}
+ #abs .pair+.pair{border-top:1px solid var(--line)}
+ #abs .pairlabel{display:none}
+ #abs .pair>*:first-child,#abs .pair>*{padding:0;border-left:none}
+ #abs .pair>*+*{margin-top:8px}
+ #abs .pair p[lang=en]{font-size:calc(var(--reading) + 1px)}
+ .readfoot [data-act=sources] span{display:none}
+ .reader #abs{padding-block:16px;margin-block:18px}
+}
+@media(max-width:615px){
+ .reading .content{padding:16px}
+ .reader .content h2{font-size:calc(var(--reading) + 4px)}
+ .sourceBody{padding-inline:18px}
+ .rowFacts{margin-left:0}
+ .keyword{padding:3px 7px}
+ .readfoot .spacer{min-width:0}
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "译文相同，氯化物与溴化物的比率及其用途表达正确。"
+  },
+  {
+    "id": 2,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，保留了界面的季节性变化，但围垦地的位置含混，盐碱一词还引入了碱性。"
+  },
+  {
+    "id": 3,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均正确译出给水度及其估算依据，破裂砂岩一词欠规范。"
+  },
+  {
+    "id": 4,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者都把控制因素写成了控制行为，旅行时间也不符合水文地质习惯。"
+  },
+  {
+    "id": 5,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者都说明了运移历时及显著早于洪峰，A 将出口译得准确，B 增添了入口。"
+  },
+  {
+    "id": 6,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者都把裂隙误译为骨折，封隔器也分别被误作打包机和包装工。"
+  },
+  {
+    "id": 7,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均把滤水管的设置深度误作筛选水井的深度，低流量采样则均有保留。"
+  },
+  {
+    "id": 8,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 的绝对值语序生硬，但仍可理解为剔除超限样品。B 把剔除样品改成了拒绝抽样。"
+  },
+  {
+    "id": 9,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "两者均保留降至原值的 40%，但 B 把渠道衬砌误作排出，改变了工程措施。"
+  },
+  {
+    "id": 10,
+    "win": "B",
+    "severeA": true,
+    "severeB": false,
+    "note": "B 准确表达了深浅测压管均未响应。A 将河水位译为河道舞台，且丢失了上涨方向。"
+  },
+  {
+    "id": 11,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "均准确保留向东每千米增加约 120 年。A 用水龄更专业，两者语序均略生硬。"
+  },
+  {
+    "id": 12,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 对 pH 条件和砷去除总量的表达较清晰，B 的介词搭配和多重定语不自然。"
+  },
+  {
+    "id": 13,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "同位素组成几乎不变、压力传递与新雨水到达之间的推断关系均准确。"
+  },
+  {
+    "id": 14,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 清楚交代两井单独运行时均不跨流域取水。B 出现重复词，单井条件下的主语也含混。"
+  },
+  {
+    "id": 15,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者完全相同，均将较长缺口保留为空误译为被填充，处理规则相反。"
+  },
+  {
+    "id": 16,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "比例、变化方向和原始深度均正确。A 的根系深度、洪泛区和比例更符合专业表达。"
+  },
+  {
+    "id": 17,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均将稀疏引文图误作稀有的引用图表，论文排序学习的任务也表达不清。"
+  },
+  {
+    "id": 18,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者相同，均提及目标区域和标签缺失，但标签来源的表达略含混。"
+  },
+  {
+    "id": 19,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均保留高维空间、最近邻搜索和内存效率，措辞同样生硬。"
+  },
+  {
+    "id": 20,
+    "win": "tie",
+    "severeA": true,
+    "severeB": true,
+    "note": "两者均将指代歧义误作引用含混，改变了语言模型要解决的任务。"
+  },
+  {
+    "id": 21,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 正确说明只更新末层权重，B 把模型权重误译为重量。"
+  },
+  {
+    "id": 22,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者的数值及降幅均正确，A 的测试误差比 B 的测试出错更准确通顺。"
+  },
+  {
+    "id": 23,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 明确说明排序耗时是磁盘读取的两倍，A 的整理记录含义偏宽且倍数句式生硬。"
+  },
+  {
+    "id": 24,
+    "win": "tie",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均准确表达前文可用、右侧不可见。A 的处理较泛，B 的符号也不够精确。"
+  },
+  {
+    "id": 25,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 的辅助存储用语准确，B 有取取的重复错误，句式也更生硬。"
+  },
+  {
+    "id": 26,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "两者均保留包含 0.85 的阈值，B 的置信度用词专业，修饰关系清晰。"
+  },
+  {
+    "id": 27,
+    "win": "B",
+    "severeA": true,
+    "severeB": false,
+    "note": "B 准确译为分割掩码，A 的分块口罩改变了模型未见过的训练信息。"
+  },
+  {
+    "id": 28,
+    "win": "B",
+    "severeA": true,
+    "severeB": false,
+    "note": "B 准确表达计算机调度及长任务等待超时的例外，A 将调度器误作调度员。"
+  },
+  {
+    "id": 29,
+    "win": "A",
+    "severeA": false,
+    "severeB": true,
+    "note": "A 清楚说明译本同组以防止跨语言重复，B 将数据集的划分误作分页。"
+  },
+  {
+    "id": 30,
+    "win": "A",
+    "severeA": false,
+    "severeB": false,
+    "note": "A 明确比较相同假阳性率下的漏检数量，B 的两倍所指较难辨认。"
+  },
+  {
+    "id": 31,
+    "win": "B",
+    "severeA": true,
+    "severeB": true,
+    "note": "B 较清楚地交代了同步开销和开启通信的条件，但两者均把工作进程当成人，并把计时误写成设定时间。"
+  },
+  {
+    "id": 32,
+    "win": "B",
+    "severeA": false,
+    "severeB": false,
+    "note": "B 清楚保留了推测语气及记忆样本和学习可迁移特征之间的区别，A 后半句结构混乱。"
+  }
+]

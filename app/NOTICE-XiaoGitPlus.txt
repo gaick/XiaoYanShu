@@ -1,0 +1,14 @@
+小研书 · 个人版    推荐算法来源
+小 Git 书增强版（XiaoGitPlus）由 duanju9 在 bigww41/xiaogit 的基础上维护。
+https://github.com/duanju9/XiaoGitPlus/tree/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42
+
+小研书复用了 sortProjects 函数，按论文的 DOI、主题、被引数和阅读状态提供排序数据。
+https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/public/app.js#L1445-L1491
+
+兴趣画像参考 interestEvidence 的收藏、点赞、时间衰减等权重。小研书根据本机阅读记录计算偏好，并允许隐藏论文。
+https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/public/app.js#L1256-L1350
+
+主题与期刊穿插排序改编自 order 函数的近邻调整逻辑。
+https://github.com/duanju9/XiaoGitPlus/blob/3a0d45ad2eec6439b8aab08e8dd5279923bf0f42/public/discovery.js#L98-L124
+
+原代码遵循 MIT 许可，完整文本见 LICENSE-XiaoGitPlus.txt。

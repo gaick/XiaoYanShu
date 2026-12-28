@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小研书 · PDF 对照阅读</title>
+<link rel="stylesheet" href="reader.css">
+<script src="icons.js" defer></script>
+<script src="typography.js" defer></script>
+<script src="glossary.js" defer></script>
+<script src="reader.js" type="module"></script>
+</head>
+<body>
+<header>
+ <div class="title"><img src="logo.svg" width="31" height="31" alt="小研书"><div><strong id="name">正在打开论文</strong><small id="note">本机处理 · 文件不会上传</small></div></div>
+ <nav aria-label="阅读操作">
+  <button id="prev" title="上一页" data-icon="chevron-up"></button>
+  <input id="page" aria-label="页码" value="1" inputmode="numeric" autocomplete="off" maxlength="6"><span id="total">/ —</span>
+  <button id="next" title="下一页" data-icon="chevron-down"></button>
+  <i></i>
+  <button id="minus" title="缩小" data-icon="minus"></button>
+  <button id="fit" title="适合窗口宽度">适宽</button>
+  <button id="plus" title="放大" data-icon="plus"></button>
+ </nav>
+ <div class="actions">
+  <button id="refs" title="本页引文，按段落查看原标记" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M3 5h6v6l-4 5H2l3-5H3zm9 0h6v6l-4 5h-3l3-5h-2z"/></svg><span>本页引文</span></button>
+  <button id="help" data-icon="circle-help" title="阅读帮助"></button>
+  <button id="original" title="在原版 PDF 中查找、打印或另存" data-icon="file-text"><span>原版 PDF</span></button>
+  <button id="toggle" disabled>解析中</button>
+ </div>
+</header>
+<div class="status">
+ <div><b>EN</b><strong>英文原文</strong><small id="tip">点击正文放大对照</small></div>
+ <span class="locked" title="在任意一栏滚动，另一侧自动同步"><i data-icon="link-2"></i>同步滚动</span>
+ <div><b>中</b><strong>中文译文</strong><small id="progress" aria-live="polite">正在识别版面…</small></div>
+ <div id="meter"><div></div></div>
+</div>
+<div id="alert" role="status" hidden></div>
+<main tabindex="0" id="scroll" aria-label="原文和译文同步滚动">
+ <div id="pages"></div>
+ <section id="loading"><div class="spin"></div><p>载入 PDF…</p></section>
+</main>
+<div id="bar" hidden><div></div></div>
+<dialog id="pair">
+ <div class="top"><h2 id="heading">段落对照</h2><button type="button" data-lex>查术语</button><button title="关闭" data-close data-icon="x"></button></div>
+ <div class="body">
+  <div><h3>英文原文<button title="复制原文" data-copy="en" data-icon="copy"></button></h3><p id="en" lang="en"></p></div>
+  <div><h3><span id="engineLabel">中文机译</span><button title="复制译文" data-copy="zh" data-icon="copy"></button></h3><small id="numbers" hidden>两侧的数字可能不一致，请核对原文。</small><p id="zh"></p></div>
+ </div>
+</dialog>
+<dialog id="references">
+ <div class="top"><h2 id="refTitle">本页引文</h2><button title="关闭" data-close data-icon="x"></button></div>
+ <div id="refList"></div>
+ <small>点击段落查看原文中的引用位置。完整条目请查阅原文的参考文献表。</small>
+</dialog>
+<dialog id="info">
+ <div class="top"><h2>对照阅读</h2><button title="关闭" data-close data-icon="x"></button></div>
+ <article>
+ <h3>在本机逐页翻译</h3>
+ <p>Python 优先翻译正在看的页面。进度按识别到的段落统计，右侧显示全文进度和本页进度。没有可译正文的页面保留原貌。译文仅缓存在本机，再次打开可继续翻译。</p>
+ <h3>核对公式和术语</h3><p>点开段落，选择「查术语」可离线检索中英文词条。部分数字、否定表达及术语可能有橙色核对提示。系统按批显示翻译引擎，混合翻译表示该批有内容使用了 OPUS-MT。</p>
+ <p>中文译文默认隐藏识别出的引用标记。点「本页引文」按段落查看，或直接点正文核对左侧英文原文。部分数字区间、作者和年份可能与引用格式相似。</p>
+ <p>图表、独立公式和参考文献尽量保留原貌。扫描图片、图内文字和部分特殊字体可能无法识别。行内公式、上下标、数字与专业词汇可能出现偏差，请以左侧原文为准。</p>
+ <h3>阅读操作</h3>
+ <p>点击段落放大对照并复制。按 Ctrl 加滚轮缩放，放大后可横向拖动页面。点击「适宽」或缩放百分比复原。通过「原版 PDF」查找、打印或保存英文原件。</p>
+ <button id="forget">清除此文译文缓存并暂停</button>
+ </article>
+</dialog>
+</body>
+</html>

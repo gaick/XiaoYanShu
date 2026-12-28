@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>小研书 · 论文阅读器</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="feed.css">
+<link rel="stylesheet" href="journal.css">
+<script defer src="icons.js"></script>
+<script defer src="data.js"></script>
+<script defer src="covers.js"></script>
+<script defer src="typography.js"></script>
+<script defer src="glossary.js"></script>
+<script defer src="keywords.js"></script>
+<script defer src="recommend.js"></script>
+<script defer src="network.js"></script>
+<script defer src="flow.js"></script>
+<script defer src="local.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<aside id="rail">
+ <button class="brand" data-act="nav" data-val="home" aria-label="小研书首页"><img src="logo.svg" alt=""><strong>小研书</strong></button>
+ <nav id="nav" aria-label="主导航"></nav>
+ <div id="subs"></div>
+ <div id="bottom"></div>
+</aside>
+<main id="main">
+ <header>
+  <div class="top">
+   <h1 id="pageTitle">发现</h1>
+   <form id="search" role="search">
+    <span data-i="search"></span>
+    <input id="q" aria-label="搜索论文、作者、来源或 DOI" placeholder="搜索论文、作者、来源或 DOI" autocomplete="off" maxlength="220">
+    <kbd>/</kbd>
+    <button type="button" data-act="resetSearch" title="清除搜索" hidden><span data-i="x"></span></button>
+   </form>
+   <div id="tools"></div>
+  </div>
+  <div class="bar" id="bar"></div>
+ </header>
+ <div id="strip"></div>
+ <section id="stream" aria-label="论文列表"></section>
+ <div id="tail"></div>
+</main>
+<dialog id="modal" aria-label="详情"></dialog>
+<dialog id="sources" aria-label="来源与引文"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="up" data-act="top" title="回到顶部" hidden><span data-i="arrow-up"></span></button>
+</body>
+</html>
