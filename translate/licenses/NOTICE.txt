@@ -1,4 +1,4 @@
-小研书离线英译中组件 / Local English-to-Chinese translation
+小研书 0.8.0 本地英译中组件 / Local English-to-Chinese translation
 
 翻译流程改编自 XiaoGitPlus 的 translate.py。
 Based on duanju9/XiaoGitPlus, commit 3a0d45ad2eec6439b8aab08e8dd5279923bf0f42
@@ -33,16 +33,28 @@ https://github.com/google/sentencepiece/tree/v0.2.1
 Copyright Google LLC. Apache License 2.0, see SP-LICENSE.txt.
 Windows x64 wheel, training data and source wrappers omitted.
 
-PyMuPDF 1.28.2 including MuPDF, by Artifex Software, Inc.
-https://github.com/pymupdf/PyMuPDF/tree/1.28.2
-https://pypi.org/project/PyMuPDF/1.28.2/
-https://mupdf.com/releases/
-Unmodified runtime from the Python Windows x64 wheel. Development headers
-and import libraries omitted. Used in a separate local PDF layout process.
-GNU Affero General Public License v3.0, see AGPL-3.0.txt and
-../lib/pymupdf-1.28.2.dist-info/COPYING. Alternative commercial licenses
-are available from Artifex. No commercial license is supplied.
-Local layout script pdf_layout.py is provided as source under AGPL-3.0-only.
+Windows x64 runtime dependencies
+The Windows executables do not include NVIDIA cuDNN (unused), Microsoft
+vcruntime140*.dll or Intel libiomp5md.dll. Microsoft Visual C++ x64 is
+a system prerequisite. Intel OpenMP is obtained separately from the official
+CTranslate2 wheel on PyPI on first use, unless already cached. For offline
+setup, place this exact wheel next to the application executable.
+https://pypi.org/project/ctranslate2/4.9.0/#files
+File: ctranslate2-4.9.0-cp311-cp311-win_amd64.whl
+SHA-256: a81306ee947ff9e8fdffd016c9131801c56472a89c50161a00dc802bd55d47b9
+Only ctranslate2/libiomp5md.dll is extracted and cached.
+DLL SHA-256: 982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f
+Vendor runtimes retain their respective terms.
 
-本组件在本机离线运行。自动译文可能误译专有名词、缩写、数值或结论，
-引用之前请核对原文。组件不会发送论文内容、下载全文或绕过访问权限。
+PDF layout on Windows x64
+pypdfium2 5.16.1, pypdfium2 contributors, Apache-2.0 / BSD-3-Clause.
+https://pypi.org/project/pypdfium2/5.16.1/
+PDFium 161.0.8216.0, Copyright 2014 The PDFium Authors, BSD-style license.
+https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE
+The complete wheel, including its PDFium and dependency notices, is installed
+under ../lib/. Keep pypdfium2-5.16.1.dist-info/licenses/ intact.
+The runtime entry point pdf_layout.py is built from translate/layout_public.py.
+
+翻译和版面分析在本机进行。首次翻译所需的 Windows 运行库可从本地安装，
+也可从 PyPI 获取。获取依赖时不上传原文。自动译文可能出现数值、术语和
+结论错误，引用之前请核对原文。

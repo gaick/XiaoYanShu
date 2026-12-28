@@ -20,13 +20,13 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("小研书 · 论文阅读器")]
 [assembly:AssemblyDescription("小研书 · 论文阅读器")]
 [assembly:AssemblyProduct("小研书")]
-[assembly:AssemblyVersion("0.7.0.0")]
-[assembly:AssemblyFileVersion("0.7.0.0")]
+[assembly:AssemblyVersion("0.8.0.0")]
+[assembly:AssemblyFileVersion("0.8.0.0")]
 [assembly:AssemblyInformationalVersion(Program.ReleaseVersion)]
 
 internal static class Program
 {
-    internal const string ReleaseVersion = "0.7.0";
+    internal const string ReleaseVersion = "0.8.0";
 #if HYBRID
     internal const string Edition = "全量版";
 #else
@@ -184,6 +184,8 @@ internal sealed class ReaderWindow : Form
             }
             // Only share the trusted typesetting code. The origins and their data stay separate.
             byte[] typography;
+            if (files.TryGetValue("typography.js",out typography))
+                files["typography.js"] = Encoding.UTF8.GetBytes("window.XYS_WINDOWS=true;\n" + Encoding.UTF8.GetString(typography));
 #if HYBRID
             if (files.TryGetValue("typography.js",out typography))
                 files["typography.js"] = Encoding.UTF8.GetBytes("window.XYS_FULL=true;\n" + Encoding.UTF8.GetString(typography));

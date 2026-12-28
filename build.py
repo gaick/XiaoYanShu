@@ -71,15 +71,15 @@ def windows(edition):
         check(shutil.which("dotnet.exe"), "Install the .NET 10 SDK to build the full edition.")
     run(sys.executable, "-X", "utf8", "translate/build.py")
     run(sys.executable, "-X", "utf8", "translate/verify.py")
-    run(sys.executable, "-X", "utf8", "translate/verify_pdf.py")
+    run(sys.executable, "-X", "utf8", "translate/verify_layout_public.py")
     OUT.mkdir(exist_ok=True)
     if edition in ("lite", "both"):
-        powershell("desktop/build.ps1", "-RequireReader", "-Output", str(OUT / "XiaoYanShu-Lite.exe"))
+        powershell("desktop/build.ps1", "-RequireReader", "-Output", str(OUT / "XiaoYanShu-Windows-x64-Lite.exe"))
     if full:
         powershell("hy7/build.ps1", "-WithModel")
         run(sys.executable, "-X", "utf8", "hy7/stage.py")
         powershell("desktop/build.ps1", "-RequireReader", "-Full", "-RuntimeDir", str(ROOT / "xys7/full"),
-                   "-Output", str(OUT / "XiaoYanShu-Full.exe"))
+                   "-Output", str(OUT / "XiaoYanShu-Windows-x64-Full.exe"))
     print(f"Finished. See {OUT}")
 
 

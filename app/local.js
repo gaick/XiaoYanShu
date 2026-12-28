@@ -102,7 +102,7 @@ window.addEventListener('pdf-priority',e=>{
 })
 function call(type,props,ms){
  return new Promise((resolve,reject)=>{
-  if(!native)return reject(Error('请使用内置 Python 的 Windows 版'))
+  if(!native)return reject(Error('请使用内置 Python 的 桌面版'))
   const id='xys-'+type+'-'+Date.now()+'-'+(++serial)
   const token=setTimeout(()=>{pending.delete(id);reject(Error(type==='pdf'?'打开 PDF 超时':'本地翻译超时，请重试'))},ms)
   pending.set(id,m=>{clearTimeout(token);pending.delete(id);m.ok?resolve(m):reject(Error(m.error||'本机服务暂时不可用'))})

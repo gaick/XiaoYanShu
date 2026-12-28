@@ -1,8 +1,8 @@
-# 小研书 0.7.0 第三方组件与来源说明
+# 小研书 0.8.0 第三方组件与来源说明
 
-本项目原创部分采用 **MIT + NO CLAUDE License（MITNC-1.0）**，以随附的 [LICENSE](LICENSE-XiaoYanShu.txt) 为准。许可模板见 [The Shop 发布的 MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。第三方代码、数据、模型、图片、字体和可选组件分别保留各自的许可和署名。
+除单独标注的旧版脚本外，本项目原创部分采用 **MIT + NO CLAUDE License（MITNC-1.0）**，以随附的 [LICENSE](LICENSE-XiaoYanShu.txt) 为准。许可模板见 [The Shop 发布的 MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。第三方代码、数据、模型、图片、字体和可选组件分别保留各自的许可和署名。
 
-轻量版和全量版均支持双语 PDF 阅读器和本地翻译。仓库提供两版源码和构建方法。Windows 推理组件和模型在本机构建时取得。
+Windows x64 和 Linux x86-64 的轻量版、全量版均支持双语 PDF 阅读和本地翻译。下列组件按平台和版本分别列出。
 
 ## 论文发现与界面
 
@@ -23,9 +23,9 @@
 * `desktop` 使用系统中的 .NET Framework 4.8、Windows Forms 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) 显示本地页面与 PDF。系统运行时由 Microsoft 提供。构建脚本使用 Windows 的 C# 编译器和 curl 下载所需 SDK。
 * [Microsoft.Web.WebView2 1.0.4022.49](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4022.49) 提供 Core、WinForms 托管程序集及 x64 WebView2Loader。SDK 的 `LICENSE.txt` 为 Microsoft Corporation 的三条款 BSD 许可，`NOTICE.txt` 同时列明 ANTLR3.Runtime 3.5.2-rc1、StringTemplate4 4.0.9-rc1 等第三方声明。该版本的两份原文均随程序嵌入，首次运行时写入 `%LOCALAPPDATA%\XiaoYanShu\Runtime\1.0.4022.49\`，也可在对应 [NuGet 原包](https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4022.49/microsoft.web.webview2.1.0.4022.49.nupkg) 根目录查阅。
 
-## 可选离线英译中
+## 本地英译中
 
-含模型的构建在首次翻译时将运行时解压至 `%LOCALAPPDATA%\XiaoYanShu\Translate\<组件版本>\`。下表文件名相对于该目录。源代码中的组件说明位于 `translate/licenses/`。
+Windows 版在首次翻译时将运行时解压至 `%LOCALAPPDATA%\XiaoYanShu\Translate\<组件版本>\`。下表文件名相对于 Windows 翻译目录。Linux 对应路径见下文。源代码中的组件说明位于 `translate/licenses/`。
 
 | 来源 | 项目中的用途及改动 | 许可与署名 |
 | --- | --- | --- |
@@ -35,16 +35,31 @@
 | [SentencePiece 0.2.1](https://github.com/google/sentencepiece/tree/v0.2.1) | 英文分词、模型结果解码，省去部分训练资源和源代码封装。 | Google LLC，[Apache License 2.0](https://github.com/google/sentencepiece/blob/v0.2.1/LICENSE)，见 `licenses/SP-LICENSE.txt`。 |
 | [Argos Translate 英译中 1.9 模型包](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel) | 使用 OPUS-MT 模型权重、词表及 SentencePiece 模型。以上文件保持原样，未打包不使用的 Stanza 资源。 | 原始 OPUS 模型采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。作者 Jörg Tiedemann、Santhosh Thottingal。见 [OPUS-MT – Building open translation services for the World，EAMT 2020](https://aclanthology.org/2020.eamt-1.61/) 及 `translate-en_zh-1_9/README.md`。 |
 
-Windows 上游二进制包还可能包含独立厂商提供的运行库。CTranslate2 官方 wheel 中的 `libiomp5md.dll` 属于 [Intel OpenMP 运行库](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-1/openmp-support-libraries.html)，`cudnn64_9.dll` 来自 [NVIDIA cuDNN](https://docs.nvidia.com/cudnn/reference/eula/)。Python 嵌入式包中的 `vcruntime140*.dll` 来自 [Microsoft Visual C++ 运行库](https://learn.microsoft.com/visualstudio/releases/2022/redistribution)。OPUS-MT 在 CPU 上运行，混元组件可使用 Vulkan。上述厂商文件以各自适用的条款为准，重新打包前请按实际文件和版本核对。
+### Windows 首次翻译
+
+Windows 发布包不含以下三类运行库。各厂商提供的文件保留原有条款。
+
+* OPUS-MT 使用 CPU。全量版的混元模型可使用 Vulkan。两者均不使用 NVIDIA cuDNN，未打包 `cudnn64_9.dll`。
+* `vcruntime140*.dll` 由系统安装的 [Microsoft Visual C++ x64 运行库](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) 提供。
+* 首次翻译时，如本地尚未准备好 [Intel OpenMP](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-1/openmp-support-libraries.html)，程序从 [PyPI 的 CTranslate2 4.9.0 发布页](https://pypi.org/project/ctranslate2/4.9.0/#files) 下载约 20 MB 的 `ctranslate2-4.9.0-cp311-cp311-win_amd64.whl`。离线安装时请将该 wheel 原样放在小研书 EXE 同一目录。程序校验整个 wheel 的 SHA-256，只提取 `libiomp5md.dll`，再次核验 DLL 的 SHA-256 后缓存。两项校验值见 `translate/licenses/NOTICE.txt`。获取运行库时不上传论文内容。
+
+### Linux x86-64
+
+Linux 版由 `linux/runtime.py` 组装，随包提供翻译和版面分析依赖。`linux/server.py` 使用 Python 标准库和本机浏览器。以下路径相对于 Linux 运行时目录。
+
+* Python Software Foundation 的 CPython 3.11.16 来自 [Astral python-build-standalone 20260924](https://github.com/astral-sh/python-build-standalone/releases/tag/20260924)。保留解释器与标准库，省略包管理器、开发工具及可选图形库。许可和第三方声明见 `python/lib/python3.11/LICENSE.txt` 与 `licenses/python/`。
+* [CTranslate2 4.9.0](https://pypi.org/project/ctranslate2/4.9.0/) 和 [SentencePiece 0.2.1](https://pypi.org/project/sentencepiece/0.2.1/) 使用 Linux 官方 wheel。作者和许可同上，原文见 `licenses/CT-LICENSE.txt` 和 `licenses/SP-LICENSE.txt`。CTranslate2 随附的 [GNU libgomp](https://gcc.gnu.org/onlinedocs/libgomp/Copying.html) 适用 GPLv3 和 GCC 运行库例外，见 `licenses/COPYING3`、`licenses/COPYING.RUNTIME`。版本及来源说明见 `licenses/NOTICE.txt`。
+* 两版共用上表所列 OPUS-MT 模型和 XiaoGitPlus 翻译流程。版本、作者、修改说明和模型许可见 `licenses/NOTICE.txt` 与 `licenses/XiaoGitPlus-LICENSE.txt`。
 
 ## 两版共用的 PDF 组件
 
-PDF.js 及配套资源打包在 `assets/pdfjs-6.5.438.zip`，可由根目录的构建脚本展开。各组件保留原协议，项目的 MITNC-1.0 不适用于它们。下列 PDF.js 路径相对于可选站点 `app/pdf/`。
+PDF.js 及配套资源打包在 `assets/pdfjs-6.5.438.zip`，可由根目录的构建脚本展开。各组件保留原协议，项目的 MITNC-1.0 不适用于它们。下列 PDF.js 路径相对于阅读站点 `app/pdf/`。
 
 * [Mozilla PDF.js 6.5.438](https://www.npmjs.com/package/pdfjs-dist/v/6.5.438) 用于渲染论文，主模块和工作线程分别为 `pdf.mjs`、`pdf.worker.mjs`。PDF.js 使用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)，见 `LICENSE-PDFjs.txt`。
 * 字符映射采用 Adobe CMap 资源，条款见 `cmaps/LICENSE`。标准字体中的 Foxit 字体由 PDFium Authors 提供，见 `standard_fonts/LICENSE_FOXIT`。该包内的 Liberation Sans 依照 Red Hat 随附的 GPL v2 及字体例外条款，见 `standard_fonts/LICENSE_LIBERATION`。ICC 色彩配置文件采用 CC0 1.0，见 `iccs/LICENSE`。
 * `wasm/` 包含 JBIG2、OpenJPEG、qcms 和 QuickJS 的配套资源。各实现和 PDF.js 封装分别保留许可，包括 PDFium 与相关贡献者的声明、BSD、Apache 2.0 和 MIT 条款。逐项原文见该目录内 `LICENSE_JBIG2`、`LICENSE_OPENJPEG`、`LICENSE_QCMS`、`LICENSE_QUICKJS` 及四份 `LICENSE_PDFJS_*` 文件。
-* 本机版面解析脚本 `pdf_layout.py` 及其测试 `verify_pdf.py` 单独采用 [GNU AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html)。它以独立进程读取 PDF，提取文字和位置，不修改原文。其依赖 [PyMuPDF 1.28.2](https://pypi.org/project/pymupdf/1.28.2/) 和 [MuPDF](https://mupdf.com/) 由 Artifex Software, Inc. 提供。该可选构建使用 [GNU AGPL v3](https://github.com/pymupdf/PyMuPDF/blob/1.28.2/COPYING)，未附 Artifex 商业许可。许可原文见相应组件包内的 `licenses/AGPL-3.0.txt` 和 `lib/pymupdf-1.28.2.dist-info/COPYING`。
+* 本版用 [pypdfium2 5.16.1](https://pypi.org/project/pypdfium2/5.16.1/) 提取可选择文字、插图位置和表格边框。pypdfium2 由其贡献者按 Apache-2.0 / BSD-3-Clause 提供。内含 [PDFium 161.0.8216.0](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE)，Copyright 2014 The PDFium Authors，采用 BSD 类许可。构建脚本 `translate/pdf_deps.py` 保留完整 wheel。许可及依赖声明都在 `pypdfium2-5.16.1.dist-info/licenses/`，Windows 位于翻译目录的 `lib/` 下，Linux 位于 `python/lib/python3.11/site-packages/` 下。请保留整个许可目录。
+* 发行版将独立实现的 `translate/layout_public.py` 安装为运行时入口 `pdf_layout.py`，测试入口为 `translate/verify_layout_public.py`。同名的旧版源码 `translate/pdf_layout.py` 和旧测试 `translate/verify_pdf.py` 单独采用 [AGPL-3.0-only](https://opensource.org/license/agpl-3.0)，许可全文见 `translate/licenses/AGPL-3.0.txt`。旧脚本使用 Artifex 的 [PyMuPDF 1.28.2](https://pypi.org/project/pymupdf/1.28.2/) 和 [MuPDF](https://artifex.com/licensing)。0.8.0 的 Windows 和 Linux 发行包均未包含旧脚本及其依赖。
 
 本说明用于定位各组件及其上游条款。随附的完整许可、版权和例外声明请与对应组件一并保留。
 
@@ -52,33 +67,9 @@ PDF.js 及配套资源打包在 `assets/pdfjs-6.5.438.zip`，可由根目录的�
 
 全量版内嵌腾讯 [Hy-MT2-1.8B-1.25Bit-GGUF](https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF)，使用 [Sdcb.HyMT2Sharp](https://www.nuget.org/packages/Sdcb.HyMT2Sharp/2.0.0) 及 .NET 运行时。原始权重和推理库均保留各自的 Apache 2.0 许可。.NET 运行时保留 MIT 和第三方声明。完整文本见 hy7/licenses，解压后见 hy/licenses。
 
-小研书离线精译组件（Windows x64）
-
-Hy-MT2-1.8B-1.25Bit-GGUF
-Copyright (C) 2026 Tencent. All rights reserved.
-https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF/tree/3f2fe202e781633b8c0210a88e6961719e76213e
-The unmodified model file is separately distributed under Apache-2.0.
-See Hy-MT2-LICENSE.txt for the full copyright and license.
-File: Hy-MT2-1.8B-1.25Bit.gguf
-SHA-256: cc497fe8f033b52b3b8b00a7669e9661435432f9d4cd43f7ed24400c01507a93
-
-Sdcb.HyMT2Sharp 2.0.0 (sdcb)
-https://www.nuget.org/packages/Sdcb.HyMT2Sharp/2.0.0
-https://github.com/sdcb/HyMT2Sharp/tree/6909941c57e61b6623eb64d14b4b18b31fbae959
-Apache License 2.0. See HyMT2Sharp-LICENSE.txt.
-The library is included via the .NET self-contained publish process.
-The local translation loop uses the upstream inference example as a reference.
-The host adds prompt construction, terminology hints, chunking, model fallback,
-decimal checks and a JSON Lines input/output protocol.
-
-Microsoft .NET runtime for Windows x64
-Copyright (c) .NET Foundation and Contributors.
-https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.8
-https://github.com/dotnet/runtime
-Redistributed in trimmed, single-file form. See dotnet-LICENSE.txt (MIT)
-and dotnet-THIRD-PARTY-NOTICES.txt for additional attribution.
-
-
+* 腾讯模型来自[官方仓库固定版本](https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF/tree/3f2fe202e781633b8c0210a88e6961719e76213e)，权重未修改，Copyright (C) 2026 Tencent。文件校验值及出处见 `hy/licenses/NOTICE.txt`。
+* [Sdcb.HyMT2Sharp](https://github.com/sdcb/HyMT2Sharp/tree/6909941c57e61b6623eb64d14b4b18b31fbae959) 由 sdcb 提供。项目参考其推理示例，增加术语提示、分段、校验、回退与进程通信。
+* .NET 10.0.8 运行时由 .NET Foundation 及贡献者提供，分别使用 [Windows x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.8) 和 [Linux x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-x64/10.0.8) 平台包，裁剪后随独立程序分发。原文见 `hy/licenses/dotnet-LICENSE.txt` 与 `hy/licenses/dotnet-THIRD-PARTY-NOTICES.txt`。
 
 # 小研书专业词表 · 来源与使用说明
 

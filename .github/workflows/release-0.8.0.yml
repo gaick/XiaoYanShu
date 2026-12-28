@@ -1,0 +1,91 @@
+name: XiaoYanShu v0.8.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.8.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency: release-0.8.0
+
+jobs:
+  build:
+    if: github.repository == 'gaick/XiaoYanShu' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.300'
+      - name: Select locked SDK
+        shell: bash
+        run: |
+          echo '{"sdk":{"version":"10.0.300","rollForward":"disable"}}' > global.json
+          dotnet --version
+      - name: Build Windows applications and verify translation and PDF layout
+        if: runner.os == 'Windows'
+        run: python -X utf8 build.py both
+      - name: Build and test Linux archives
+        if: runner.os == 'Linux'
+        run: |
+          python build.py web
+          python linux/test_server.py
+          python linux/runtime.py --target runtime --full
+          python linux/package.py
+          python linux/verify_archive.py outputs/*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ runner.os }}
+          path: outputs/XiaoYanShu-*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: docs
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+      - name: Verify the four files and publish v0.8.0
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=(XiaoYanShu-Windows-x64-{Lite,Full}.exe XiaoYanShu-Linux-x64-{Lite,Full}.tar.gz)
+          for f in "${files[@]}"; do
+            min=100000000
+            if [[ "$f" == *Full* ]]; then min=500000000; fi
+            test "$(stat -c %s "$f")" -gt "$min"
+          done
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release create v0.8.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "小研书 v0.8.0 · Windows 与 Linux 轻量版 / 全量版" \
+            --notes-file ../docs/RELEASE-0.8.0.md --latest "${files[@]}" SHA256SUMS.txt
+          gh release view v0.8.0 --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets

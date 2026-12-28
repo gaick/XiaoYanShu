@@ -45,3 +45,7 @@ Thumbs.db
 /app/pdf/pdf.mjs
 /app/pdf/pdf.worker.mjs
 
+/runtime/
+/linux/cache/
+/linux/runtime/
+/build/linux-cache/

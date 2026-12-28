@@ -79,12 +79,13 @@ class LocalHybrid:
         self.failed=False
         self.seq=0
         self.base=Path('hy')
-        self.exe=self.base/'HyWorker.exe'
+        self.exe=self.base/('HyWorker.exe' if os.name=='nt' else 'HyWorker')
         self.model=self.base/'Hy-MT2-1.8B-1.25Bit.gguf'
         self.full=self.exe.is_file() and self.model.is_file()
         self.lock=threading.Lock()
         self.deadline=0
-        self.mode='auto'
+        # CPU by default on Linux, including WSL and systems without Vulkan.
+        self.mode='auto' if os.name=='nt' else 'cpu'
         atexit.register(self.close)
     def close(self):
         with self.lock:

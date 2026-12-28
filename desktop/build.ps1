@@ -11,7 +11,7 @@
     [switch]$SelfTest,
     [switch]$Probe
 )
-# Run from PowerShell. The resulting x64 EXE needs only .NET Framework 4.8 and Evergreen WebView2.
+# Run from PowerShell. The resulting x64 EXE needs .NET Framework 4.8, VC++ x64 and Evergreen WebView2.
 $ErrorActionPreference = 'Stop'
 $build = Join-Path $PSScriptRoot 'build'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
@@ -57,7 +57,7 @@ if (!$NoTranslator -and (Test-Path -LiteralPath (Join-Path $RuntimeDir 'worker.p
 }
 $withTranslation = !$NoTranslator -and (Test-XysRuntimeParts @('python.exe','worker.py','term_engine.py','supplement.tsv','terms.tsv','translate-en_zh-1_9\sentencepiece.model','translate-en_zh-1_9\model\model.bin','lib\ctranslate2\__init__.py','lib\sentencepiece\__init__.py'))
 $withLayout = $withTranslation -and !$NoPdfLayout -and
-    (Test-XysRuntimeParts @('pdf_layout.py','lib\pymupdf\__init__.py','lib\pymupdf\_mupdf.pyd')) -and
+    (Test-XysRuntimeParts @('pdf_layout.py','lib\pypdfium2\__init__.py','lib\pypdfium2_raw\pdfium.dll')) -and
     (Test-Path -LiteralPath (Join-Path $ReaderDir 'index.html') -PathType Leaf) -and
     (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'PdfReader.cs') -PathType Leaf)
 if ($RequireReader -and (!$withLayout -or !(Test-Path -LiteralPath (Join-Path $ReaderDir 'pdf.mjs')) -or
@@ -123,10 +123,11 @@ if ($withTranslation) {
     $manifest = Join-Path $build "$base.manifest"
     $entries = @(Get-ChildItem -LiteralPath $RuntimeDir -File -Force -Recurse | Where-Object {
         $key = $_.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')
-        $key -notmatch '(^|/)(hy-cache|__pycache__)/|\.pyc$|\.pyo$' -and ($withLayout -or (Test-XysBasicEntry $key))
+        $key -notmatch '(^|/)(hy-cache|__pycache__)/|\.pyc$|\.pyo$' -and
+        $key -notmatch '(^|/)(libiomp5md|cudnn[^/]*|vcruntime[^/]*)\.dll$|(^|/)(pymupdf|fitz|agpl-3)' -and ($withLayout -or (Test-XysBasicEntry $key))
     } | Sort-Object FullName)
     $inventory = [Text.StringBuilder]::new()
-    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.7.0-notices') }
+    if (!$withLayout) { [void]$inventory.AppendLine('basic-0.8.0-notices') }
     foreach ($f in $entries) {
         if (($f.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Unexpected linked file in runtime folder: $($f.Name)" }
         $key=$f.FullName.Substring($RuntimeDir.Length+1).Replace('\','/')

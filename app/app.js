@@ -890,9 +890,11 @@ async function sync(forceAll=false,explicitNames=null,automatic=false){
 function settings(){
  const profile=XysRec.profile(st,all()).slice(0,5)
  modal('prefs','设置与数据',`<div class="inside prefs">
- <div class="info"><img src="logo.svg" width="45" alt=""><div><h3>小研书 0.7 · ${L.native?(window.XYS_FULL?'全量版':'轻量版'):'网页版'}</h3><p class="hint">文库 ${db.size} 篇 · 本机保存${st.sync?' · 上次更新 '+esc(st.sync):''}</p></div></div>
+ <div class="info"><img src="logo.svg" width="45" alt=""><div><h3>小研书 0.8 · ${L.native?(window.XYS_FULL?'全量版':'轻量版'):'网页版'}</h3><p class="hint">文库 ${db.size} 篇 · 本机保存${st.sync?' · 上次更新 '+esc(st.sync):''}</p></div></div>
  <div class="summaryRow"><h3>阅读模式</h3>${languageBar()}</div>
- ${L.native?check('translate','本机自动翻译英文标题和摘要',st.translate):'<p class="hint">内置 Python 翻译在 Windows 版中提供。</p>'}
+ ${L.native?check('translate','本机自动翻译英文标题和摘要',st.translate):'<p class="hint">内置 Python 翻译在 桌面版中提供。</p>'}
+ ${window.XYS_WINDOWS?'<p class="hint">首次翻译会从 PyPI 下载约 20 MB 的运行组件，校验后在本机复用。论文内容留在本机。</p>':''}
+ ${transState.failure?'<p class="hint">'+esc(transState.failure)+'</p>':''}
  ${transState.failure?btn('retryTranslate','refresh-cw','翻译暂停，重试','','soft'):''}
  <p class="hint">${!L.native?'可离线查询中英文术语。':window.XYS_FULL?'标题由 OPUS-MT 快速翻译。打开论文时，摘要和 PDF 正文优先使用混元 MT2，支持 GPU 加速，必要时回退至 CPU 或 OPUS-MT。':'标题、摘要和 PDF 正文均使用本机 OPUS-MT，通过 CPU 翻译。'} 译文缓存在本机，两个版本各自保存。</p>
  <button type="button" data-lex class="soft">查询专业术语</button>
@@ -1041,7 +1043,7 @@ function abstractHtml(p){
  const bilingual=st.lang==='both',showZh=st.lang!=='en'
  const tasks=en.reduce((sum,line,i)=>sum+(L.isEnglish(line)&&!cn[i]?1:0),0)
  const supported=en.some(L.isEnglish)
- let note=!showZh?'英文原文':!supported?'保留原文':!tasks?'本机译文':!L.native?'本地翻译需 Windows 版':!st.translate?'自动翻译已关闭':transState.failure?'翻译暂停':transState.pdfBusy?'等待 PDF 翻译完成':`本机翻译中 · ${en.length-tasks}/${en.length}`
+ let note=!showZh?'英文原文':!supported?'保留原文':!tasks?'本机译文':!L.native?'本地翻译需 桌面版':!st.translate?'自动翻译已关闭':transState.failure?'翻译暂停':transState.pdfBusy?'等待 PDF 翻译完成':`本机翻译中 · ${en.length-tasks}/${en.length}`
  if(showZh&&supported&&!tasks&&d.backend)note+=' · '+XysType.engine(d.backend)
  const retry=showZh&&tasks&&L.native&&(!st.translate||transState.failure)
  const actions=retry?btn('retryTranslate','refresh-cw',!st.translate?'启用翻译':'重试','','thin'):''

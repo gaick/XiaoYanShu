@@ -7,7 +7,12 @@ import json, os, re
 from pathlib import Path
 for stream in (sys.stdin,sys.stdout,sys.stderr):
     stream.reconfigure(encoding="utf-8",errors="replace")
-os.chdir(Path(__file__).resolve().parent)
+base=Path(__file__).resolve().parent
+os.chdir(base)
+# In isolated mode Linux leaves the script's directory out of sys.path.
+# Import the bundled helper from this worker's own folder, never the caller's cwd.
+if str(base) not in sys.path:
+    sys.path.insert(0,str(base))
 os.environ["CT2_VERBOSE"]="0"
 import ctranslate2
 import sentencepiece

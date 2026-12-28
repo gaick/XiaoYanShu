@@ -6,7 +6,7 @@ const host=window.chrome?.webview, pending=new Map()
 let seq=0
 function send(type,extra={}){
  return new Promise((resolve,reject)=>{
-  if(!host)return reject(Error('请从小研书 Windows 版打开 PDF。'))
+  if(!host)return reject(Error('请从小研书 桌面版打开 PDF。'))
   const id='pdf-'+Date.now()+'-'+(++seq)
   const t=setTimeout(()=>{pending.delete(id);reject(Error('本地处理超时，请重试。'))},180000)
   pending.set(id,m=>{clearTimeout(t);pending.delete(id);m.ok?resolve(m):reject(Error(m.error||'本地服务暂时不可用。'))})
@@ -30,7 +30,7 @@ const cached=()=>new Promise(resolve=>{
  }catch{resolve(null)}
 })
 // Do not accept translations made before watermark-aware layout detection.
-const key=i=>'layout-7.0-'+(window.XYS_FULL?'full':'lite')+':'+meta.hash+':'+i
+const key=i=>'layout-8.0-'+(window.XYS_FULL?'full':'lite')+':'+meta.hash+':'+i
 const usable=(b,s)=>typeof s==='string'&&s.trim()&&(
  /[\u3400-\u9fff]/.test(s)||(b.text.match(/[A-Za-z]{3,}/g)||[]).length<5)
 function retrieve(){
@@ -441,7 +441,7 @@ function bind(){
 let textOps
 async function start(){
  bind()
- if(!host)throw Error('请从小研书 Windows 版打开 PDF。')
+ if(!host)throw Error('请从小研书 桌面版打开 PDF。')
  const layout=send('layout').catch(e=>({error:txt(e)}))
  const store=cached()
  const path=s=>new URL(s,import.meta.url).href

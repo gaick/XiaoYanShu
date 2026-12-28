@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd -P -- "$(dirname -- "$0")"
+exec ./runtime/python/bin/python3 -I -B -u linux/server.py "$@"
